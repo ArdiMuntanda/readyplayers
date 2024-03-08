@@ -1,1 +1,32 @@
 http://localhost:3000/api/clients/
+
+###
+http://localhost:3000/api/clients/1
+
+###
+
+POST http://localhost:3000/api/clients/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "avatar": "", 
+    "username": "Oxano", 
+    "fullname": "Oxano Muntanda", 
+    "tel": "082" 
+}
+
+###
+PUT http://localhost:3000/api/clients/2 HTTP/1.1
+Content-Type: application/json
+
+{
+    "avatar": "avatar", 
+    "username": "Oxano", 
+    "fullname": "Oxano Muntanda", 
+    "tel": "082539" 
+}
+###
+DELETE http://localhost:3000/api/clients/2
+
+###
+http://localhost:3000/api/reservations/client/artios

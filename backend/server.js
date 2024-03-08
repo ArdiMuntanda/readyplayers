@@ -6,16 +6,21 @@ const dotenv = require('dotenv').config();
 var cors = require('cors');
 const sql = require('./config/db'); 
 
-const clientsRoutes = require("./routes/clientsRoutes")
+const clientsRoutes = require("./routes/clientsRoutes");
+const reservationRoutes = require("./routes/reservationRoutes")
+const gamesRoutes = require("./routes/gamesRoutes");
 
 app.set('port', port);
 const server = http.createServer(app);
 
 app.use(cors());
+app.use(express.json()); 
+
 app.use("/api/clients", clientsRoutes); 
+app.use("/api/reservations", reservationRoutes); 
+app.use("api/games/", gamesRoutes);
 
 app.listen(port, () => {
     console.log(`listening on port ${port}`); 
     // console.log(sql)
 })
-app.use(express.json()); 
