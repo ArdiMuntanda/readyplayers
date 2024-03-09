@@ -1,0 +1,14 @@
+const express = require('express');
+const Router = express.Router(); 
+const competCtrl = require('../controllers/competCtrl');
+
+Router.get("/", competCtrl.getCompetitions);
+Router.get('/:id', competCtrl.getOneCompet);
+Router.post('/', competCtrl.createCompetition);
+Router.put('/:id', competCtrl.updateCompetition);
+Router.delete('/:id', competCtrl.deleteCompetition);
+Router.get("/:compet_id/participant/", competCtrl.getAllParticipant);
+Router.post('/participant/', competCtrl.addParticipant);
+Router.delete('/participant/:id', competCtrl.deleteParticipant);
+
+module.exports = Router; 

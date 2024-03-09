@@ -9,6 +9,7 @@ const sql = require('./config/db');
 const clientsRoutes = require("./routes/clientsRoutes");
 const reservationRoutes = require("./routes/reservationRoutes")
 const gamesRoutes = require("./routes/gamesRoutes");
+const competitionsRoutes = require("./routes/competitionsRoutes")
 
 app.set('port', port);
 const server = http.createServer(app);
@@ -19,8 +20,8 @@ app.use(express.json());
 app.use("/api/clients", clientsRoutes); 
 app.use("/api/reservations", reservationRoutes); 
 app.use("api/games/", gamesRoutes);
+app.use("/api/competitions", competitionsRoutes); 
 
 app.listen(port, () => {
     console.log(`listening on port ${port}`); 
-    // console.log(sql)
 })
