@@ -6,21 +6,29 @@ function Home() {
   return (
     <header className='w-100'>
         <Menu />
-        <div className='flex items-center'>
-            <div className='w-[50%] flex'>
-                <img src="../images/1.png" alt="cover image" />
-                <img src="../images/pad.png" alt="cover image" />
+        <section className='block sm:flex items-center justify-evenly w-[100%] h-[90vh] '>
+            <div className='w-[100%] sm:w-6/12 '>
+                <div className='relative w-[100%] h-[50vh] sm:h-[80vh] sm:ml-4'>
+                    <img src="../images/2.png" alt="cover image" className='absolute top-0 left-[20%]  h-[30%] sm:h-[25] -rotate-12 '/>
+                    <img src="../images/3.png" alt="cover image" className='absolute right-[10%] bottom-[10%] h-[30%] sm:h-[25] rotate-12'/>
 
-                <img src="../images/2.png" alt="cover image" />
-                <img src="../images/3.png" alt="cover image" />
+
+                    <img src="../images/scrabble v.png" alt="cover image" className='absolute left-[35%] bottom-[32%]  h-[17%] sm:h-[15%] -rotate-45 '/>
+                    <img src="../images/scrabble w.png" alt="cover image" className='absolute right-[10%] top-[25%] h-[17%] sm:h-[15%] rotate-90'/>
+                    <img src="../images/scrabble A.png" alt="cover image" className='absolute top-[10%] left-[30%]   h-[17%] sm:h-[15%]'/>
+
+                    <img src="../images/pad.png" alt="cover image" className='absolute bottom-[50%] translate-y-[50%] w-[100%] '/>
+
+                    <img src="../images/1.png" alt="cover image" className='absolute left-[25%] bottom-[20%]  h-[30%] sm:h-[25] -rotate-12 '/>
+                </div>
 
             </div>
-            <article className='w-[50%]'>
-                <h1>Value Statement</h1>
-                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Qui ab neque delectus excepturi aspernatur, fuga aperiam atque molestias ea vitae quae laborum tenetur. Vel mollitia obcaecati hic provident atque et!</p>
-                <Link to='/reservations/' />
+            <article className=' sm:w-1/2 h-auto text-center sm:text-left '>
+                <h1 className='px-10 py-2 text-white text-2xl font-bold'>Value Statement</h1>
+                <p className='text-white px-10 pb-5'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Qui ab neque delectus excepturi aspernatur, fuga aperiam atque molestias ea vitae quae laborum tenetur. Vel mollitia obcaecati hic provident atque et!</p>
+                <Link to='/reservations/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Reservez</Link>
             </article>
-        </div>
+        </section>
     </header>
   )
 }
