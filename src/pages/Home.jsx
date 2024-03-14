@@ -1,9 +1,11 @@
 import React from 'react'
 import Menu from '../components/Menu'
 import { Link } from 'react-router-dom'
+import Newsletter from '../components/Newsletter'
 
 function Home() {
   return (
+    <>
     <header className='w-100'>
         <Menu />
         <section className='block sm:flex items-center justify-evenly w-[100%] h-[90vh] '>
@@ -30,6 +32,30 @@ function Home() {
             </article>
         </section>
     </header>
+    <section className=' bg-secondary-bg py-3'>
+        <h2 className='text-white text-2xl text-center font-bold  my-4'>What we offer</h2>
+        <div className='flex flex-wrap justify-center items-center'>
+            <div className=' w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10'>
+                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <h3 className='font-bold text-lg'>Un Lieu de divertissement</h3>
+                <p>Découvrez une large variété de jeux, sur différents support, 
+dans un espace très confortable.</p>
+            </div>
+            <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10'>
+                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <h3 className='font-bold text-lg'>Lieu de compétition</h3>
+                <p>Compétissez dans divers tournois et gagnez des prix.</p>
+            </div>
+            <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10'>
+                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <h3 className='font-bold text-lg'>Un Lieu pour Socialiser entre gamer</h3>
+                <p>Faites partie de la communauté de jeux vidéo , et de passionné de jeux de societé divers.</p>
+            </div>
+
+        </div>
+    </section>
+    <Newsletter />
+    </>
   )
 }
 

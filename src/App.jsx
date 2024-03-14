@@ -5,19 +5,23 @@ import Reservations from './pages/Reservations'
 import Competitions from './pages/Competitions'
 import Contacts from './pages/Contacts'
 import Admin from './pages/Admin'
+import Footer from './components/Footer'
 
 function App() {
   return (
-    <main >
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/reservations/' element={<Reservations />} />
-        <Route path='/competitions/' element={<Competitions />} />
-        <Route path='/contacts/' element={<Contacts />} />
-        <Route path='/RP-admin/' element={<Admin />} />
+    <>
+      <main >
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/reservations/' element={<Reservations />} />
+          <Route path='/competitions/' element={<Competitions />} />
+          <Route path='/contacts/' element={<Contacts />} />
+          <Route path='/RP-admin/' element={<Admin />} />
 
-      </Routes>
-    </main>
+        </Routes>
+      </main>
+      <Footer />
+    </>
 
   )
 }
