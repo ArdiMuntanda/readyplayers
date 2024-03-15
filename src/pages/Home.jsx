@@ -26,7 +26,7 @@ function Home() {
 
             </div>
             <article className=' sm:w-1/2 h-auto text-center sm:text-left '>
-                <h1 className='px-10 py-2 text-white text-2xl font-bold'>Value Statement</h1>
+                <h1 className='px-10 py-2 text-white text-4xl font-bold'>Value Statement</h1>
                 <p className='text-white px-10 pb-5'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Qui ab neque delectus excepturi aspernatur, fuga aperiam atque molestias ea vitae quae laborum tenetur. Vel mollitia obcaecati hic provident atque et!</p>
                 <Link to='/reservations/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Reservez</Link>
             </article>
@@ -54,7 +54,41 @@ dans un espace très confortable.</p>
 
         </div>
     </section>
+    <section>
+        <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Consoles</h2>
+        <article className='flex flex-wrap justify-center items-center'>
+            <div className='w-[85%] sm:w-[20%] shadow-md shadow-turquoise  h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
+                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <h3 className='font-bold text-lg'>Playstation 4</h3>
+            </div>
+            <div className='w-[85%] shadow-md shadow-turquoise sm:w-[20%] h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
+                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <h3 className='font-bold text-lg'>Playstation 5</h3>
+            </div>
+            <div className='w-[85%] sm:w-[20%] shadow-md shadow-turquoise h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
+                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <h3 className='font-bold text-lg'>Nintendo switch</h3>
+            </div>
+            <div className='w-[85%] sm:w-[20%] shadow-md shadow-turquoise h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
+                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <h3 className='font-bold text-lg'>Meta Quest 2</h3>
+            </div>
+            <div className='w-[85%] sm:w-[20%] shadow-md shadow-turquoise h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
+                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <h3 className='font-bold text-lg'>XBox</h3>
+            </div>
+        </article>
+    </section>
+    <section className=' bg-secondary-bg py-3 '>
+        <h2 className='text-white text-2xl text-center font-bold  my-4'>Localisation</h2>
+        <div className="sm:flex items-center justify-around margin-auto mb-8">
+            <img src="" alt="" className='w-[80%] sm:w-[40%]  h-[40vw] m-auto'/>
+            <p className='sm:w-[40%] text-center sm:text-left mt-3 text-white'>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas ex quidem accusantium atque itaque iure dolore veniam dolorem.
+            </p>
+        </div>
     <Newsletter />
+    </section>
     </>
   )
 }
