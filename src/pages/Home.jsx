@@ -78,17 +78,84 @@ dans un espace très confortable.</p>
                 <h3 className='font-bold text-lg'>XBox</h3>
             </div>
         </article>
+
+    </section>
+    <section className='text-center my-8'>
+        <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Jeux les plus populaires</h2>
+        <article className='flex flex-wrap justify-center items-center pb-8'>
+            <div className='w-[40%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  m-3'>
+                <div className='p-3 text-white text-center border-solid border-[2px] border-line-color '>
+                    <img src="" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg '/>
+                    <h3 className='font-bold text-lg'>Nom du jeu</h3>
+                </div>
+            </div>
+            <div className='w-[40%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  m-3'>
+                <div className='p-3 text-white text-center border-solid border-[2px] border-line-color '>
+                    <img src="" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg '/>
+                    <h3 className='font-bold text-lg'>Nom du jeu</h3>
+                </div>
+            </div>
+        </article>
+        <Link to='/jeux/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Voir plus</Link>
+    </section>
+    <section className=' bg-secondary-bg py-3'>
+        <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos compétitions en cours</h2>
+        <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
+            <div className='bg-primary-bg  p-3.5 w-15 rounded  h-15 ' > left </div>
+            
+            <div className='relative w-[85%] h-[100%] overflow-x-hidden'>
+                <div className='flex items-center justify-around absolute w-[200%] h-[100%] top-0 left-0'>
+                    <div className='bg-primary-bg w-[100%] sm:w-[40%]  mx-3 p-4'>
+                        <img src="" alt="" className='h-[50%] bg-secondary-bg mb-2'/>
+                        <h3 className='font-bold text-lg'>Competition Name</h3>
+                        <div className='flex justify-between mt-1.5'>
+                            <div>Game</div>
+                            <div className='bg-orange py-1 px-3 rounded'>M'inscrire</div>
+                        </div>
+
+
+                    </div>
+                    <div className='bg-primary-bg w-[100%] sm:w-[40%]  m-3 p-4'>
+                        <img src="" alt="" className='h-[50%] bg-secondary-bg mb-2'/>
+                        <h3 className='font-bold text-lg'>Competition Name</h3>
+                        <div className='flex justify-between mt-1.5'>
+                            <div>Game</div>
+                            <div className='bg-orange py-1 px-3 rounded'>M'inscrire</div>
+                        </div>
+
+
+                    </div>
+                    <div className='bg-primary-bg w-[100%] sm:w-[40%]  m-3 p-4'>
+                        <img src="" alt="" className='h-[50%] bg-secondary-bg mb-2'/>
+                        <h3 className='font-bold text-lg'>Competition Name</h3>
+                        <div className='flex justify-between mt-1.5'>
+                            <div>Game</div>
+                            <div className='bg-orange py-1 px-3 rounded'>M'inscrire</div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <div className='bg-primary-bg p-3.5 w-15 rounded h-15' > right </div>
+        </article>
+    </section>
+    <section>
+        <h2 className='text-white text-2xl text-center font-bold  my-4'>Classements hebdomadaires</h2>
+        
     </section>
     <section className=' bg-secondary-bg py-3 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Localisation</h2>
         <div className="sm:flex items-center justify-around margin-auto mb-8">
             <img src="" alt="" className='w-[80%] sm:w-[40%]  h-[40vw] m-auto'/>
             <p className='sm:w-[40%] text-center sm:text-left mt-3 text-white'>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas ex quidem accusantium atque itaque iure dolore veniam dolorem.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas ex quidem accusantium atque itaque iure dolore veniam dolorem. <br /><br />
+            <Link to='/reservations/' className=' px-4 py-1 text-white bg-turquoise rounded'>Reserver Maintenant</Link>
             </p>
         </div>
     <Newsletter />
     </section>
+    
     </>
   )
 }

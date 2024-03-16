@@ -12,7 +12,7 @@ export default {
       'turquoise': '#5FC2A7',
       'primary-bg': '#1E1E1E', 
       'secondary-bg': '#2C2C2C', 
-      'gray': '#444444', 
+      'line-color': '#444444', 
       'white': 'white'
     }
   },
