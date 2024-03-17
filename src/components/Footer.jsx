@@ -6,10 +6,10 @@ function Footer() {
         <footer className='text-white py-8 px-4'>
             <div className='sm:flex justify-around'>
 
-                <LinkList title='Basketball Clash' link={[
-            {text: 'Tournaments', url: '/events'},
-            {text: 'Teams', url: '/teams'},
-            {text: 'Rankings', url: '#'},
+                <LinkList title='Liens utiles' link={[
+            {text: 'Accueil', url: '/'},
+            {text: 'jeux', url: '/jeux/'},
+            {text: 'Compétitions', url: '/competitions/'},
         ]} />
                 <LinkList title='Rejoignez la partie' link={[
             {text: 'Contactez-nous', url: '/contacts/'},

@@ -36,18 +36,18 @@ function Home() {
         <h2 className='text-white text-2xl text-center font-bold  my-4'>What we offer</h2>
         <div className='flex flex-wrap justify-center items-center'>
             <div className=' w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10'>
-                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <img src="../images/jeux-de-societe.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto'/>
                 <h3 className='font-bold text-lg'>Un Lieu de divertissement</h3>
                 <p>Découvrez une large variété de jeux, sur différents support, 
 dans un espace très confortable.</p>
             </div>
             <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10'>
-                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <img src="../images/podium.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-4'/>
                 <h3 className='font-bold text-lg'>Lieu de compétition</h3>
-                <p>Compétissez dans divers tournois et gagnez des prix.</p>
+                <p>Compétissez dans divers tournois et gagnez des prix en tout genre.</p>
             </div>
             <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10'>
-                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <img src="../images/communaute.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-4'/>
                 <h3 className='font-bold text-lg'>Un Lieu pour Socialiser entre gamer</h3>
                 <p>Faites partie de la communauté de jeux vidéo , et de passionné de jeux de societé divers.</p>
             </div>
@@ -58,15 +58,15 @@ dans un espace très confortable.</p>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Consoles</h2>
         <article className='flex flex-wrap justify-center items-center'>
             <div className='w-[85%] sm:w-[20%] shadow-md shadow-turquoise  h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
-                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <img src="../images/playstation.png" alt="" className='h-[20vh] sm:h-[25vh] p-4 m-auto'/>
                 <h3 className='font-bold text-lg'>Playstation 4</h3>
             </div>
             <div className='w-[85%] shadow-md shadow-turquoise sm:w-[20%] h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
-                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <img src="../images/playstation.png" alt="" className='h-[20vh] sm:h-[25vh] p-4 m-auto'/>
                 <h3 className='font-bold text-lg'>Playstation 5</h3>
             </div>
             <div className='w-[85%] sm:w-[20%] shadow-md shadow-turquoise h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
-                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <img src="../images/nintendo-switch croped .png" alt="" className='h-[20vh] sm:h-[25vh] m-auto'/>
                 <h3 className='font-bold text-lg'>Nintendo switch</h3>
             </div>
             <div className='w-[85%] sm:w-[20%] shadow-md shadow-turquoise h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
@@ -74,7 +74,7 @@ dans un espace très confortable.</p>
                 <h3 className='font-bold text-lg'>Meta Quest 2</h3>
             </div>
             <div className='w-[85%] sm:w-[20%] shadow-md shadow-turquoise h-[30vh] sm:h-[40vh] bg-secondary-bg rounded p-3 text-white text-center m-10'>
-                <img src="" alt="" className='h-[20vh] sm:h-[25vh]'/>
+                <img src="../images/Xbox.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-3'/>
                 <h3 className='font-bold text-lg'>XBox</h3>
             </div>
         </article>
@@ -85,28 +85,40 @@ dans un espace très confortable.</p>
         <article className='flex flex-wrap justify-center items-center pb-8'>
             <div className='w-[40%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  m-3'>
                 <div className='p-3 text-white text-center border-solid border-[2px] border-line-color '>
-                    <img src="" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg '/>
+                    <img src="../images/covers/MK1.jpg" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg '/>
                     <h3 className='font-bold text-lg'>Nom du jeu</h3>
                 </div>
             </div>
             <div className='w-[40%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  m-3'>
                 <div className='p-3 text-white text-center border-solid border-[2px] border-line-color '>
-                    <img src="" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg '/>
+                    <img src="../images/covers/tekken.jpg" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg '/>
+                    <h3 className='font-bold text-lg'>Nom du jeu</h3>
+                </div>
+            </div>
+            <div className='w-[40%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  m-3'>
+                <div className='p-3 text-white text-center border-solid border-[2px] border-line-color '>
+                    <img src="../images/covers/MK1.jpg" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg '/>
+                    <h3 className='font-bold text-lg'>Nom du jeu</h3>
+                </div>
+            </div>
+            <div className='w-[40%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  m-3'>
+                <div className='p-3 text-white text-center border-solid border-[2px] border-line-color '>
+                    <img src="../images/covers/tekken.jpg" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg '/>
                     <h3 className='font-bold text-lg'>Nom du jeu</h3>
                 </div>
             </div>
         </article>
         <Link to='/jeux/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Voir plus</Link>
     </section>
-    <section className=' bg-secondary-bg py-3'>
+    <section className=' bg-secondary-bg py-3 px-3 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos compétitions en cours</h2>
         <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
-            <div className='bg-primary-bg  p-3.5 w-15 rounded  h-15 ' > left </div>
+            <div className='bg-primary-bg  p-3.5 w-15 rounded  h-15 ' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
             
-            <div className='relative w-[85%] h-[100%] overflow-x-hidden'>
-                <div className='flex items-center justify-around absolute w-[200%] h-[100%] top-0 left-0'>
+            <div className='relative w-[85%] h-[100%] overflow-hidden'>
+                <div className='flex items-center justify-around absolute w-[300%] sm:w-[150%] h-[100%] top-0 left-0'>
                     <div className='bg-primary-bg w-[100%] sm:w-[40%]  mx-3 p-4'>
-                        <img src="" alt="" className='h-[50%] bg-secondary-bg mb-2'/>
+                        <img src="../images/Cybermonday-Social-Media-Banner-2.png" alt="" className='h-[50vh] bg-secondary-bg mb-2 m-auto'/>
                         <h3 className='font-bold text-lg'>Competition Name</h3>
                         <div className='flex justify-between mt-1.5'>
                             <div>Game</div>
@@ -116,7 +128,7 @@ dans un espace très confortable.</p>
 
                     </div>
                     <div className='bg-primary-bg w-[100%] sm:w-[40%]  m-3 p-4'>
-                        <img src="" alt="" className='h-[50%] bg-secondary-bg mb-2'/>
+                        <img src="../images/Cybermonday-Social-Media-Banner-2.png" alt="" className='h-[50vh] bg-secondary-bg mb-2 m-auto'/>
                         <h3 className='font-bold text-lg'>Competition Name</h3>
                         <div className='flex justify-between mt-1.5'>
                             <div>Game</div>
@@ -126,7 +138,7 @@ dans un espace très confortable.</p>
 
                     </div>
                     <div className='bg-primary-bg w-[100%] sm:w-[40%]  m-3 p-4'>
-                        <img src="" alt="" className='h-[50%] bg-secondary-bg mb-2'/>
+                        <img src="" alt="" className='h-[50vh] bg-secondary-bg mb-2'/>
                         <h3 className='font-bold text-lg'>Competition Name</h3>
                         <div className='flex justify-between mt-1.5'>
                             <div>Game</div>
@@ -137,7 +149,7 @@ dans un espace très confortable.</p>
                     </div>
                 </div>
             </div>
-            <div className='bg-primary-bg p-3.5 w-15 rounded h-15' > right </div>
+            <div className='bg-primary-bg p-3.5 w-15 rounded h-15' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
         </article>
     </section>
     <section>
@@ -147,7 +159,7 @@ dans un espace très confortable.</p>
     <section className=' bg-secondary-bg py-3 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Localisation</h2>
         <div className="sm:flex items-center justify-around margin-auto mb-8">
-            <img src="" alt="" className='w-[80%] sm:w-[40%]  h-[40vw] m-auto'/>
+            <img src="../images/loc.png" alt="" className='w-[80%] sm:w-[40%]   m-auto border-[2px] border-line-color border-solid p-2 '/>
             <p className='sm:w-[40%] text-center sm:text-left mt-3 text-white'>
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas ex quidem accusantium atque itaque iure dolore veniam dolorem. <br /><br />
             <Link to='/reservations/' className=' px-4 py-1 text-white bg-turquoise rounded'>Reserver Maintenant</Link>
