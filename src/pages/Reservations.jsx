@@ -1,8 +1,100 @@
 import React from 'react'
+import Menu from '../components/Menu'
+import Title from '../components/Title'
+import { Link } from 'react-router-dom'
 
 function Reservations() {
   return (
-    <div>Reservations</div>
+    <>
+      <header className='bg-secondary-bg'>
+        <Menu />
+      </header>
+      <section className='py-5'>
+        <img src="../images/reservation.svg" alt="" className='hidden sm:block w-[50%] m-auto my-3'/>
+        <form action="" className='bg-secondary-bg w-[90%] sm:w-[70%] rounded px-6 py-8 text-white m-auto '>
+          <h1 className='text-2xl font-bold mb-3 text-center'>Formulaire de Reservation</h1>
+          <fieldset>
+            <h3 className='font-bold'>identité du client</h3>
+            <input type="text" name="username" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Votre nom d'utilisateur"/>
+            <input type="email" name="email" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre adresse Email'/>
+            <input type="text" name="tel" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone'/>
+          </fieldset>
+
+          <fieldset>
+            <h3 className='font-bold my-3'>Type de réservation</h3>
+            <p className='ml-3'>
+              Echelle de réservation <br />
+              <input type="radio" name="" id="complete" /> <label htmlFor="complete">Réserver la salle entière</label><br />
+              <input type="radio" name="" id="partial" /> <label htmlFor="partial">Réserver une place</label><br /><br />
+            </p>
+            <p className='ml-3'>
+              Type de tarification <br />
+              <input type="radio" name="" id="complete" /> <label htmlFor="complete">Réserver par heure</label><br />
+              <input type="radio" name="" id="complete" /> <label htmlFor="complete">Réserver par partie</label><br /><br />
+              <input type="radio" name="" id="complete" /> <label htmlFor="complete">Réserver par Journée</label><br /><br />
+            </p>
+          </fieldset>
+          <fieldset>
+            <h3 className='font-bold mb-3'>infomation de réservation</h3>
+            <div className='mb-2'>
+              <label >Durée de la session</label><br />
+              <input type="number" min={1} step={1} name="duration" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Durée en heure"/>
+            </div>
+            <div className='mb-2'>
+              <label >Date</label><br />
+              <input type="date" name="email" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre adresse Email'/>
+            </div>
+            <div className="mb-2">
+              <label >Heure</label><br />
+              <input type="time" name="tel" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone'/>
+
+            </div>
+          </fieldset>
+          <div className='text-left my-5'>
+          <Link to='/reservations/' className='my-10 px-4 py-1 text-white bg-orange rounded'>Réserver</Link>
+
+        </div>
+          
+        </form>
+      </section>
+      {/* <section className='bg-secondary-bg py-3'>
+        <Title>Résumé de la réservation</Title>
+        <div className='bg-primary-bg rounded w-[90%] sm:w-[70%] flex p-5 m-auto items-center'>
+          <div className=' w-[40%] h-[100%] bg-secondary-bg border-solid border-line-color border-[2px] p-2 mr-4' >
+            <img src="../images/playstation.png" alt="" className='w-[100%] h-[100%] '/>
+          </div>
+          <div className=''>
+            <ul className='text-white my-3 '>
+              <li>Nom d'utilisateur: <span className='font-bold'></span></li>
+              <li>Numéro de téléphone: <span className='font-bold'></span></li>
+              <li>Type de réservation: <span className='font-bold'></span></li>
+              <li>Date: <span className='font-bold'></span></li>
+              <li>Durée: <span className='font-bold'></span></li>
+              <li>heure:<span className='font-bold'></span></li>
+            </ul>
+            <div className='border-[2px] border-solid border-line-color text-center text-white'>
+              <h3>Prix à payer</h3>
+              <div className=' font-bold text-4xl '>
+                10 000 <span className='text-white opacity-80 text-2xl'>Fc</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div className='text-center my-5'>
+          <Link to='/reservations/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Confirmer</Link>
+
+        </div>
+      </section> */}
+      <section className='bg-secondary-bg p-3 text-white  '>
+        <div className='sm:w-[70%] m-auto bg-primary-bg rounded p-4'>
+          <Title>Attention</Title>
+          <p>Pour tout changement lié à votre réservation , veuillez nous contacter et nous le faire savoir dans les plus brève délai.</p>
+          
+        </div>
+        
+      </section>
+    </>
   )
 }
 

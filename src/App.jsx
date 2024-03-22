@@ -6,6 +6,7 @@ import Competitions from './pages/Competitions'
 import Contacts from './pages/Contacts'
 import Admin from './pages/Admin'
 import Footer from './components/Footer'
+import OneCompet from './pages/OneCompet'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/reservations/' element={<Reservations />} />
           <Route path='/competitions/' element={<Competitions />} />
+          <Route path='/competitions/:id' element={<OneCompet />} />
           <Route path='/contacts/' element={<Contacts />} />
           <Route path='/RP-admin/' element={<Admin />} />
 
