@@ -7,11 +7,12 @@ function CompertUnit2(props) {
         <Link to={'/competitions/'+props.id} >
             <img src={props.cover} alt="competition cover" className='h-[50vh] bg-secondary-bg mb-2 m-auto'/>
             <h3 className='font-bold text-lg'>{props.name}</h3>
+        </Link>
             <div className='flex justify-between mt-1.5'>
                 <div>{props.game}</div>
-                <Link to={'/competitions/'+props.id} className='bg-orange py-1 px-3 rounded'>M'inscrire</Link>
+                <div onClick={()=>props.openForm(true)} className='bg-orange py-1 px-3 rounded cursor-pointer'>M'inscrire</div>
             </div>
-        </Link>
+        
     </div>
   )
 }

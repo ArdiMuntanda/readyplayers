@@ -1,5 +1,6 @@
 import React from 'react'; 
 import LinkList from '../components/LinkList';
+import { Link } from 'react-router-dom';
 
 function Footer() {
     return (
@@ -16,12 +17,23 @@ function Footer() {
             {text: 'réserver Maintenant', url: 'reservations'},
             {text: 'Become a Sponsor', url: '#'},
         ]} />
+                <LinkList title='Nos coordonnées' link={[
+            {text: '+ 243 000 000 0000', url: '/contacts/'},
+            {text: 'Readyplayersdrc@gmail.com', url: '/contacts/'},
+            {text: '', url: ''},
+        ]} />
             </div>
             <h3 className='text-center font-bold text-lg my-3'>Suivez-nous sur les réseaux sociaux</h3>
             <section className='flex justify-center w-[85%] sm:w-[70%] m-auto '>
-                <img src="../images/icons/instagram.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
-                <img src="../images/icons/facebook.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
-                <img src="../images/icons/whatsapp.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                <a href="">
+                    <img src="../images/icons/instagram.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                </a>
+                <a href="">
+                    <img src="../images/icons/facebook.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                </a>
+                <a href="">
+                    <img src="../images/icons/whatsapp.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                </a>
             </section>
         </footer>
     ); 

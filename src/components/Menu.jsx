@@ -4,7 +4,9 @@ import { Link } from 'react-router-dom'
 function Menu() {
   return (
     <nav className='flex justify-between items-center '>
-        <img src="../images/logo.png" alt="Ready Players logo" className='h-6  m-4'/>
+        <Link to='/' >
+          <img src="../images/logo.png" alt="Ready Players logo" className='h-6  m-4'/> 
+        </Link>
         <div className='sm:flex m-4 hidden items-center'>
             <Link to='/' className='mx-3 my-0 text-white hover:text-turquoise '>Accueil</Link>
             <Link to='/reservations/' className='mx-3 my-0 text-white hover:text-turquoise '>Réservations</Link>

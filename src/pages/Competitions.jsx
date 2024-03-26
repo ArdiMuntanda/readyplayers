@@ -1,13 +1,25 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Menu from '../components/Menu'
 import CompertUnit2 from '../components/CompetUnit2'
 import Title from '../components/Title'
 import HebdoRanking from '../components/HebdoRanking'
 import { Link } from 'react-router-dom'
+import Modal from '../components/Modal'
 
 function Competitions() {
+  const [isOpen, setIsOpen] = useState(true);
+  function toggleModal (value) {
+    console.log(value)
+    setIsOpen(value);
+  }
   return (
     <>
+      {isOpen && 
+        <Modal isOpen={isOpen} toggle={toggleModal} >
+          <h1 className='font-bold text-2xl mb-3'>Formulaire d'inscription</h1>
+          <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Similique dicta culpa natus, aspernatur itaque rerum quia, provident reiciendis molestiae quo modi eius tempora omnis quidem rem quos impedit maxime repudiandae?</p>
+        </Modal>
+      }
       <header className='bg-secondary-bg'>
         <Menu />
       </header>
@@ -27,13 +39,13 @@ function Competitions() {
           <div className='py-2 px-4 m-3 bg-primary-bg rounded text-white opacity-80'>Ancienne</div>
         </nav>
         <div className='flex flex-wrap items-center justify-around p-8 pt-0'>
-          <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-          <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-          <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
+          <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' openForm={toggleModal} />
+          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
+          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
           
-          <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-          <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-          <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
+          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
+          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
+          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
 
         </div>
         <div className='text-center my-5'>
