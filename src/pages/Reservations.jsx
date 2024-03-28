@@ -24,20 +24,20 @@ function Reservations() {
             <h3 className='font-bold my-3'>Type de réservation</h3>
             <p className='ml-3'>
               Echelle de réservation <br />
-              <input type="radio" name="" id="complete" /> <label htmlFor="complete">Réserver la salle entière</label><br />
-              <input type="radio" name="" id="partial" /> <label htmlFor="partial">Réserver une place</label><br /><br />
+              <input type="radio" name="echelle" id="complete" /> <label htmlFor="complete">Réserver la salle entière</label><br />
+              <input type="radio" name="echelle" id="partial" /> <label htmlFor="partial">Réserver une place</label><br /><br />
             </p>
             <p className='ml-3'>
               Type de tarification <br />
-              <input type="radio" name="" id="complete" /> <label htmlFor="complete">Réserver par heure</label><br />
-              <input type="radio" name="" id="complete" /> <label htmlFor="complete">Réserver par partie</label><br /><br />
-              <input type="radio" name="" id="complete" /> <label htmlFor="complete">Réserver par Journée</label><br /><br />
+              <input type="radio" name="tarification" id="heure" /> <label htmlFor="heure">Réserver par heure</label><br />
+              <input type="radio" name="tarification" id="partie" /> <label htmlFor="partie">Réserver par partie</label><br />
+              <input type="radio" name="tarification" id="journee" /> <label htmlFor="journee">Réserver par Journée</label><br /><br />
             </p>
           </fieldset>
           <fieldset>
             <h3 className='font-bold mb-3'>infomation de réservation</h3>
             <div className='mb-2'>
-              <label >Durée de la session</label><br />
+              <label >Durée de la session (en heure)</label><br />
               <input type="number" min={1} step={1} name="duration" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Durée en heure"/>
             </div>
             <div className='mb-2'>

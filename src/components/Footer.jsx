@@ -26,13 +26,13 @@ function Footer() {
             <h3 className='text-center font-bold text-lg my-3'>Suivez-nous sur les réseaux sociaux</h3>
             <section className='flex justify-center w-[85%] sm:w-[70%] m-auto '>
                 <a href="">
-                    <img src="../images/icons/instagram.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                    <img src="../images/icons/instagram.png" className='w-[33%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
                 </a>
                 <a href="">
-                    <img src="../images/icons/facebook.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                    <img src="../images/icons/facebook.png" className='w-[33%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
                 </a>
                 <a href="">
-                    <img src="../images/icons/whatsapp.png" className='w-[10%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                    <img src="../images/icons/whatsapp.png" className='w-[33%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
                 </a>
             </section>
         </footer>

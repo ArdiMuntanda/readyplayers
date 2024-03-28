@@ -7,17 +7,49 @@ import { Link } from 'react-router-dom'
 import Modal from '../components/Modal'
 
 function Competitions() {
-  const [isOpen, setIsOpen] = useState(true);
-  function toggleModal (value) {
-    console.log(value)
+  const [isOpen, setIsOpen] = useState(false);
+  const [id, setId] = useState(null);
+  const [form, setForm] = useState({
+    username: '',
+    name: '',
+    email: '',
+    tel: '',
+    confirm: false,
+  })
+
+  function onFormChange(e) {
+    const {name, value} = e.target; 
+    setForm((prev) => {
+      return {
+        ...form, 
+        [name]: value
+      }
+    })
+  }
+  function onFormSubmit(e) {
+    e.preventDefault(); 
+    //http request to submit the form
+  }
+  function toggleModal (value, id) {
     setIsOpen(value);
+    setId(id);
   }
   return (
     <>
       {isOpen && 
-        <Modal isOpen={isOpen} toggle={toggleModal} >
+        <Modal isOpen={isOpen} toggle={toggleModal} style='mt-[120vh]'>
           <h1 className='font-bold text-2xl mb-3'>Formulaire d'inscription</h1>
-          <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Similique dicta culpa natus, aspernatur itaque rerum quia, provident reiciendis molestiae quo modi eius tempora omnis quidem rem quos impedit maxime repudiandae?</p>
+          <form >
+            <input type="text" name="username" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Votre nom d'utilisateur" onChange={onFormChange} value={form.username} /><br />
+            <input type="text" name="name" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre nom complet' onChange={onFormChange} value={form.name}/><br />
+            <input type="email" name="email" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre adresse Email' onChange={onFormChange} value={form.email} /><br />
+            <input type="text" name="tel" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone' onChange={onFormChange} value={form.tel} /><br />
+            <p>
+            <input type="checkbox" required id='confirm' name='confirm' className='m-3' onChange={(e) => setForm((prev) => {return {...prev, confirm: !form.confirm}})}/><label htmlFor="confirm">J'accepte tous <Link to={'/competitions/' + id} className='text-orange'>les termes et conditions </Link> liés à la participation à cette competition.</label>
+            </p>
+            <input type='submit' active={false}  className='my-3 px-4 py-1 text-white bg-orange rounded' value='Réserver' onClick={onFormSubmit}/>
+          </form>
+          
         </Modal>
       }
       <header className='bg-secondary-bg'>

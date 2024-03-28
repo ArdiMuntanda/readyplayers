@@ -19,6 +19,7 @@ function App() {
           <Route path='/competitions/:id' element={<OneCompet />} />
           <Route path='/contacts/' element={<Contacts />} />
           <Route path='/RP-admin/' element={<Admin />} />
+          <Route path='/RP-admin/:option' element={<Admin />} />
 
         </Routes>
       </main>

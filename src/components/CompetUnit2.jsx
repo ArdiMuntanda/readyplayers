@@ -10,7 +10,7 @@ function CompertUnit2(props) {
         </Link>
             <div className='flex justify-between mt-1.5'>
                 <div>{props.game}</div>
-                <div onClick={()=>props.openForm(true)} className='bg-orange py-1 px-3 rounded cursor-pointer'>M'inscrire</div>
+                <div onClick={()=>props.openForm(true, props.id)} className='bg-orange py-1 px-3 rounded cursor-pointer'>M'inscrire</div>
             </div>
         
     </div>
