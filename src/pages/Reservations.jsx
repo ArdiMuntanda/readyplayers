@@ -89,7 +89,7 @@ function Reservations() {
       <section className='bg-secondary-bg p-3 text-white  '>
         <div className='sm:w-[70%] m-auto bg-primary-bg rounded p-4'>
           <Title>Attention</Title>
-          <p>Pour tout changement lié à votre réservation , veuillez nous contacter et nous le faire savoir dans les plus brève délai.</p>
+          <p className='text-center sm:text-left'>Pour tout changement lié à votre réservation , veuillez nous contacter et nous le faire savoir dans les plus brève délai.</p>
           
         </div>
         

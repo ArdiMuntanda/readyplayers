@@ -114,7 +114,7 @@ dans un espace très confortable.</p>
     <section className=' bg-secondary-bg py-6 px-3 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos compétitions en cours</h2>
         <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
-            <div className='bg-primary-bg  p-3.5 w-15 rounded  h-15 ' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
+            <div className='bg-primary-bg  p-3.5 w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
             
             <div className='relative w-[85%] h-[100%] overflow-hidden'>
                 <div className='flex items-center justify-around absolute w-[300%] sm:w-[150%] h-[100%] top-0 left-0'>
@@ -123,13 +123,13 @@ dans un espace très confortable.</p>
                     <CompetUnit name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
                 </div>
             </div>
-            <div className='bg-primary-bg p-3.5 w-15 rounded h-15' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
+            <div className='bg-primary-bg p-3.5 w-15 rounded h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
         </article>
     </section>
     <section className=' bg-primary-bg py-6 px-3 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Classements hebdomadaires</h2>
         <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
-            <div className='bg-secondary-bg  p-3 w-15 rounded  h-12 ' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
+            <div className='bg-secondary-bg  p-3 w-15 rounded  h-12 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
             
             <div className='relative w-[85%] h-[100%] overflow-hidden '>
                 <div className='flex items-center justify-around absolute w-[300%] sm:w-[150%] h-[100%] top-0 left-0'>
@@ -140,31 +140,31 @@ dans un espace très confortable.</p>
                                 <h3 className='font-bold text-lg'>1</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>2</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>3</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>4</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
-                            <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
+                            <div className='flex justify-between  p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>5</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
-                                <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <h3 className='font-bold text-lg md:pr-4 '>Player Name</h3>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             
                         </div>
@@ -178,31 +178,31 @@ dans un espace très confortable.</p>
                                 <h3 className='font-bold text-lg'>1</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>2</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>3</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>4</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>5</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             
                         </div>
@@ -216,31 +216,31 @@ dans un espace très confortable.</p>
                                 <h3 className='font-bold text-lg'>1</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>2</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>3</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>4</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             <div className='flex justify-between p-2 items-center border-solid border-[2px] border-line-color rounded relative mt-3  '>
                                 <h3 className='font-bold text-lg'>5</h3>
                                 <img src={'../images/icons/utilisateur.png'} className='absolute w-14 h-14 rounded-[50%] left-8 bg-secondary-bg p-1 border-solid border-[2px] border-line-color' />
                                 <h3 className='font-bold text-lg'>Player Name</h3>
-                                <div className='text-sm'>information</div>
+                                <div className='text-sm hidden md:block'>information</div>
                             </div>
                             
                         </div>
@@ -251,7 +251,7 @@ dans un espace très confortable.</p>
                     
                 </div>
             </div>
-            <div className='bg-secondary-bg p-3 w-15 rounded h-12' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
+            <div className='bg-secondary-bg p-3 w-15 rounded h-12 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
         </article>
     </section>
     <section className=' bg-secondary-bg py-3 '>

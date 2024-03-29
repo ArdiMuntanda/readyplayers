@@ -7,7 +7,7 @@ function HebdoRanking() {
         <section className=' bg-primary-bg py-6 px-3 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Classements hebdomadaires</h2>
         <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
-            <div className='bg-secondary-bg  p-3 w-15 rounded  h-12 ' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
+            <div className='bg-secondary-bg  p-3 w-15 rounded  h-12 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
             
             <div className='relative w-[85%] h-[100%] overflow-hidden '>
                 <div className='flex items-center justify-around absolute w-[300%] sm:w-[150%] h-[100%] top-0 left-0'>
@@ -57,7 +57,7 @@ function HebdoRanking() {
                     
                 </div>
             </div>
-            <div className='bg-secondary-bg p-3 w-15 rounded h-12' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
+            <div className='bg-secondary-bg p-3 w-15 rounded h-12 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
         </article>
     </section>
     </>
