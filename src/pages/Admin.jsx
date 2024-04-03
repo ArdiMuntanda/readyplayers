@@ -5,18 +5,58 @@ import { Link, useParams } from 'react-router-dom';
 function Admin() {
   const [isActive, setIsActive] = useState("");
    const {option} = useParams(); 
+   const [consoleName, setConsoleName] = useState("");
+   const [isConsoleFormOpen, setIsConsoleForm] = useState(false);  
+   const [gameForm, setGameForm] = useState({
+    gameName: "",  
+    cover: "",  
+    console: "", 
+    isOpen: false 
+   }
+   ); 
+   const[Reservations, setReservations] = useState([{
+    id: 2,
+    name: "Ardi Muntanda", 
+    tel: "0836936104", 
+    date: "01/04/2024"
+   }])
+   const [selectedReservation, setSelectedReservation]  = useState(null); 
+   function gameFormSubmit(e) {
+    e.preventDefault(); 
+    //save the new game
+    
+    setGameForm((prev) => {return {...prev, isOpen: false}} )
+   }
+   function consoleFormSubmit(e) {
+    e.preventDefault(); 
+    //save the new game
+    setIsConsoleForm(false)
+   }
+   function onGameFormChange(e) {
+      const {name, value} = e.target; 
+      setGameForm((prev) => {
+        return {
+          ...prev, 
+          [name]: value
+        }
+      }); 
+   }
+   function onConsoleFormChange (e) {
+    const val = e.target.value; 
+    setConsoleName(val)
+   }
   return (
     <>
       <header className='bg-secondary-bg'>
         <Menu />
       </header>
       <h1 className='text-white text-center my-5 font-bold text-2xl'>Tableau de board</h1>
-      <nav className='flex m-4 text-white w-[100%] items-center justify-around'>
-        <Link to='/RP-admin/Reservations/' className={`rounded py-2 px-4 ${option == 'Reservations' ? 'bg-orange' : 'bg-secondary-bg'}`} >Reservations</Link >
-        <Link to='/RP-admin/Competitions/' className={`rounded py-2 px-4 ${option == 'Competitons' ? 'bg-orange' : 'bg-secondary-bg'}`} >Competitions</Link >
-        <Link to='/RP-admin/Clients/' className={`rounded py-2 px-4 ${option == 'Clients' ? 'bg-orange' : 'bg-secondary-bg'}`} >Clients</Link >
-        <Link to='/RP-admin/Classements/' className={`rounded py-2 px-4 ${option == 'Classements' ? 'bg-orange' : 'bg-secondary-bg'}`} >Classements</Link >
-        <Link to='/RP-admin/Games/' className={`rounded py-2 px-4 ${option == 'Games' ? 'bg-orange' : 'bg-secondary-bg'}`} >Games & Consoles</Link >
+      <nav className='flex flex-wrap m-4 text-white items-center justify-around'>
+        <Link to='/RP-admin/Reservations/' className={`rounded m-2 py-2 px-4 ${option == 'Reservations' ? 'bg-orange' : 'bg-secondary-bg'}`} >Reservations</Link >
+        <Link to='/RP-admin/Competitions/' className={`rounded m-2 py-2 px-4 ${option == 'Competitons' ? 'bg-orange' : 'bg-secondary-bg'}`} >Competitions</Link >
+        <Link to='/RP-admin/Clients/' className={`rounded m-2 py-2 px-4 ${option == 'Clients' ? 'bg-orange' : 'bg-secondary-bg'}`} >Clients</Link >
+        <Link to='/RP-admin/Classements/' className={`rounded m-2 py-2 px-4 ${option == 'Classements' ? 'bg-orange' : 'bg-secondary-bg'}`} >Classements</Link >
+        <Link to='/RP-admin/Games/' className={`rounded m-2 py-2 px-4 ${option == 'Games' ? 'bg-orange' : 'bg-secondary-bg'}`} >Games & Consoles</Link >
       </nav>
       <article className='p-5 bg-secondary-bg'>
         {option == 'Reservations' && 
@@ -25,8 +65,117 @@ function Admin() {
               <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
               <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
               </header> 
-            <article>
+            <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+              {selectedReservation != null && <>
+                <div className='w-[45%] relative text-white bg-primary-bg p-3 rounded'>
+                  <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedReservation(null)} />
+                  <h3 className='text-white font-bold text-2xl my-5 text-center'>Réservation 1</h3>
+                  <p>
+                      Nom du Client: <span></span><br />
+                      Numéro de téléphone: <span></span><br /><br />
+
+                      Date: <span></span><br />
+                      Heure: <span></span><br />
+                      durée: <span></span><br />
+
+                      console: <span></span><br /><br />
+
+                  </p>
+                </div>
+              </> }
+              <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                  <thead className='font-bold'>
+                    <tr>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Nom du Client</th>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>numéro de téléphone</th>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Reservations.map((reserv) => {
+                      return <tr key={reserv.id} onClick={() => setSelectedReservation(reserv.id)} className='cursor-pointer hover:bg-primary-bg'>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.id}</td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.name}</td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.tel}</td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.date}</td>
+                      
+                    </tr>
+                    })}
+                    
+                  </tbody>
+
+                </table>
               </article>         
+          </>
+        }
+        {option == 'Games' && 
+          <>
+            <header className='flex justify-between items-center'>
+              <h3 className='text-white font-bold text-2xl'>Consoles</h3>
+              <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setIsConsoleForm(true)} >Ajouter</button>
+            </header>
+            <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+                <form action="" className={` w-[80%] sm:w-[50%] text-white ${!isConsoleFormOpen && 'hidden'}`}>
+                  <h3 className='text-white font-bold text-xl'>Ajouter Une console</h3>
+                  <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="console"  value={consoleName} placeholder='Nom de la console' onChange={onConsoleFormChange}/><br />
+                  <label htmlFor="">Icône: </label><input type="file" name="icon" /><br />
+                  <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={consoleFormSubmit}>Ajouter</button>
+
+                </form>
+                <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                  <thead className='font-bold'>
+                    <tr>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Console</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
+                      
+                    </tr>
+                  </tbody>
+
+                </table>
+            </article> 
+
+            <header className='flex justify-between items-center'>
+              <h3 className='text-white font-bold text-2xl'>Games</h3>
+              <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setGameForm((prev) => {return {...prev, isOpen: true}} )}>Ajouter</button>
+            </header>
+            <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+                <form action="" className={` w-[80%] sm:w-[50%] text-white ${!gameForm.isOpen && 'hidden'}`}>
+                      <h3 className='text-white font-bold text-xl'>Ajouter Un Jeu</h3>
+                      <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="game"  value={gameForm.gameName} placeholder='Nom du jeu' onChange={onGameFormChange}/><br />
+                      <label htmlFor="">Couverture: </label><input type="file" name="icon" /><br />
+                      <label htmlFor="">Console:</label><select name="gameConsole" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez la console' value={gameForm.console} onChange={onGameFormChange}>
+                        <option value="1">PS4</option>
+                      </select><br />
+                      <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={gameFormSubmit}>Ajouter</button>
+
+                </form>
+            <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                  <thead className='font-bold'>
+                    <tr>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Jeu</th>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Console</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
+                      
+                    </tr>
+                  </tbody>
+
+                </table>
+            </article>       
+                  
           </>
         }
       </article>

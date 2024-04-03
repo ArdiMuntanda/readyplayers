@@ -14,8 +14,7 @@ function Footer() {
         ]} />
                 <LinkList title='Rejoignez la partie' link={[
             {text: 'Contactez-nous', url: '/contacts/'},
-            {text: 'réserver Maintenant', url: 'reservations'},
-            {text: 'Become a Sponsor', url: '#'},
+            {text: 'réserver Maintenant', url: 'reservations'}
         ]} />
                 <LinkList title='Nos coordonnées' link={[
             {text: '+ 243 000 000 0000', url: '/contacts/'},
@@ -26,13 +25,13 @@ function Footer() {
             <h3 className='text-center font-bold text-lg my-3'>Suivez-nous sur les réseaux sociaux</h3>
             <section className='flex justify-center w-[85%] sm:w-[70%] m-auto '>
                 <a href="https://www.instagram.com/ready_players__/">
-                    <img src="../images/icons/instagram.png" className='w-[33   %] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                    <img src="../images/icons/instagram.png" className='w-[33%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
                 </a>
                 <a href="https://web.facebook.com/people/Ready-Players/61556649189322/">
-                    <img src="../images/icons/facebook.png" className='w-[33    %] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                    <img src="../images/icons/facebook.png" className='w-[33%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
                 </a>
                 <a href="">
-                    <img src="../images/icons/whatsapp.png" className='w-[33    %] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
+                    <img src="../images/icons/whatsapp.png" className='w-[33%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
                 </a>
             </section>
         </footer>

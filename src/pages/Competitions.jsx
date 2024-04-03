@@ -70,7 +70,7 @@ function Competitions() {
           <div className='py-2 px-4 m-3 bg-primary-bg rounded text-white opacity-80'>En cours</div>
           <div className='py-2 px-4 m-3 bg-primary-bg rounded text-white opacity-80'>Ancienne</div>
         </nav>
-        <div className='flex flex-wrap items-center justify-around p-8 pt-0'>
+        <div className='flex flex-wrap items-center justify-around p-1 sm:p-8 pt-0'>
           <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' openForm={toggleModal} />
           <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
           <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
