@@ -125,15 +125,15 @@ dans un espace très confortable.</p>
                 <h3 className='font-bold text-lg'>Echecs</h3>
             </div>
             <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/nintendo-switch croped .png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
+                <img src="../images/pocker.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
                 <h3 className='font-bold text-lg'>Pocker</h3>
             </div>
             <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="" alt="" className='h-[15vh] sm:h-[20vh]'/>
+                <img src="../images/scrabble.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
                 <h3 className='font-bold text-lg'>Scrabble</h3>
             </div>
             <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/Xbox.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto p-3'/>
+                <img src="../images/monopoly.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
                 <h3 className='font-bold text-lg'>Monopoly</h3>
             </div>
         </article>
@@ -142,7 +142,7 @@ dans un espace très confortable.</p>
     <section className=' bg-secondary-bg py-6 px-1 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos compétitions en cours</h2>
         <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
-            <div className='bg-primary-bg p-2 sm:p-3.5 w-8 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
+            <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
             
             <div className='relative w-[85%] h-[100%] overflow-hidden'>
                 <div className='flex items-center justify-around absolute w-[300%] sm:w-[150%] h-[100%] top-0 left-0'>
@@ -151,13 +151,13 @@ dans un espace très confortable.</p>
                     <CompetUnit name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
                 </div>
             </div>
-            <div className='bg-primary-bg p-2 sm:p-3.5 w-8 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
+            <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
         </article>
     </section>
     <section className=' bg-primary-bg py-6 px-3 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Classements hebdomadaires</h2>
         <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
-            <div className='bg-secondary-bg p-2 sm:p-3.5 w-8 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
+            <div className='bg-secondary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
             
             <div className='relative w-[85%] h-[100%] overflow-hidden '>
                 <div className='flex items-center justify-around absolute w-[300%] sm:w-[150%] h-[100%] top-0 left-0'>
@@ -166,7 +166,7 @@ dans un espace très confortable.</p>
                     <RankCard competition="Competition Name" /> 
                 </div>
             </div>
-            <div className='bg-secondary-bg p-2 sm:p-3.5 w-8 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
+            <div className='bg-secondary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
         </article>
     </section>
     <section className=' bg-secondary-bg py-3 '>

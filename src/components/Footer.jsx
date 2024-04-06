@@ -14,7 +14,7 @@ function Footer() {
         ]} />
                 <LinkList title='Rejoignez la partie' link={[
             {text: 'Contactez-nous', url: '/contacts/'},
-            {text: 'réserver Maintenant', url: 'reservations'}
+            {text: 'Réserver Maintenant', url: 'reservations'}
         ]} />
                 <LinkList title='Nos coordonnées' link={[
             {text: '+ 243 000 000 0000', url: '/contacts/'},

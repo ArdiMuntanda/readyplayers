@@ -53,7 +53,7 @@ function Admin() {
       <h1 className='text-white text-center my-5 font-bold text-2xl'>Tableau de board</h1>
       <nav className='flex flex-wrap m-4 text-white items-center justify-around'>
         <Link to='/RP-admin/Reservations/' className={`rounded m-2 py-2 px-4 ${option == 'Reservations' ? 'bg-orange' : 'bg-secondary-bg'}`} >Reservations</Link >
-        <Link to='/RP-admin/Competitions/' className={`rounded m-2 py-2 px-4 ${option == 'Competitons' ? 'bg-orange' : 'bg-secondary-bg'}`} >Competitions</Link >
+        <Link to='/RP-admin/Competitions/' className={`rounded m-2 py-2 px-4 ${option == 'Competitions' ? 'bg-orange' : 'bg-secondary-bg'}`} >Competitions</Link >
         <Link to='/RP-admin/Clients/' className={`rounded m-2 py-2 px-4 ${option == 'Clients' ? 'bg-orange' : 'bg-secondary-bg'}`} >Clients</Link >
         <Link to='/RP-admin/Classements/' className={`rounded m-2 py-2 px-4 ${option == 'Classements' ? 'bg-orange' : 'bg-secondary-bg'}`} >Classements</Link >
         <Link to='/RP-admin/Games/' className={`rounded m-2 py-2 px-4 ${option == 'Games' ? 'bg-orange' : 'bg-secondary-bg'}`} >Games & Consoles</Link >
@@ -67,7 +67,7 @@ function Admin() {
               </header> 
             <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
               {selectedReservation != null && <>
-                <div className='w-[45%] relative text-white bg-primary-bg p-3 rounded'>
+                <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
                   <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedReservation(null)} />
                   <h3 className='text-white font-bold text-2xl my-5 text-center'>Réservation 1</h3>
                   <p>
@@ -178,6 +178,16 @@ function Admin() {
                   
           </>
         }
+        {option == 'Competitions' && <>
+          <header className='m-auto text-center'>
+            <input type="search" name="search" id="" placeholder='Date ou nom de la competition' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
+            <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
+          </header> 
+          <article>
+            
+          </article>
+               
+        </> }
       </article>
     </>
   )
