@@ -2,7 +2,7 @@ const { json } = require('express');
 const sql = require('../config/db'); 
 
 
-exports.getGame = (req, res) => {
+exports.getGames = (req, res) => {
     sql`
     select *
     from games inner join consoles on games.console = consoles.id
@@ -29,7 +29,10 @@ exports.getOneGame = (req, res) => {
 exports.createGame = (req, res) => {
     const game = req.body;
     console.log(game);
-
+    if (req.file) {
+      const url = req.protocole + '://' + req.get('host');
+      game.cover = url + '/images/games/'+ req.file.filename;
+    }
     sql`
     insert into games (name, console, cover) values (${game.name}, ${game.console}, ${game.cover})
   `.then((result) => {
@@ -94,6 +97,10 @@ exports.getOneConsole = (req, res) => {
 exports.createConsole = (req, res) => {
     const console = req.body;
     console.log(console);
+    if (req.file) {
+      const url = req.protocole + '://' + req.get('host');
+      console.icon = url + '/images/consoles/'+ req.file.filename;
+    }
 
     sql`
     insert into consoles (name, icon) values (${console.name}, ${console.icon})
@@ -107,7 +114,10 @@ exports.createConsole = (req, res) => {
 exports.updateConsole = (req, res) => {
     const console = req.body;
     console.log(console);
-
+    if (req.file) {
+      const url = req.protocole + '://' + req.get('host');
+      console.icon = url + '/images/consoles/'+ req.file.filename;
+    }
     sql`
     update consoles set name = ${console.name} , console = ${console.icon}  where id = ${req.params.id}
   `.then(() => {

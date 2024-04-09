@@ -19,7 +19,7 @@ app.use(express.json());
 
 app.use("/api/clients", clientsRoutes); 
 app.use("/api/reservations", reservationRoutes); 
-app.use("api/games/", gamesRoutes);
+app.use("api/games", gamesRoutes);
 app.use("/api/competitions", competitionsRoutes); 
 
 app.listen(port, () => {

@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
-import Menu from '../components/Menu'
+import React, { useState } from 'react';
+import Menu from '../components/Menu';
 import { Link, useParams } from 'react-router-dom';
+import CompetitionCard from '../components/CompetitionCard';
 
 function Admin() {
   const [isActive, setIsActive] = useState("");
@@ -20,7 +21,32 @@ function Admin() {
     tel: "0836936104", 
     date: "01/04/2024"
    }])
+   const[clients, setClients] = useState([{
+    id: 1, 
+    avatar: '../../images/icons/utilisateur.png', 
+    name: "Competition Name",
+    tel: "0836936104", 
+    date: "Date", 
+   }, {
+    id: 2, 
+    avatar: '../../images/icons/utilisateur.png', 
+    name: "Competition Name", 
+    tel: "0836936104",
+    date: "Date", 
+   }])
    const [selectedReservation, setSelectedReservation]  = useState(null); 
+   const [selectedClient, setSelectedClient]  = useState(null); 
+   const [competitions, setCompetitions] = useState([{
+    id: null, 
+    flyer: '../../images/Cybermonday-Social-Media-Banner-2.png', 
+    name: "Competition Name", 
+    date: "Date", 
+    description: "", 
+    price: null, 
+    game: null, 
+    nbr_participants: null 
+   }]); 
+   const [selectedCompetition, setSelectedComp] = useState(null); 
    function gameFormSubmit(e) {
     e.preventDefault(); 
     //save the new game
@@ -44,6 +70,9 @@ function Admin() {
    function onConsoleFormChange (e) {
     const val = e.target.value; 
     setConsoleName(val)
+   }
+   function selectCompet(id) {
+    setSelectedComp(id); 
    }
   return (
     <>
@@ -184,10 +213,74 @@ function Admin() {
             <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
           </header> 
           <article>
-            
+            {selectedCompetition === null 
+            ? <>
+              {competitions.map((compet) => {
+                return <CompetitionCard key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} />
+              })}
+            </> 
+            : <>
+                <div className='w-[95%] sm:w-80%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                  <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp  (null)} />
+                  <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom de la Competition</h3>
+                  <p>
+                      Date: <span></span><br />
+                      Description: <br />
+                      <p></p>
+
+                      Nombre de participants: <span></span><br />
+                      <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mr-5' >Modifier</button>
+                      <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' >Supprimer</button>
+
+                  </p>
+                </div>
+            </>}
           </article>
                
         </> }
+        {option == 'Clients' && 
+          <>
+            <header className='m-auto text-center'>
+              <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
+              <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
+              </header> 
+            <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+              {selectedClient != null && <>
+                <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                  <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedClient(null)} />
+                  <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom du client</h3>
+                  <p>
+                      username: <span></span><br />
+                      Numéro de téléphone: <span></span><br /><br />
+
+                      Date d'enregistrement: <span></span><br />
+                  </p>
+                </div>
+              </> }
+              <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                  <thead className='font-bold'>
+                    <tr>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Nom du Client</th>
+                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>numéro de téléphone</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {clients.map((client) => {
+                      return <tr key={client.id} onClick={() => setSelectedClient(client.id)} className='cursor-pointer hover:bg-primary-bg'>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.id}</td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.name}</td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.tel}</td>
+                      
+                    </tr>
+                    })}
+                    
+                  </tbody>
+
+                </table>
+              </article>         
+          </>
+        }
       </article>
     </>
   )

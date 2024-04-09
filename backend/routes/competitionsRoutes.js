@@ -4,8 +4,8 @@ const competCtrl = require('../controllers/competCtrl');
 
 Router.get("/", competCtrl.getCompetitions);
 Router.get('/:id', competCtrl.getOneCompet);
-Router.post('/', competCtrl.createCompetition);
-Router.put('/:id', competCtrl.updateCompetition);
+Router.post('/', multer.singleImgUpload('flyer'), competCtrl.createCompetition);
+Router.put('/:id', multer.singleImgUpload('flyer'), competCtrl.updateCompetition);
 Router.delete('/:id', competCtrl.deleteCompetition);
 Router.get("/:compet_id/participant/", competCtrl.getAllParticipant);
 Router.post('/participant/', competCtrl.addParticipant);

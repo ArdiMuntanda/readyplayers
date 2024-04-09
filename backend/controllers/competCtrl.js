@@ -36,9 +36,15 @@ exports.getOneCompet = (req, res) => {
 exports.createCompetition = (req, res) => {
     const compet = req.body;
     console.log(compet);
+    if (req.file) {
+      const url = req.protocole + '://' + req.get('host');
+      compet.flyer = url + '/images/flyers/'+ req.file.filename;
+    } else {
+      compet.flyer = null;
+    }
 
     sql`
-    insert into competitions (name, date, description, price, game, nbr_participants) values (${compet.name}, ${compet.date}, ${compet.description}, ${compet.price}, ${compet.game}, ${compet.nbr_participants})
+    insert into competitions (name, flyer, date, description, price, game, nbr_participants) values (${compet.name}, ${compet.flyer}, ${compet.date}, ${compet.description}, ${compet.price}, ${compet.game}, ${compet.nbr_participants})
   `.then((result) => {
     res.status(200).json(compet); 
   }).catch((error) => {
@@ -53,9 +59,14 @@ exports.createCompetition = (req, res) => {
 exports.updateCompetition = (req, res) => {
     const compet = req.body;
     console.log(compet);
-
+    if (req.file) {
+      const url = req.protocole + '://' + req.get('host');
+      compet.flyer = url + '/images/flyers/'+ req.file.filename;
+    } else {
+      compet.flyer = null;
+    }
     sql`
-    update competitions set name = ${compet.name}, date = ${compet.date}, description = ${compet.description}, price = ${compet.price}, game = ${compet.game}, nbr_participants = ${compet.nbr_participants}  where id = ${req.params.id}
+    update competitions set name = ${compet.name}, flyer=${compet.flyer}, date = ${compet.date}, description = ${compet.description}, price = ${compet.price}, game = ${compet.game}, nbr_participants = ${compet.nbr_participants}  where id = ${req.params.id}
   `.then(() => {
     res.status(200).json(compet); 
   }).catch((error) => {
