@@ -17,9 +17,10 @@ const server = http.createServer(app);
 app.use(cors());
 app.use(express.json()); 
 
+app.use(express.static('./images'))
 app.use("/api/clients", clientsRoutes); 
 app.use("/api/reservations", reservationRoutes); 
-app.use("api/games", gamesRoutes);
+app.use("/api/games", gamesRoutes);
 app.use("/api/competitions", competitionsRoutes); 
 
 app.listen(port, () => {

@@ -1,8 +1,9 @@
 const express = require('express');
 const Router = express.Router(); 
 const competCtrl = require('../controllers/competCtrl');
-
+const multer = require('../config/multerConfig');
 Router.get("/", competCtrl.getCompetitions);
+Router.get("/n/:number", competCtrl.getNCompetitions);
 Router.get('/:id', competCtrl.getOneCompet);
 Router.post('/', multer.singleImgUpload('flyer'), competCtrl.createCompetition);
 Router.put('/:id', multer.singleImgUpload('flyer'), competCtrl.updateCompetition);

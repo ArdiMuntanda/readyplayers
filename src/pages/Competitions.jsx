@@ -5,6 +5,7 @@ import Title from '../components/Title'
 import HebdoRanking from '../components/HebdoRanking'
 import { Link } from 'react-router-dom'
 import Modal from '../components/Modal'
+import axios from 'axios'
 
 function Competitions() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +17,7 @@ function Competitions() {
     tel: '',
     confirm: false,
   })
-
+  const [msg, setMsg] = useState("");
   function onFormChange(e) {
     const {name, value} = e.target; 
     setForm((prev) => {
@@ -29,6 +30,45 @@ function Competitions() {
   function onFormSubmit(e) {
     e.preventDefault(); 
     //http request to submit the form
+    axios.get("http://localhost:3000/api/clients/"+form.tel).then((response) => {
+      if (response.length === 1) {
+        axios.post('http://localhost:3000/api/participant/', {
+          client_id: response[0].id, 
+          competition_id: id
+        })
+        .then((response) => {
+          if (response.status === true) {
+            toggleModal(false, null); 
+          }
+        }).catch((error) => {
+          setMsg("Une erreure s'est produite lors de votre inscription");
+        })
+      } else {
+        axios.post("http://localhost:3000/api/clients/", {
+          "avatar": "", 
+          "username": form.username, 
+          "fullname": form.name, 
+          "tel": form.tel
+        }).then((response) => {
+          if(response.tel != "") {
+            axios.get("http://localhost:3000/api/clients/"+response.tel).then((res) => {
+              axios.post('http://localhost:3000/api/participant/', {
+                client_id: response[0].id, 
+                competition_id: id
+              })
+              .then((response) => {
+                if (response.status === true) {
+                  toggleModal(false, null); 
+                }
+              }).catch((error) => {
+                setMsg("Une erreure s'est produite lors de votre inscription");
+              })
+            })
+          }
+        })
+      }
+    })
+    
   }
   function toggleModal (value, id) {
     setIsOpen(value);
@@ -48,6 +88,7 @@ function Competitions() {
             <input type="checkbox" required id='confirm' name='confirm' className='m-3' onChange={(e) => setForm((prev) => {return {...prev, confirm: !form.confirm}})}/><label htmlFor="confirm">J'accepte tous <Link to={'/competitions/' + id} className='text-orange'>les termes et conditions </Link> liés à la participation à cette competition.</label>
             </p>
             <input type='submit' active={false}  className='my-3 px-4 py-1 text-white bg-orange rounded' value='Réserver' onClick={onFormSubmit}/>
+            {msg != "" && <><span>{msg}</span></>}
           </form>
           
         </Modal>

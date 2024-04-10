@@ -8,6 +8,22 @@ exports.getCompetitions = (req, res) => {
     from competitions
   `.then((compet) => {
     console.log(compet); 
+    res.status(200).json(compet)
+  }).catch((error) => {
+    console.log(error);
+    res.status(400).json({
+        msg: "Une erreur s'est produite",
+        error: error,
+    }) 
+  })  
+}
+exports.getNCompetitions = (req, res) => {
+    sql`
+    select *
+    from competitions order by id desc limit ${req.params.number} 
+  `.then((compet) => {
+    console.log(compet); 
+    res.status(200).json(compet)
   }).catch((error) => {
     console.log(error);
     res.status(400).json({
@@ -115,7 +131,11 @@ exports.addParticipant = (req, res) => {
     sql`
     insert into participants (client_id, competition_id) values (${part.client_id}, ${part.competition_id})
   `.then(() => {
-    res.status(200).json(part); 
+    res.status(200).json({
+      data: part, 
+      status: true, 
+      msg: "vous êtes inscrit"
+    }); 
   }).catch((error) => {
     console.log(error); 
     res.status(400).json({

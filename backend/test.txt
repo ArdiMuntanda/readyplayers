@@ -1,7 +1,7 @@
 http://localhost:3000/api/clients/
 
 ###
-http://localhost:3000/api/clients/1
+http://localhost:3000/api/clients/6
 
 ###
 
@@ -29,4 +29,4 @@ Content-Type: application/json
 DELETE http://localhost:3000/api/clients/2
 
 ###
-http://localhost:3000/api/reservations/client/artios
+http://localhost:3000/api/competitions/n/3

@@ -5,8 +5,107 @@ import Newsletter from '../components/Newsletter'
 import CompetUnit from '../components/CompetUnit'
 import RankElement from '../components/RankElement'
 import RankCard from '../components/RankCard'
+import { useState } from 'react'
+import { useEffect } from 'react'
+import axios from 'axios'; 
 
 function Home(props) {
+    const [consoles, setConsoles] = useState([]); 
+    const [games, setGames] = useState([]);
+    const [boardGames, setBoardGames] = useState([]); 
+    const [competitions, setCompetitions] = useState([
+        {
+            id: 1, 
+            name: 'competition 1', 
+            flyer: '../images/Cybermonday-Social-Media-Banner-2.png', 
+
+        },
+        {
+            id: 2, 
+            name: 'competition 2', 
+            flyer: '../images/Competition.svg', 
+
+        },
+        {
+            id: 3, 
+            name: 'competition 2', 
+            flyer: '../images/Competition.svg', 
+
+        }
+    ]); 
+    const [currentCompet, setCurrentCompet] = useState(0);
+    const [ranks, setRanks] = useState([
+        {
+            id: 1 , 
+            name: 'Competition Name', 
+            ranking: [2,2,2,2,2]
+        }, 
+        {
+            id: 2 , 
+            name: 'Competition Name', 
+            ranking: [2,2,2,2,2]
+        }, 
+        {
+            id: 3 , 
+            name: 'Competition Name', 
+            ranking: [2,2,2,2,2]
+        }, 
+    ]); 
+    const [currentRanks, setCurrentRanks] = useState(0);
+    
+    function previousCompet() {
+        if (currentCompet == 0) setCurrentCompet(competitions.length -1);
+        else setCurrentCompet(currentCompet-1);
+    }
+    function nextCompet() {
+        if (currentCompet == competitions.length -1) setCurrentCompet(0);
+        else setCurrentCompet(currentCompet+1);
+    }
+    function previousRanks() {
+        if (currentRanks == 0) setCurrentRanks(ranks.length -1);
+        else setCurrentRanks(currentRanks-1); 
+        console.log(currentRanks);
+    }
+    function nextRanks() {
+        if (currentRanks == ranks.length -1) setCurrentRanks(0);
+        else setCurrentRanks(currentRanks+1);
+        console.log(currentRanks); 
+    }
+    
+    useEffect(() => {
+        axios.get('http://localhost:3000/api/games/consoles/').then((response) => {
+            console.log(response.data)
+            if(response.data.length != 0) {
+                setConsoles(response.data);
+            }
+        })
+
+        return () => {
+            setConsoles([]); 
+        }
+    }, [])
+    useEffect(() => {
+        axios.get('http://localhost:3000/api/games/').then((res) => {
+            if(res.data.length != 0) {
+                setGames(res.data.filter((game) => game.console !== null));
+            }
+        })
+
+        return () => {
+            setGames([]); 
+        }
+    }, [])
+    useEffect(() => {
+        axios.get('http://localhost:3000/api/games/consoles/').then((response) => {
+            if(response.length != 0) {
+                setBoardGames(response.data.filter((game) => game.console === null ));
+            }
+        })
+
+        return () => {
+            setBoardGames([]); 
+        }
+    }, [])
   return (
     <>
     <header className='w-100'>
@@ -60,113 +159,77 @@ dans un espace très confortable.</p>
     <section>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Consoles</h2>
         <article className='flex flex-wrap justify-center items-center'>
-            <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/playstation.png" alt="" className='h-[15vh] sm:h-[20vh] p-4 m-auto'/>
-                <h3 className='font-bold text-lg'>Playstation 4</h3>
-            </div>
-            <div className='w-[40%] shadow-md shadow-turquoise sm:w-[20%]  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/playstation.png" alt="" className='h-[15vh] sm:h-[20vh] p-4 m-auto'/>
-                <h3 className='font-bold text-lg'>Playstation 5</h3>
-            </div>
-            <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/nintendo-switch croped .png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
-                <h3 className='font-bold text-lg'>Nintendo switch</h3>
-            </div>
-            <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="" alt="" className='h-[15vh] sm:h-[20vh]'/>
-                <h3 className='font-bold text-lg'>Meta Quest 2</h3>
-            </div>
-            <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/Xbox.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto p-3'/>
-                <h3 className='font-bold text-lg'>XBox</h3>
-            </div>
+            {consoles.length != 0 ? consoles.map((console) => {
+                return <div key={console.id} className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
+                        <img src={console.icon} alt="console icon" className='h-[15vh] sm:h-[20vh] p-3 m-auto'/>
+                        <h3 className='font-bold text-lg'>{console.name}</h3>
+                    </div>
+                })
+                : <p className='text-white text-xl h-[20vh]'>Aucune console n'a été trouvée ...</p>
+            }
         </article>
 
     </section>
     <section className='text-center my-8'>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Jeux les plus populaires</h2>
         <article className='flex flex-wrap justify-around items-center pb-8'>
-            <div className='w-[80%] sm:w-[20%]   h-[60vh] sm:h-[55vh]  sm:m-3'>
-                <div className=' p-1 sm:p-3 text-white text-center border-solid border-[2px] border-line-color '>
-                    <img src="../images/covers/MK1.jpg" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg m-auto'/>
-                    <h3 className='font-bold text-lg'>Nom du jeu</h3>
-                </div>
-            </div>
-            <div className='w-[80%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  sm:m-3'>
-                <div className='p-1 sm:p-3 text-white text-center border-solid border-[2px] border-line-color '>
-                    <img src="../images/covers/tekken.jpg" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg m-auto '/>
-                    <h3 className='font-bold text-lg'>Nom du jeu</h3>
-                </div>
-            </div>
-            <div className='w-[80%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  sm:m-3'>
-                <div className='p-1 sm:p-3 text-white text-center border-solid border-[2px] border-line-color '>
-                    <img src="../images/covers/MK1.jpg" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg m-auto'/>
-                    <h3 className='font-bold text-lg'>Nom du jeu</h3>
-                </div>
-            </div>
-            <div className='w-[80%] sm:w-[20%]  h-[60vh] sm:h-[55vh]  sm:m-3'>
-                <div className='p-1 sm:p-3 text-white text-center border-solid border-[2px] border-line-color '>
-                    <img src="../images/covers/tekken.jpg" alt="" className='h-[50vh] sm:h-[50vh] bg-secondary-bg m-auto'/>
-                    <h3 className='font-bold text-lg'>Nom du jeu</h3>
-                </div>
-            </div>
+            {games.length != 0 ? console.log(games)
+            : <p className='text-white text-xl h-[20vh]'>Aucun jeux n'as été trouvé ...</p>
+            }
         </article>
         <Link to='/jeux/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Voir plus</Link>
     </section>
     <section className='py-3'>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Jeux de société</h2>
         <article className='flex flex-wrap justify-center items-center'>
-            <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/billard.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
-                <h3 className='font-bold text-lg'>Billard</h3>
-            </div>
-            <div className='w-[40%] shadow-md shadow-turquoise sm:w-[20%]  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/chess.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
-                <h3 className='font-bold text-lg'>Echecs</h3>
-            </div>
-            <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/pocker.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
-                <h3 className='font-bold text-lg'>Pocker</h3>
-            </div>
-            <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/scrabble.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
-                <h3 className='font-bold text-lg'>Scrabble</h3>
-            </div>
-            <div className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise  bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
-                <img src="../images/monopoly.png" alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
-                <h3 className='font-bold text-lg'>Monopoly</h3>
-            </div>
+            {boardGames.length != 0 ? boardGames.map((boardGame) => <div key={boardGame.id} className='w-[40%] sm:w-[20%] shadow-md shadow-turquoise bg-secondary-bg rounded p-3 text-white text-center m-3 sm:m-10'>
+                    <img src={boardGame.cover} alt="" className='h-[15vh] sm:h-[20vh] m-auto'/>
+                    <h3 className='font-bold text-lg'>{boardGame.name}</h3>
+                </div>)
+            : <p className='text-white text-xl h-[20vh]'>Aucun Jeux de société n'a été trouvé ...</p>
+            }
         </article>
-
     </section>
     <section className=' bg-secondary-bg py-6 px-1 '>
-        <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos compétitions en cours</h2>
-        <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
-            <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
-            
-            <div className='relative w-[85%] h-[100%] overflow-hidden'>
-                <div className='flex items-center justify-around absolute w-[300%] sm:w-[150%] h-[100%] top-0 left-0'>
-                    <CompetUnit name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-                    <CompetUnit name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-                    <CompetUnit name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
+    <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos compétitions en cours</h2>
+    <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
+        {competitions.length === 0 ? <p className='text-white text-xl text-center w-[100%]'>Aucune Competition n'a été trouvée ...</p>
+        : <>
+            <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' onClick={previousCompet} > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
+
+                <div className='relative w-[85%] h-[100%] overflow-hidden'>
+                <div className={`flex  transition ease-out duration-40 items-center justify-around  w-[${competitions.length * 100}%] sm:w-[${competitions.length * 50}%] h-[100%] `} style={{
+                    transform: `translateX(${currentCompet*(- 100 / competitions.length)}%)`
+                }}>  
+                {competitions.map((compet) => <CompetUnit key={compet.id} name={compet.name} cover={compet.flyer} game='Game' />)}
                 </div>
             </div>
-            <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
-        </article>
+            <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' onClick={nextCompet}> <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
+        </>}
+            
+    </article>
+        
+        
+        
     </section>
     <section className=' bg-primary-bg py-6 px-3 '>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Classements hebdomadaires</h2>
         <article className=' w-[100%]  h-[65vh] sm:h-[75vh] text-white  flex justify-between items-center'>
-            <div className='bg-secondary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
+            {ranks.length === 0 ? <p className='text-white text-xl text-center w-[100%]'>Aucun Classement n'a été trouvé ...</p>
+        : <>
+            <div className='bg-secondary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer'  onClick={previousRanks}> <img src="../images/icons/previous.png" alt="previous button" className='w-4'/> </div>
             
             <div className='relative w-[85%] h-[100%] overflow-hidden '>
-                <div className='flex items-center justify-around absolute w-[300%] sm:w-[150%] h-[100%] top-0 left-0'>
-                    <RankCard competition="Competition Name" /> 
-                    <RankCard competition="Competition Name" /> 
-                    <RankCard competition="Competition Name" /> 
+                <div className={`flex  transition ease-out duration-40 items-center justify-around w-[${ranks.length * 100}%] sm:w-[${ranks.length * 50}%] h-[100%] `} style={{
+                    transform: `translateX(${- currentRanks * (100 / ranks.length)}%)`
+                }}>
+                    {ranks.map((rank) => <RankCard key={rank.id} competition={rank.name} ranking={rank.ranks} /> )}
+                    
+                    
                 </div>
             </div>
-            <div className='bg-secondary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' > <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
+            <div className='bg-secondary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' onClick={nextRanks}> <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>
+            </>}
         </article>
     </section>
     <section className=' bg-secondary-bg py-3 '>

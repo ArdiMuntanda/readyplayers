@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import Menu from '../components/Menu';
 import { Link, useParams } from 'react-router-dom';
 import CompetitionCard from '../components/CompetitionCard';
+import axios from 'axios';
+import { useEffect } from 'react';
 
 function Admin() {
   const [isActive, setIsActive] = useState("");
@@ -9,7 +11,7 @@ function Admin() {
    const [consoleName, setConsoleName] = useState("");
    const [isConsoleFormOpen, setIsConsoleForm] = useState(false);  
    const [gameForm, setGameForm] = useState({
-    gameName: "",  
+    name: "",  
     cover: "",  
     console: "", 
     isOpen: false 
@@ -47,15 +49,62 @@ function Admin() {
     nbr_participants: null 
    }]); 
    const [selectedCompetition, setSelectedComp] = useState(null); 
+   const [consoles, setConsoles] = useState([]);
+   const [games, setGames] = useState([]);
+
+   useEffect(() => {
+    axios.get('http://localhost:3000/api/games/consoles/').then((response) => {
+        console.log(response.data)
+        if(response.data.length != 0) {
+            setConsoles(response.data);
+        }
+    })
+
+    return () => {
+        setConsoles([]); 
+    }
+   }, [])
+
+   useEffect(() => {
+    axios.get('http://localhost:3000/api/games/').then((response) => {
+        console.log(response.data)
+        if(response.data.length != 0) {
+            setGames(response.data);
+        }
+    })
+
+    return () => {
+        setGames([]); 
+    }
+   }, [])
+
    function gameFormSubmit(e) {
     e.preventDefault(); 
     //save the new game
-    
+    axios.post('http://localhost:3000/api/games/', {
+      "name": gameForm.name,
+      "console": gameForm.console == "" ? null : gameForm.console, 
+        "cover": document.querySelector('#cover').files[0]
+      }, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }
+    ).catch((error) => console.log(error))
     setGameForm((prev) => {return {...prev, isOpen: false}} )
    }
    function consoleFormSubmit(e) {
     e.preventDefault(); 
     //save the new game
+    axios.post('http://localhost:3000/api/games/consoles/', {
+        name: consoleName,
+        icon: document.querySelector('#icon').files[0]
+      }, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }
+    )
     setIsConsoleForm(false)
    }
    function onGameFormChange(e) {
@@ -148,7 +197,7 @@ function Admin() {
                 <form action="" className={` w-[80%] sm:w-[50%] text-white ${!isConsoleFormOpen && 'hidden'}`}>
                   <h3 className='text-white font-bold text-xl'>Ajouter Une console</h3>
                   <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="console"  value={consoleName} placeholder='Nom de la console' onChange={onConsoleFormChange}/><br />
-                  <label htmlFor="">Icône: </label><input type="file" name="icon" /><br />
+                  <label htmlFor="">Icône: </label><input type="file" name="icon" id='icon' /><br />
                   <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={consoleFormSubmit}>Ajouter</button>
 
                 </form>
@@ -160,11 +209,12 @@ function Admin() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
+                    {consoles.map((console) => <tr key={console.id}>
+                      <td  className='border-line-color border-solid border-[1px] py-1 px-4'>{console.id}</td>
+                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{console.name}</td>
                       
                     </tr>
+                    )}
                   </tbody>
 
                 </table>
@@ -177,10 +227,11 @@ function Admin() {
             <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
                 <form action="" className={` w-[80%] sm:w-[50%] text-white ${!gameForm.isOpen && 'hidden'}`}>
                       <h3 className='text-white font-bold text-xl'>Ajouter Un Jeu</h3>
-                      <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="game"  value={gameForm.gameName} placeholder='Nom du jeu' onChange={onGameFormChange}/><br />
-                      <label htmlFor="">Couverture: </label><input type="file" name="icon" /><br />
+                      <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="name"  value={gameForm.name} placeholder='Nom du jeu' onChange={onGameFormChange}/><br />
+                      <label htmlFor="">Couverture: </label><input type="file" id="cover" name="cover" /><br />
                       <label htmlFor="">Console:</label><select name="gameConsole" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez la console' value={gameForm.console} onChange={onGameFormChange}>
-                        <option value="1">PS4</option>
+                        <option value={null}>Aucune</option>
+                        {consoles.map((console) => <option key={console.id} value={console.id}>{console.name}</option>)}
                       </select><br />
                       <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={gameFormSubmit}>Ajouter</button>
 
@@ -194,12 +245,14 @@ function Admin() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'></td>
-                      
-                    </tr>
+                    {games.map((game)=> <tr key={game.id} >
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.id}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.name}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.console}</td>
+                        
+                      </tr>
+                    )}
+                    
                   </tbody>
 
                 </table>

@@ -3,11 +3,9 @@ const sql = require('../config/db');
 
 
 exports.getGames = (req, res) => {
-    sql`
-    select *
+    sql`select *
     from games inner join consoles on games.console = consoles.id
   `.then((game) => {
-    console.log(game);
     res.status(200).json(game); 
   }).catch((error) => {
     console.log(error); 
@@ -15,8 +13,7 @@ exports.getGames = (req, res) => {
 }
 
 exports.getOneGame = (req, res) => {
-    sql`
-    select *
+    sql`select *
     from games inner join consoles on games.console = consoles.id where games.id = ${req.params.id}
   `.then((game) => {
     console.log(game);
@@ -31,7 +28,7 @@ exports.createGame = (req, res) => {
     console.log(game);
     if (req.file) {
       const url = req.protocole + '://' + req.get('host');
-      game.cover = url + '/images/games/'+ req.file.filename;
+      game.cover = url + '/'+ req.file.filename;
     }
     sql`
     insert into games (name, console, cover) values (${game.name}, ${game.console}, ${game.cover})
@@ -71,11 +68,9 @@ exports.deleteGame = (req, res) => {
 }
 
 exports.getConsoles = (req, res) => {
-    sql`
-    select *
+    sql`select *
     from consoles
   `.then((console) => {
-    console.log(console);
     res.status(200).json(console); 
   }).catch((error) => {
     console.log(error); 
@@ -96,10 +91,9 @@ exports.getOneConsole = (req, res) => {
 
 exports.createConsole = (req, res) => {
     const console = req.body;
-    console.log(console);
-    if (req.file) {
+    if (req.file) { 
       const url = req.protocole + '://' + req.get('host');
-      console.icon = url + '/images/consoles/'+ req.file.filename;
+      console.icon = url + '/'+ req.file.filename;
     }
 
     sql`
