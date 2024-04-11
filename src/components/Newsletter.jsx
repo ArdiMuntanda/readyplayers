@@ -1,3 +1,4 @@
+import axios from 'axios';
 import React, { useState } from 'react'
 
 function Newsletter() {
@@ -5,6 +6,7 @@ function Newsletter() {
     tel: "",
     email: "",
   });
+  const[msg, setMsg] = useState('')
 
   function onValueChange (event) {
     const {name, value} = event.target;
@@ -27,7 +29,13 @@ function Newsletter() {
   function onSubmit (e) {
     e.preventDefault(); 
     //save on database
-    console.log(newsletter);
+    axios.post("http://localhost:3000/api/newsletter/",newsletter).then((response) => {
+      if (response.data) {
+        setMsg('Vos Coordonnées ont été enregistrée'); 
+      } else {
+        setMsg("une erreur s'est produite lors de l'enregistrement de vos coordonnées , Veuillez réesayer.");
+      }
+    })
   }
   return (
     <>
@@ -38,6 +46,9 @@ function Newsletter() {
                 <input type='email' name='email' placeholder="Votre adresse email" className='m-2 text-center rounded w-[33%] py-1.5 px-4' value={newsletter.email} onChange={onValueChange} />
                 <input type='text' name='tel' placeholder="Votre numéro de téléphone" className='m-2 text-center rounded w-[33%] py-1.5 px-4' value={newsletter.tel} onChange={onValueChange}/>
                 <input type='submit' value='Enregistrer' className=' bg-orange m-3 text-center rounded py-1.5 px-4 text-white' onClick={onSubmit}/>
+                {msg != "" && <>
+                <br /><p className='text-orange'>{msg}</p>
+                </>}
             </div>
         </section>
     </>

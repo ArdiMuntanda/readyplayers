@@ -38,17 +38,17 @@ function Home(props) {
         {
             id: 1 , 
             name: 'Competition Name', 
-            ranking: [2,2,2,2,2]
+            classement: [2,2,2,2,2]
         }, 
         {
             id: 2 , 
             name: 'Competition Name', 
-            ranking: [2,2,2,2,2]
+            classement: [2,2,2,2,2]
         }, 
         {
             id: 3 , 
             name: 'Competition Name', 
-            ranking: [2,2,2,2,2]
+            classement: [2,2,2,2,2]
         }, 
     ]); 
     const [currentRanks, setCurrentRanks] = useState(0);
@@ -223,7 +223,7 @@ dans un espace très confortable.</p>
                 <div className={`flex  transition ease-out duration-40 items-center justify-around w-[${ranks.length * 100}%] sm:w-[${ranks.length * 50}%] h-[100%] `} style={{
                     transform: `translateX(${- currentRanks * (100 / ranks.length)}%)`
                 }}>
-                    {ranks.map((rank) => <RankCard key={rank.id} competition={rank.name} ranking={rank.ranks} /> )}
+                    {ranks.map((rank) => <RankCard key={rank.id} competition={rank.name} ranking={rank.classement} /> )}
                     
                     
                 </div>

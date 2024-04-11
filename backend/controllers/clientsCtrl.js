@@ -17,7 +17,7 @@ exports.getClients = (req, res) => {
 exports.getOneClient = (req, res) => {
     sql`
     select *
-    from clients where id = ${req.params.id} or tel = ${req.params.id}
+    from clients where id = ${req.params.id} or tel = ${req.params.id} 
   `.then((client) => {
     console.log(client);
     res.status(200).json(client); 

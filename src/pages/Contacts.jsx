@@ -2,8 +2,10 @@ import React, { useState } from 'react'
 import Menu from '../components/Menu'
 import Newsletter from '../components/Newsletter'
 import Title from '../components/Title'
+import axios from 'axios'
 
 function Contacts() {
+  const [msg, setMsg] = useState("");
   const [form, setForm] = useState({
     username: "",
     email: "",
@@ -25,6 +27,18 @@ function Contacts() {
   function onFormSubmit (e) {
     e.preventDefault(); 
     // send the message as email 
+    axios.post("", {
+      source: form.email, 
+      destination: 'readyplayersdrc@gmail.com',
+      subject: form.subject, 
+      message: form.message
+    }).then((response) => {
+      if (response.data.success) {
+        setMsg(response.data.msg); 
+      }
+    }).catch((error) => {
+      setMsg(error)
+    })
   }
   return (
     <>
@@ -41,6 +55,7 @@ function Contacts() {
           <input type="text" name="subject" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Sujet' value={form.subject} onChange={onValueChange}/>
           <textarea name="message" id="" cols="30" rows="10" className='bg-primary-bg rounded p-2 my-2 w-[90%] h-20' value={form.message} onChange={onValueChange}>Votre message</textarea><br />
           <input type="submit" value="Envoyer" className='bg-turquoise py-1 px-4 rounded font-bold ' onClick={onFormSubmit}/>
+          {msg != '' && <><br /><p className='text-orange'>{msg}</p></>}
         </form>
       </section>
       <section className='py-8 '>

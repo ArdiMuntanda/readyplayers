@@ -6,8 +6,12 @@ import HebdoRanking from '../components/HebdoRanking'
 import { Link } from 'react-router-dom'
 import Modal from '../components/Modal'
 import axios from 'axios'
+import { useEffect } from 'react'
 
 function Competitions() {
+  const [count, setCount] = useState(0); 
+  const [max, setMax] = useState(6); 
+  const [competitions, setCompetitions] = useState([])
   const [isOpen, setIsOpen] = useState(false);
   const [id, setId] = useState(null);
   const [form, setForm] = useState({
@@ -18,6 +22,18 @@ function Competitions() {
     confirm: false,
   })
   const [msg, setMsg] = useState("");
+  useEffect(() => {
+    axios.get('http://localhost:3000/api/competitions/').then((response) => {
+        console.log(response.data)
+        if(response.data.length != 0) {
+            setCompetitions(response.data);
+        }
+    })
+
+    return () => {
+        setCompetitions([]); 
+    }
+}, [])
   function onFormChange(e) {
     const {name, value} = e.target; 
     setForm((prev) => {
@@ -74,6 +90,13 @@ function Competitions() {
     setIsOpen(value);
     setId(id);
   }
+  function updateMax() {
+    if (max <= competitions.length) {
+      setMax(max + 6);
+    } else {
+      setMax(max - 6); 
+    }
+  }
   return (
     <>
       {isOpen && 
@@ -112,17 +135,18 @@ function Competitions() {
           <div className='py-2 px-4 m-3 bg-primary-bg rounded text-white opacity-80'>Ancienne</div>
         </nav>
         <div className='flex flex-wrap items-center justify-around p-1 sm:p-8 pt-0'>
-          <CompertUnit2 name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' openForm={toggleModal} />
-          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-          
-          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-          <CompertUnit2 openForm={toggleModal} name='Competition Name' cover='../images/Cybermonday-Social-Media-Banner-2.png' game='Game' />
-
-        </div>
+          {competitions.length === 0 ? 
+            <p className='text-white text-xl h-[20vh]'>Aucune Competition n'a été trouvée ...</p>
+          : competitions.map((compet) => {
+            if (count <= max) {
+              setCount(count + 1);
+              return <CompertUnit2 name={compet.name} cover={compet.cover} game={compet.game} openForm={toggleModal} />
+            }
+        
+          })}
+          </div>
         <div className='text-center my-5'>
-          <Link to='/jeux/' className='m-10  px-4 py-1 text-white bg-turquoise rounded'>Voir plus</Link>
+          <button className='m-10  px-4 py-1 text-white bg-turquoise rounded' onClick={updateMax} >{count <= count ? 'Voir plus' : "Voir moins"}</button>
         </div>
       </section>
       <HebdoRanking />

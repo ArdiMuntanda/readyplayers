@@ -1,9 +1,73 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Menu from '../components/Menu'
 import Title from '../components/Title'
 import { Link } from 'react-router-dom'
+import axios from 'axios';
 
 function Reservations() {
+  const [consoles, setConsoles] = useState([]);
+  const [msg, setMsg] = useState("");
+  const [form, setForm] = useState({
+    username: "", 
+    email: "", 
+    tel: "", 
+    scale: "",
+    console: '', 
+    duration: "", 
+    date: "", 
+    time: ""
+  })
+
+  useEffect(() => {
+    axios.get('http://localhost:3000/api/games/consoles/').then((response) => {
+        console.log(response.data)
+        if(response.data.length != 0) {
+          console.log(response.data)
+          setConsoles(response.data);
+        }
+    })
+
+    return () => {
+        setConsoles([]); 
+    }
+  }, [])
+
+  function onValueChange(e) {
+    const {name, value} = e.target; 
+    setForm((prev) => {
+      return {
+        ... form, 
+        [name]: value
+      }
+    })
+  }
+  function reservationSubmit(e) {
+    e.preventDefault(); 
+    console.log('clicked');
+    axios.get('http://localhost:3000/api/clients/'+form.tel).then((response) => {
+        console.log(response.data)
+        let client = response.data; 
+        if(client.length == 0) {
+          axios.post("http://localhost:3000/api/clients/", {
+            "avatar": "", 
+            "username": form.username, 
+            "fullname": form.username, 
+            "tel": form.tel
+          }).then((res) => {
+            axios.get('http://localhost:3000/api/clients/'+formtel).then((result) => {
+              if (result.data.length != 0) {
+                client = result.data
+              }
+            })
+          })
+        } 
+        axios.post('http://localhost:3000/api/reservations/', {
+          ...form, 
+          client_id: client.id
+        })
+    })
+  }
+
   return (
     <>
       <header className='bg-secondary-bg'>
@@ -15,46 +79,54 @@ function Reservations() {
           <h1 className='text-2xl font-bold mb-3 text-center'>Formulaire de Reservation</h1>
           <fieldset>
             <h3 className='font-bold'>identité du client</h3>
-            <input type="text" name="username" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Votre nom d'utilisateur"/>
-            <input type="email" name="email" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre adresse Email'/>
-            <input type="text" name="tel" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone'/>
+            <input type="text" name="username" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Votre nom d'utilisateur" value={form.username} onChange={onValueChange}/>
+            <input type="email" name="email"  className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre adresse Email' value={form.email} onChange={onValueChange}/>
+            <input type="text" name="tel"  className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone' value={form.tel} onChange={onValueChange}/>
           </fieldset>
 
           <fieldset>
             <h3 className='font-bold my-3'>Type de réservation</h3>
             <p className='ml-3'>
               Echelle de réservation <br />
-              <input type="radio" name="echelle" id="complete" /> <label htmlFor="complete">Réserver la salle entière</label><br />
-              <input type="radio" name="echelle" id="partial" /> <label htmlFor="partial">Réserver une place</label><br /><br />
+              <input type="radio" name="scale" id="partial" value="partial" onChange={onValueChange} /> <label htmlFor="partial">Réserver une place</label><br />
+              <input type="radio" name="scale" id="complete" value="complete" onChange={onValueChange} /> <label htmlFor="complete">Réserver la salle entière</label><br /><br />
             </p>
-            <p className='ml-3'>
+            <p className={`ml-3 ${form.scale == "complete" && 'hidden'}`}>
               Type de tarification <br />
-              <input type="radio" name="tarification" id="heure" /> <label htmlFor="heure">Réserver par heure</label><br />
-              <input type="radio" name="tarification" id="partie" /> <label htmlFor="partie">Réserver par partie</label><br />
-              <input type="radio" name="tarification" id="journee" /> <label htmlFor="journee">Réserver par Journée</label><br /><br />
+              <input type="radio" name="tarification" id="heure" onChange={onValueChange} value='heure'/> <label htmlFor="heure">Réserver par heure</label><br />
+              <input type="radio" name="tarification" id="partie" onChange={onValueChange} value={'partie'}/> <label htmlFor="partie">Réserver par partie</label><br />
+              <input type="radio" name="tarification" id="journee" onChange={onValueChange} value='journée' /> <label htmlFor="journee">Réserver par Journée</label><br /><br />
             </p>
           </fieldset>
           <fieldset>
             <h3 className='font-bold mb-3'>infomation de réservation</h3>
-            <div className='mb-2'>
+            <div className={`mb-2 ${form.tarification == "journée" && 'hidden'}`}>
+              <label >Console</label><br />
+              <select name="console" value={form.console} id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' onChange={onValueChange}>
+                <option value={null} >Aucune</option>
+                {consoles.map(console => <option key={console.id} value={console.id}>{console.name}</option>)}
+              </select>
+              
+            </div>
+            <div className={`mb-2 ${form.tarification == "journée" && 'hidden'}`}>
               <label >Durée de la session (en heure)</label><br />
-              <input type="number" min={1} step={1} name="duration" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Durée en heure"/>
+              <input type="number" min={1} step={1} name="duration" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Durée en heure" value={form.duration} onChange={onValueChange}/>
             </div>
             <div className='mb-2'>
               <label >Date</label><br />
-              <input type="date" name="email" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre adresse Email'/>
+              <input type="date" name="date" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre adresse Email' value={form.date} onChange={onValueChange}/>
             </div>
             <div className="mb-2">
               <label >Heure</label><br />
-              <input type="time" name="tel" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone'/>
+              <input type="time" name="time" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone' value={form.time} onChange={onValueChange}/>
 
             </div>
           </fieldset>
           <div className='text-left my-5'>
-          <Link to='/reservations/' className='my-10 px-4 py-1 text-white bg-orange rounded'>Réserver</Link>
+          <button to='/reservations/' className='my-10 px-4 py-1 text-white bg-orange rounded hover:opacity-75' onClick={reservationSubmit}>Réserver</button>
 
         </div>
-          
+          {msg != '' && <><br /><span className=''>{msg}</span></>}
         </form>
       </section>
       {/* <section className='bg-secondary-bg py-3'>
