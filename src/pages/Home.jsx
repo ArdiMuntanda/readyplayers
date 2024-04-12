@@ -14,26 +14,7 @@ function Home(props) {
     const [consoles, setConsoles] = useState([]); 
     const [games, setGames] = useState([]);
     const [boardGames, setBoardGames] = useState([]); 
-    const [competitions, setCompetitions] = useState([
-        {
-            id: 1, 
-            name: 'competition 1', 
-            flyer: '../images/Cybermonday-Social-Media-Banner-2.png', 
-
-        },
-        {
-            id: 2, 
-            name: 'competition 2', 
-            flyer: '../images/Competition.svg', 
-
-        },
-        {
-            id: 3, 
-            name: 'competition 2', 
-            flyer: '../images/Competition.svg', 
-
-        }
-    ]); 
+    const [competitions, setCompetitions] = useState([]); 
     const [currentCompet, setCurrentCompet] = useState(0);
     
     function previousCompet() {
@@ -75,7 +56,7 @@ function Home(props) {
         }
     }, [])
     useEffect(() => {
-        axios.get('http://localhost:3000/api/games/consoles/').then((response) => {
+        axios.get('http://localhost:3000/api/games/').then((response) => {
             if(response.length != 0) {
                 setBoardGames(response.data.filter((game) => game.console === null ));
             }
@@ -83,6 +64,18 @@ function Home(props) {
 
         return () => {
             setBoardGames([]); 
+        }
+    }, [])
+    useEffect(() => {
+        axios.get('http://localhost:3000/api/competitions/').then((response) => {
+            console.log(response.data)
+            if(response.data.length != 0) {
+                setCompetitions(response.data);
+            }
+        })
+    
+        return () => {
+            setCompetitions([]); 
         }
     }, [])
   return (
@@ -198,7 +191,8 @@ dans un espace très confortable.</p>
         <div className="sm:flex items-center justify-around margin-auto mb-8">
             <img src="../images/location.jpeg" alt="" className='w-[80%] sm:w-[40%]   m-auto border-[2px] border-line-color border-solid p-2 '/>
             <p className='sm:w-[40%] text-center sm:text-left mt-3 text-white'>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas ex quidem accusantium atque itaque iure dolore veniam dolorem. <br /><br />
+                Commune de Mont Ngafula, Avenue Congo N 23 <br />
+                Réference Arrêt LIYOLO sur bypass <br /><br />
             <Link to='/reservations/' className=' px-4 py-1 text-white bg-turquoise rounded'>Reserver Maintenant</Link>
             </p>
         </div>

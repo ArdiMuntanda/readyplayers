@@ -19,7 +19,7 @@ function Footer() {
                 <LinkList title='Nos coordonnées' link={[
             {text: '+ 243 000 000 0000', url: '/contacts/'},
             {text: 'Readyplayersdrc@gmail.com', url: '/contacts/'},
-            {text: '', url: ''},
+            {text: "Commune de Mont Ngafula, Avenue Congo N 23, Réference Arrêt LIYOLO sur bypass", url: ''},
         ]} />
             </div>
             <h3 className='text-center font-bold text-lg my-3'>Suivez-nous sur les réseaux sociaux</h3>

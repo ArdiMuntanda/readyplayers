@@ -4,7 +4,7 @@ const sql = require('../config/db');
 
 exports.getGames = (req, res) => {
     sql`select *
-    from games inner join consoles on games.console = consoles.id
+    from games 
   `.then((game) => {
     res.status(200).json(game); 
   }).catch((error) => {
@@ -25,13 +25,13 @@ exports.getOneGame = (req, res) => {
 
 exports.createGame = (req, res) => {
     const game = req.body;
-    console.log(game);
     if (req.file) {
       const url = req.protocole + '://' + req.get('host');
       game.cover = url + '/'+ req.file.filename;
     }
+    console.log(game);
     sql`
-    insert into games (name, console, cover) values (${game.name}, ${game.console}, ${game.cover})
+    insert into games (name, console, cover) values (${game.name}, ${game.console == "" ? null : game.console}, ${game.cover})
   `.then((result) => {
     res.status(200).json(game); 
   }).catch((error) => {

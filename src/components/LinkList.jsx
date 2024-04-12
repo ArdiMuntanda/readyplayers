@@ -6,7 +6,7 @@ function LinkList(props) {
         <ul className='m-5'>
             <h3 className='font-bold text-md '>{props.title}</h3>
 
-            {props.link.map((link,index) => <li key={index} className='sm:mt-2 hover:text-turquoise'><Link to={link.url}>{link.text}</Link></li>
+            {props.link.map((link,index) => <li key={index} className='sm:mt-2 mt-1.5 hover:text-turquoise'><Link to={link.url}>{link.text}</Link></li>
                 
             )}
         </ul>

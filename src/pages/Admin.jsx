@@ -4,8 +4,14 @@ import { Link, useParams } from 'react-router-dom';
 import CompetitionCard from '../components/CompetitionCard';
 import axios from 'axios';
 import { useEffect } from 'react';
+import { createClient } from '@supabase/supabase-js'
+import { Auth } from '@supabase/auth-ui-react'
+import { ThemeSupa } from '@supabase/auth-ui-shared'
+
+const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8')
 
 function Admin() {
+  const [session, setSession] = useState(null)
   const [isActive, setIsActive] = useState("");
    const {option} = useParams(); 
    const [consoleName, setConsoleName] = useState("");
@@ -81,19 +87,44 @@ function Admin() {
     }
    }, [])
 
+   useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session)
+    })
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session)
+    })
+
+    return () => subscription.unsubscribe()
+  }, [])
+
    function gameFormSubmit(e) {
     e.preventDefault(); 
     //save the new game
     axios.post('http://localhost:3000/api/games/', {
-      "name": gameForm.name,
-      "console": gameForm.console == "" ? null : gameForm.console, 
-        "cover": document.querySelector('#cover').files[0]
+      name: gameForm.name,
+      console: gameForm.console, 
+        cover: document.querySelector('#cover').files[0]
       }, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       }
-    ).catch((error) => console.log(error))
+    ).then((result) => {
+      setGames((prev) => {
+        return [
+          ...games, 
+          {
+            ...result.data[0], 
+            id: null
+          }
+        ]
+      })
+
+    }).catch((error) => console.log(error))
     setGameForm((prev) => {return {...prev, isOpen: false}} )
    }
    function consoleFormSubmit(e) {
@@ -126,231 +157,247 @@ function Admin() {
    function selectCompet(id) {
     setSelectedComp(id); 
    }
-  return (
-    <>
+
+  if (!session) {
+    return (<>
       <header className='bg-secondary-bg'>
         <Menu />
       </header>
-      <h1 className='text-white text-center my-5 font-bold text-2xl'>Tableau de board</h1>
-      <nav className='flex flex-wrap m-4 text-white items-center justify-around'>
-        <Link to='/RP-admin/Reservations/' className={`rounded m-2 py-2 px-4 ${option == 'Reservations' ? 'bg-orange' : 'bg-secondary-bg'}`} >Reservations</Link >
-        <Link to='/RP-admin/Competitions/' className={`rounded m-2 py-2 px-4 ${option == 'Competitions' ? 'bg-orange' : 'bg-secondary-bg'}`} >Competitions</Link >
-        <Link to='/RP-admin/Clients/' className={`rounded m-2 py-2 px-4 ${option == 'Clients' ? 'bg-orange' : 'bg-secondary-bg'}`} >Clients</Link >
-        <Link to='/RP-admin/Classements/' className={`rounded m-2 py-2 px-4 ${option == 'Classements' ? 'bg-orange' : 'bg-secondary-bg'}`} >Classements</Link >
-        <Link to='/RP-admin/Games/' className={`rounded m-2 py-2 px-4 ${option == 'Games' ? 'bg-orange' : 'bg-secondary-bg'}`} >Games & Consoles</Link >
-      </nav>
-      <article className='p-5 bg-secondary-bg'>
-        {option == 'Reservations' && 
-          <>
-            <header className='m-auto text-center'>
-              <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
-              <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
-              </header> 
-            <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
-              {selectedReservation != null && <>
-                <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
-                  <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedReservation(null)} />
-                  <h3 className='text-white font-bold text-2xl my-5 text-center'>Réservation 1</h3>
-                  <p>
-                      Nom du Client: <span></span><br />
-                      Numéro de téléphone: <span></span><br /><br />
-
-                      Date: <span></span><br />
-                      Heure: <span></span><br />
-                      durée: <span></span><br />
-
-                      console: <span></span><br /><br />
-
-                  </p>
-                </div>
-              </> }
-              <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
-                  <thead className='font-bold'>
-                    <tr>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Nom du Client</th>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>numéro de téléphone</th>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Date</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {Reservations.map((reserv) => {
-                      return <tr key={reserv.id} onClick={() => setSelectedReservation(reserv.id)} className='cursor-pointer hover:bg-primary-bg'>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.id}</td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.name}</td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.tel}</td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.date}</td>
-                      
-                    </tr>
-                    })}
-                    
-                  </tbody>
-
-                </table>
-              </article>         
-          </>
-        }
-        {option == 'Games' && 
-          <>
-            <header className='flex justify-between items-center'>
-              <h3 className='text-white font-bold text-2xl'>Consoles</h3>
-              <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setIsConsoleForm(true)} >Ajouter</button>
-            </header>
-            <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
-                <form action="" className={` w-[80%] sm:w-[50%] text-white ${!isConsoleFormOpen && 'hidden'}`}>
-                  <h3 className='text-white font-bold text-xl'>Ajouter Une console</h3>
-                  <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="console"  value={consoleName} placeholder='Nom de la console' onChange={onConsoleFormChange}/><br />
-                  <label htmlFor="">Icône: </label><input type="file" name="icon" id='icon' /><br />
-                  <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={consoleFormSubmit}>Ajouter</button>
-
-                </form>
+      <section className='bg-secondary-bg rounded w-[90%] p-3 m-auto mt-5 '>
+        <h1 className='text-white text-2xl font-bold text-center'>Connection</h1>
+        <Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} />
+      </section>
+    </>
+    )
+  }
+  else {
+    return (
+      <>
+        <header className='bg-secondary-bg'>
+          <Menu />
+        </header>
+        <h1 className='text-white text-center my-5 font-bold text-2xl'>Tableau de board</h1>
+        <nav className='flex flex-wrap m-4 text-white items-center justify-around'>
+          <Link to='/RP-admin/Reservations/' className={`rounded m-2 py-2 px-4 ${option == 'Reservations' ? 'bg-orange' : 'bg-secondary-bg'}`} >Reservations</Link >
+          <Link to='/RP-admin/Competitions/' className={`rounded m-2 py-2 px-4 ${option == 'Competitions' ? 'bg-orange' : 'bg-secondary-bg'}`} >Competitions</Link >
+          <Link to='/RP-admin/Clients/' className={`rounded m-2 py-2 px-4 ${option == 'Clients' ? 'bg-orange' : 'bg-secondary-bg'}`} >Clients</Link >
+          <Link to='/RP-admin/Classements/' className={`rounded m-2 py-2 px-4 ${option == 'Classements' ? 'bg-orange' : 'bg-secondary-bg'}`} >Classements</Link >
+          <Link to='/RP-admin/Games/' className={`rounded m-2 py-2 px-4 ${option == 'Games' ? 'bg-orange' : 'bg-secondary-bg'}`} >Games & Consoles</Link >
+        </nav>
+        <article className='p-5 bg-secondary-bg'>
+          {option == 'Reservations' && 
+            <>
+              <header className='m-auto text-center'>
+                <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
+                <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
+                </header> 
+              <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+                {selectedReservation != null && <>
+                  <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                    <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedReservation(null)} />
+                    <h3 className='text-white font-bold text-2xl my-5 text-center'>Réservation 1</h3>
+                    <p>
+                        Nom du Client: <span></span><br />
+                        Numéro de téléphone: <span></span><br /><br />
+  
+                        Date: <span></span><br />
+                        Heure: <span></span><br />
+                        durée: <span></span><br />
+  
+                        console: <span></span><br /><br />
+  
+                    </p>
+                  </div>
+                </> }
                 <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
-                  <thead className='font-bold'>
-                    <tr>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Console</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {consoles.map((console) => <tr key={console.id}>
-                      <td  className='border-line-color border-solid border-[1px] py-1 px-4'>{console.id}</td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{console.name}</td>
-                      
-                    </tr>
-                    )}
-                  </tbody>
-
-                </table>
-            </article> 
-
-            <header className='flex justify-between items-center'>
-              <h3 className='text-white font-bold text-2xl'>Games</h3>
-              <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setGameForm((prev) => {return {...prev, isOpen: true}} )}>Ajouter</button>
-            </header>
-            <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
-                <form action="" className={` w-[80%] sm:w-[50%] text-white ${!gameForm.isOpen && 'hidden'}`}>
-                      <h3 className='text-white font-bold text-xl'>Ajouter Un Jeu</h3>
-                      <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="name"  value={gameForm.name} placeholder='Nom du jeu' onChange={onGameFormChange}/><br />
-                      <label htmlFor="">Couverture: </label><input type="file" id="cover" name="cover" /><br />
-                      <label htmlFor="">Console:</label><select name="gameConsole" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez la console' value={gameForm.console} onChange={onGameFormChange}>
-                        <option value={null}>Aucune</option>
-                        {consoles.map((console) => <option key={console.id} value={console.id}>{console.name}</option>)}
-                      </select><br />
-                      <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={gameFormSubmit}>Ajouter</button>
-
-                </form>
-            <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
-                  <thead className='font-bold'>
-                    <tr>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Jeu</th>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Console</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {games.map((game)=> <tr key={game.id} >
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.id}</td>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.name}</td>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.console}</td>
+                    <thead className='font-bold'>
+                      <tr>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Nom du Client</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>numéro de téléphone</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {Reservations.map((reserv) => {
+                        return <tr key={reserv.id} onClick={() => setSelectedReservation(reserv.id)} className='cursor-pointer hover:bg-primary-bg'>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.id}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.name}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.tel}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.date}</td>
                         
                       </tr>
-                    )}
-                    
-                  </tbody>
-
-                </table>
-            </article>       
-                  
-          </>
-        }
-        {option == 'Competitions' && <>
-          <header className='flex justify-between items-center m-auto text-center'>
-            <form action="" className='w-[85%]'>
-              <input type="search" name="search" id="" placeholder='Date ou nom de la competition' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
-              <button  className='bg-turquoise my-5 py-1 px-3 rounded  text-white mx-4 hover:opacity-70 cursor-pointer'>Chercher</button>
-            </form>
-            <button  className='bg-orange my-5 py-1 px-3 rounded  text-white mx-4 hover:opacity-70 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: true}})} >Créer</button>
-          </header> 
-          <article>
-            {selectedCompetition === null 
-            ? <>
-              {!competitionForm.isOpen ? competitions.map((compet) => {
-                return <CompetitionCard key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} />
-              }) 
-            : <>
-              <form action="" className='relative bg-primary-bg rounded w-[90%] sm:w-[80%] p-3 m-auto'>
-                <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: false}})} />
-                <h3 className='text-white text-2xl text-center font-bold '>Nouvelle Competition</h3>
-                <input type="text" name="" id="" />
-              </form>
-            </>
-            }
-            </> 
-            : <>
-                <div className='w-[95%] sm:w-80%] relative text-white bg-primary-bg p-3 rounded mb-3'>
-                  <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp  (null)} />
-                  <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom de la Competition</h3>
-                  <p>
-                      Date: <span></span><br />
-                      Description: <br />
-                      <p></p>
-
-                      Nombre de participants: <span></span><br />
-                      <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mr-5' >Modifier</button>
-                      <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' >Supprimer</button>
-
-                  </p>
-                </div>
-            </>}
-          </article>
-               
-        </> }
-        {option == 'Clients' && 
-          <>
-            <header className='m-auto text-center'>
-              <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
-              <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
-              </header> 
-            <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
-              {selectedClient != null && <>
-                <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
-                  <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedClient(null)} />
-                  <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom du client</h3>
-                  <p>
-                      username: <span></span><br />
-                      Numéro de téléphone: <span></span><br /><br />
-
-                      Date d'enregistrement: <span></span><br />
-                  </p>
-                </div>
-              </> }
-              <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
-                  <thead className='font-bold'>
-                    <tr>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>Nom du Client</th>
-                      <th className='border-line-color border-solid border-[1px] py-1 px-4'>numéro de téléphone</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {clients.map((client) => {
-                      return <tr key={client.id} onClick={() => setSelectedClient(client.id)} className='cursor-pointer hover:bg-primary-bg'>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.id}</td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.name}</td>
-                      <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.tel}</td>
+                      })}
                       
-                    </tr>
-                    })}
+                    </tbody>
+  
+                  </table>
+                </article>         
+            </>
+          }
+          {option == 'Games' && 
+            <>
+              <header className='flex justify-between items-center'>
+                <h3 className='text-white font-bold text-2xl'>Consoles</h3>
+                <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setIsConsoleForm(true)} >Ajouter</button>
+              </header>
+              <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+                  <form action="" className={` w-[80%] sm:w-[50%] text-white ${!isConsoleFormOpen && 'hidden'}`}>
+                    <h3 className='text-white font-bold text-xl'>Ajouter Une console</h3>
+                    <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="console"  value={consoleName} placeholder='Nom de la console' onChange={onConsoleFormChange}/><br />
+                    <label htmlFor="">Icône: </label><input type="file" name="icon" id='icon' /><br />
+                    <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={consoleFormSubmit}>Ajouter</button>
+  
+                  </form>
+                  <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                    <thead className='font-bold'>
+                      <tr>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Console</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {consoles.map((console) => <tr key={console.id}>
+                        <td  className='border-line-color border-solid border-[1px] py-1 px-4'>{console.id}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{console.name}</td>
+                        
+                      </tr>
+                      )}
+                    </tbody>
+  
+                  </table>
+              </article> 
+  
+              <header className='flex justify-between items-center'>
+                <h3 className='text-white font-bold text-2xl'>Games</h3>
+                <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setGameForm((prev) => {return {...prev, isOpen: true}} )}>Ajouter</button>
+              </header>
+              <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+                  <form action="" className={` w-[80%] sm:w-[50%] text-white ${!gameForm.isOpen && 'hidden'}`}>
+                        <h3 className='text-white font-bold text-xl'>Ajouter Un Jeu</h3>
+                        <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="name"  value={gameForm.name} placeholder='Nom du jeu' onChange={onGameFormChange}/><br />
+                        <label htmlFor="">Couverture: </label><input type="file" id="cover" name="cover" /><br />
+                        <label htmlFor="">Console:</label><select name="gameConsole" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez la console'  onChange={onGameFormChange}>
+                          <option value={null}>Aucune</option>
+                          {consoles.map((console) => <option key={console.id} value={console.id}>{console.name}</option>)}
+                        </select><br />
+                        <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={gameFormSubmit}>Ajouter</button>
+  
+                  </form>
+              <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                    <thead className='font-bold'>
+                      <tr>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Jeu</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Console</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {games.map((game)=> <tr key={game.id} >
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.id}</td>
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.name}</td>
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.console}</td>
+                          
+                        </tr>
+                      )}
+                      
+                    </tbody>
+  
+                  </table>
+              </article>       
                     
-                  </tbody>
-
-                </table>
-              </article>         
-          </>
-        }
-      </article>
-    </>
-  )
+            </>
+          }
+          {option == 'Competitions' && <>
+            <header className='flex justify-between items-center m-auto text-center'>
+              <form action="" className='w-[85%]'>
+                <input type="search" name="search" id="" placeholder='Date ou nom de la competition' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
+                <button  className='bg-turquoise my-5 py-1 px-3 rounded  text-white mx-4 hover:opacity-70 cursor-pointer'>Chercher</button>
+              </form>
+              <button  className='bg-orange my-5 py-1 px-3 rounded  text-white mx-4 hover:opacity-70 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: true}})} >Créer</button>
+            </header> 
+            <article>
+              {selectedCompetition === null 
+              ? <>
+                {!competitionForm.isOpen ? competitions.map((compet) => {
+                  return <CompetitionCard key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} />
+                }) 
+              : <>
+                <form action="" className='relative bg-primary-bg rounded w-[90%] sm:w-[80%] p-3 m-auto'>
+                  <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: false}})} />
+                  <h3 className='text-white text-2xl text-center font-bold '>Nouvelle Competition</h3>
+                  <input type="text" name="" id="" />
+                </form>
+              </>
+              }
+              </> 
+              : <>
+                  <div className='w-[95%] sm:w-80%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                    <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp  (null)} />
+                    <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom de la Competition</h3>
+                    <p>
+                        Date: <span></span><br />
+                        Description: <br />
+                        <p></p>
+  
+                        Nombre de participants: <span></span><br />
+                        <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mr-5' >Modifier</button>
+                        <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' >Supprimer</button>
+  
+                    </p>
+                  </div>
+              </>}
+            </article>
+                 
+          </> }
+          {option == 'Clients' && 
+            <>
+              <header className='m-auto text-center'>
+                <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
+                <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
+                </header> 
+              <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+                {selectedClient != null && <>
+                  <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                    <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedClient(null)} />
+                    <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom du client</h3>
+                    <p>
+                        username: <span></span><br />
+                        Numéro de téléphone: <span></span><br /><br />
+  
+                        Date d'enregistrement: <span></span><br />
+                    </p>
+                  </div>
+                </> }
+                <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                    <thead className='font-bold'>
+                      <tr>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Nom du Client</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>numéro de téléphone</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {clients.map((client) => {
+                        return <tr key={client.id} onClick={() => setSelectedClient(client.id)} className='cursor-pointer hover:bg-primary-bg'>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.id}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.name}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.tel}</td>
+                        
+                      </tr>
+                      })}
+                      
+                    </tbody>
+  
+                  </table>
+                </article>         
+            </>
+          }
+        </article>
+      </>
+    )
+  }
+  
 }
 
 export default Admin
