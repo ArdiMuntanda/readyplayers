@@ -6,6 +6,7 @@ import axios from 'axios';
 
 function Reservations() {
   const [consoles, setConsoles] = useState([]);
+  const [client, setClient] = useState({});
   const [msg, setMsg] = useState("");
   const [form, setForm] = useState({
     username: "", 
@@ -13,9 +14,9 @@ function Reservations() {
     tel: "", 
     scale: "",
     console: '', 
-    duration: "", 
+    duration: 0, 
     date: "", 
-    time: ""
+    time: "",
   })
 
   useEffect(() => {
@@ -45,8 +46,7 @@ function Reservations() {
     e.preventDefault(); 
     console.log('clicked');
     axios.get('http://localhost:3000/api/clients/'+form.tel).then((response) => {
-        console.log(response.data)
-        let client = response.data; 
+        setClient(response.data); 
         if(client.length == 0) {
           axios.post("http://localhost:3000/api/clients/", {
             "avatar": "", 
@@ -61,9 +61,14 @@ function Reservations() {
             })
           })
         } 
+        console.log(client[0].id);
         axios.post('http://localhost:3000/api/reservations/', {
           ...form, 
-          client_id: client.id
+          client_id: client[0].id,
+          type: form.scale, 
+          started_at: "",
+          players:[],
+          tv_spot: ""
         })
     })
   }
@@ -100,7 +105,7 @@ function Reservations() {
           </fieldset>
           <fieldset>
             <h3 className='font-bold mb-3'>infomation de réservation</h3>
-            <div className={`mb-2 ${form.tarification == "journée" && 'hidden'}`}>
+            <div className={`mb-2 ${form.tarification == "journée" || form.scale == "complete" && 'hidden'}`}>
               <label >Console</label><br />
               <select name="console" value={form.console} id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' onChange={onValueChange}>
                 <option value={null} >Aucune</option>
@@ -108,7 +113,7 @@ function Reservations() {
               </select>
               
             </div>
-            <div className={`mb-2 ${form.tarification == "journée" && 'hidden'}`}>
+            <div className={`mb-2 ${form.tarification == "journée" || form.scale == "complete" && 'hidden'}`}>
               <label >Durée de la session (en heure)</label><br />
               <input type="number" min={1} step={1} name="duration" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder="Durée en heure" value={form.duration} onChange={onValueChange}/>
             </div>

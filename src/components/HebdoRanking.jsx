@@ -38,7 +38,7 @@ function HebdoRanking() {
             <div className='bg-secondary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer'  onClick={previousRanks}> <img src="../images/icons/previous.png" alt="previous button" className='w-4'/> </div>
             
             <div className='relative w-[85%] h-[100%] overflow-hidden '>
-                <div className={`flex  transition ease-out duration-40 items-center justify-around w-[${ranks.length * 100}%] sm:w-[${ranks.length * 50}%] h-[100%] `} style={{
+                <div className={`flex  transition ease-out duration-40 items-center justify-around w-[${ranks.length * 100}%] sm:w-[${ranks.length == 1 ? 100 : ranks.length * 50}%] h-[100%] `} style={{
                     transform: `translateX(${- currentRanks * (100 / ranks.length)}%)`
                 }}>
                     {ranks && ranks.map((rank) => <RankCard key={rank.id} competition={rank.name} ranking={rank.classement} /> )}

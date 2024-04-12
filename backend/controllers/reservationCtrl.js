@@ -42,9 +42,8 @@ exports.getOneReservation = (req, res) => {
 exports.createReservation = (req, res) => {
     const book = req.body;
     console.log(book);
-
     sql`
-    insert into reservations (client_id, type, duration, players, started_at, tv_spot) values (${book.client_id}, ${book.type}, ${book.duration}, ${book.players}, ${book.started_at}, ${book.tv_spot})
+    insert into reservations (client_id, type, duration, players, started_at, tv_spot, date, time) values (${book.client_id}, ${book.type}, ${book.duration}, ${book.players}, ${book.started_at}, ${book.date}, ${book.time},${book.tv_spot})
   `.then((result) => {
     res.status(200).json(book); 
   }).catch((error) => {

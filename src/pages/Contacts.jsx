@@ -54,7 +54,7 @@ function Contacts() {
           <input type="text" name="tel" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone' value={form.tel} onChange={onValueChange}/>
           <input type="text" name="subject" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Sujet' value={form.subject} onChange={onValueChange}/>
           <textarea name="message" id="" cols="30" rows="10" className='bg-primary-bg rounded p-2 my-2 w-[90%] h-20' value={form.message} onChange={onValueChange}>Votre message</textarea><br />
-          <input type="submit" value="Envoyer" className='bg-turquoise py-1 px-4 rounded font-bold ' onClick={onFormSubmit}/>
+          <input type="submit" value="Envoyer" className='bg-turquoise py-1 px-4 rounded font-bold hover:opacity-70 cursor-pointer' onClick={onFormSubmit}/>
           {msg != '' && <><br /><p className='text-orange'>{msg}</p></>}
         </form>
       </section>

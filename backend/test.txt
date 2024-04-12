@@ -16,14 +16,19 @@ Content-Type: application/json
 }
 
 ###
-PUT http://localhost:3000/api/clients/2 HTTP/1.1
-Content-Type: application/json
+POST http://localhost:3000/api/reservations/ 
 
 {
-    "avatar": "avatar", 
-    "username": "Oxano", 
-    "fullname": "Oxano Muntanda", 
-    "tel": "082539" 
+    
+    console: '', 
+    duration: 0, 
+    date: "2024/12/11", 
+    time: "",
+    client_id: 1,
+    type: "complete", 
+    started_at: "",
+    players:[],
+    tv_spot: ""
 }
 ###
 DELETE http://localhost:3000/api/clients/2

@@ -13,7 +13,7 @@ function Menu() {
             <Link to='/reservations/' className='mx-3 my-0 text-white hover:text-turquoise '>Réservations</Link>
             <Link to='/competitions/' className='mx-3 my-0 text-white hover:text-turquoise '>Compétitions</Link>
             <Link to='/contacts/' className='mx-3 my-0 text-white hover:text-turquoise '>Contacts</Link>
-            <Link to='/reservations/' className='mx-3 my-0 px-4 py-1 text-white bg-orange rounded'>
+            <Link to='/reservations/' className='mx-3 my-0 px-4 py-1 text-white bg-orange rounded hover:opacity-70 cursor-pointer'>
                 <div>Réserver</div>
             </Link>
 
