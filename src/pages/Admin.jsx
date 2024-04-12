@@ -38,6 +38,9 @@ function Admin() {
    }])
    const [selectedReservation, setSelectedReservation]  = useState(null); 
    const [selectedClient, setSelectedClient]  = useState(null); 
+   const [competitionForm , setCompetitionForm] = useState({
+    isOpen: false, 
+   })
    const [competitions, setCompetitions] = useState([{
     id: null, 
     flyer: '../../images/Cybermonday-Social-Media-Banner-2.png', 
@@ -261,16 +264,27 @@ function Admin() {
           </>
         }
         {option == 'Competitions' && <>
-          <header className='m-auto text-center'>
-            <input type="search" name="search" id="" placeholder='Date ou nom de la competition' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
-            <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
+          <header className='flex justify-between items-center m-auto text-center'>
+            <form action="" className='w-[85%]'>
+              <input type="search" name="search" id="" placeholder='Date ou nom de la competition' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
+              <button  className='bg-turquoise my-5 py-1 px-3 rounded  text-white mx-4 hover:opacity-70 cursor-pointer'>Chercher</button>
+            </form>
+            <button  className='bg-orange my-5 py-1 px-3 rounded  text-white mx-4 hover:opacity-70 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: true}})} >Créer</button>
           </header> 
           <article>
             {selectedCompetition === null 
             ? <>
-              {competitions.map((compet) => {
+              {!competitionForm.isOpen ? competitions.map((compet) => {
                 return <CompetitionCard key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} />
-              })}
+              }) 
+            : <>
+              <form action="" className='relative bg-primary-bg rounded w-[90%] sm:w-[80%] p-3 m-auto'>
+                <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: false}})} />
+                <h3 className='text-white text-2xl text-center font-bold '>Nouvelle Competition</h3>
+                <input type="text" name="" id="" />
+              </form>
+            </>
+            }
             </> 
             : <>
                 <div className='w-[95%] sm:w-80%] relative text-white bg-primary-bg p-3 rounded mb-3'>
