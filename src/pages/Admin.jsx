@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { createClient } from '@supabase/supabase-js'
 import { Auth } from '@supabase/auth-ui-react'
 import { ThemeSupa } from '@supabase/auth-ui-shared'
+import AdminMenu from '../components/AdminMenu';
 
 const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8')
 
@@ -157,15 +158,21 @@ function Admin() {
    function selectCompet(id) {
     setSelectedComp(id); 
    }
+   async function signOut() {
+      const { error } = await supabase.auth.signOut()
+    }
 
   if (!session) {
     return (<>
       <header className='bg-secondary-bg'>
-        <Menu />
+        <AdminMenu signOut={signOut} />
       </header>
-      <section className='bg-secondary-bg rounded w-[90%] p-3 m-auto mt-5 '>
+      <section className='bg-secondary-bg rounded w-[90%] sm:w-[60%] p-6 m-auto my-10 shadow-lg shadow-turquoise'>
         <h1 className='text-white text-2xl font-bold text-center'>Connection</h1>
-        <Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} />
+        <Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} 
+        providers={[]}
+        // showLinks={false}
+        />
       </section>
     </>
     )
