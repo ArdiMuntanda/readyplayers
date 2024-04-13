@@ -165,7 +165,7 @@ function Admin() {
   if (!session) {
     return (<>
       <header className='bg-secondary-bg'>
-        <AdminMenu signOut={signOut} />
+          <Menu />
       </header>
       <section className='bg-secondary-bg rounded w-[90%] sm:w-[60%] p-6 m-auto my-10 shadow-lg shadow-turquoise'>
         <h1 className='text-white text-2xl font-bold text-center'>Connection</h1>
@@ -181,7 +181,7 @@ function Admin() {
     return (
       <>
         <header className='bg-secondary-bg'>
-          <Menu />
+          <AdminMenu signOut={signOut} />
         </header>
         <h1 className='text-white text-center my-5 font-bold text-2xl'>Tableau de board</h1>
         <nav className='flex flex-wrap m-4 text-white items-center justify-around'>

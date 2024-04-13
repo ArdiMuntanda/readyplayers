@@ -26,15 +26,15 @@ function AdminMenu(props) {
             <div className='w-8 h-1 bg-white my-1.5 mx-1.5'></div>
         </div>
         <div className={`absolute pl-5  pt-8 sm:hidden top-0 right-0 w-[50%] bg-secondary-bg h-[100vh] shadow-xl z-50 ${isOpen ? 'block' : 'hidden'}`} >
-            <img src="../images/icons/close.png" alt="icone de fermeture" className='absolute top-4 right-4 h-4 opacity-80 hover:opacity-100 cursor-pointer z-80 ' onClick={() => setIsOpen(false)} />
+            <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-4 right-4 h-4 opacity-80 hover:opacity-100 cursor-pointer z-80 ' onClick={() => setIsOpen(false)} />
 
             <Link to='/' className='mx-3 my-5 text-white hover:text-turquoise block'>Accueil</Link>
             <Link to='/reservations/' className='mx-3 my-5 text-white hover:text-turquoise block'>Réservations</Link>
             <Link to='/competitions/' className='mx-3 my-5 text-white hover:text-turquoise block'>Compétitions</Link>
             <Link to='/contacts/' className='mx-3 my-5 text-white hover:text-turquoise block'>Contacts</Link>
-            <div className='hover:opacity-70'>
+            <div className='hover:opacity-70 cursor-pointer'>
               <div  className='mx-3 my-5  py-1 text-orange ' onClick={props.signOut}>
-                  Réserver
+                  Se deconnecter
               </div>
             </div>
 
