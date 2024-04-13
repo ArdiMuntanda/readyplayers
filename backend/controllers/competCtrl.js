@@ -54,7 +54,7 @@ exports.createCompetition = (req, res) => {
     console.log(compet);
     if (req.file) {
       const url = req.protocole + '://' + req.get('host');
-      compet.flyer = url + '/images/flyers/'+ req.file.filename;
+      compet.flyer = url + '/'+ req.file.filename;
     } else {
       compet.flyer = null;
     }

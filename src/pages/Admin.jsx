@@ -9,7 +9,7 @@ import { Auth } from '@supabase/auth-ui-react'
 import { ThemeSupa } from '@supabase/auth-ui-shared'
 import AdminMenu from '../components/AdminMenu';
 
-const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8')
+const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8');
 
 function Admin() {
   const [session, setSession] = useState(null)
@@ -24,40 +24,20 @@ function Admin() {
     isOpen: false 
    }
    ); 
-   const[Reservations, setReservations] = useState([{
-    id: 2,
-    name: "Ardi Muntanda", 
-    tel: "0836936104", 
-    date: "01/04/2024"
-   }])
-   const[clients, setClients] = useState([{
-    id: 1, 
-    avatar: '../../images/icons/utilisateur.png', 
-    name: "Competition Name",
-    tel: "0836936104", 
-    date: "Date", 
-   }, {
-    id: 2, 
-    avatar: '../../images/icons/utilisateur.png', 
-    name: "Competition Name", 
-    tel: "0836936104",
-    date: "Date", 
-   }])
+   const[Reservations, setReservations] = useState([]);
+   const[clients, setClients] = useState([]);
    const [selectedReservation, setSelectedReservation]  = useState(null); 
    const [selectedClient, setSelectedClient]  = useState(null); 
    const [competitionForm , setCompetitionForm] = useState({
+    name: '', 
+    description: '', 
+    game: "", 
+    nbr_participants: '', 
+    flyer: '', 
+    date: '', 
     isOpen: false, 
    })
-   const [competitions, setCompetitions] = useState([{
-    id: null, 
-    flyer: '../../images/Cybermonday-Social-Media-Banner-2.png', 
-    name: "Competition Name", 
-    date: "Date", 
-    description: "", 
-    price: null, 
-    game: null, 
-    nbr_participants: null 
-   }]); 
+   const [competitions, setCompetitions] = useState([]); 
    const [selectedCompetition, setSelectedComp] = useState(null); 
    const [consoles, setConsoles] = useState([]);
    const [games, setGames] = useState([]);
@@ -75,6 +55,13 @@ function Admin() {
     }
    }, [])
 
+   useEffect(() => {
+    fetchCompetitions(); 
+
+    return () => {
+        setCompetitions([]); 
+    }
+}, [])
    useEffect(() => {
     axios.get('http://localhost:3000/api/games/').then((response) => {
         console.log(response.data)
@@ -101,7 +88,14 @@ function Admin() {
 
     return () => subscription.unsubscribe()
   }, [])
-
+    function fetchCompetitions() {
+      axios.get('http://localhost:3000/api/competitions/').then((response) => {
+        console.log(response.data)
+        if(response.data.length != 0) {
+            setCompetitions(response.data);
+        }
+      })
+    }
    function gameFormSubmit(e) {
     e.preventDefault(); 
     //save the new game
@@ -155,12 +149,43 @@ function Admin() {
     const val = e.target.value; 
     setConsoleName(val)
    }
+   function onCompetitionFormChange (e) {
+    const {name, value} = e.target; 
+    setCompetitionForm((prev) =>{
+      return {
+        ...prev, 
+        [name]: value
+      }
+    })
+   }
    function selectCompet(id) {
     setSelectedComp(id); 
    }
    async function signOut() {
       const { error } = await supabase.auth.signOut()
     }
+  function competitionFormSubmit(e) {
+    e.preventDefault(); 
+    // save the new competition 
+    axios.post('http://localhost:3000/api/competitions/', {
+        name: competitionForm.name, 
+        description: competitionForm.description, 
+        game: competitionForm.game, 
+        nbr_participants: competitionForm.nbr_participants, 
+        flyer: document.querySelector('#flyer').files[0],
+        date: competitionForm.date,  
+        price: 0
+      }, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }
+    )
+    setCompetitionForm((prev) => {
+      return {...prev, isOpen: false}
+    });
+    fetchCompetitions(); 
+  }
 
   if (!session) {
     return (<>
@@ -330,10 +355,40 @@ function Admin() {
                   return <CompetitionCard key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} />
                 }) 
               : <>
-                <form action="" className='relative bg-primary-bg rounded w-[90%] sm:w-[80%] p-3 m-auto'>
+                <form action="" className='relative bg-primary-bg rounded w-[90%] sm:w-[80%] p-5 m-auto'>
                   <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: false}})} />
                   <h3 className='text-white text-2xl text-center font-bold '>Nouvelle Competition</h3>
-                  <input type="text" name="" id="" />
+                  <div className='mt-2 text-white'>
+                    <label htmlFor="" className='text-sm opacity-70'>Nom de la competition</label><br />
+                    <input type="text" name="name"  className='bg-secondary-bg rounded p-2 my-2 w-[90%]' value={competitionForm.name} placeholder='Nom de la competition' onChange={onCompetitionFormChange}/>
+                  </div>
+                  <div className='mt-2 text-white'>
+                    <label htmlFor="" className='text-sm text-white opacity-70'>Description</label><br />
+
+                    <textarea name="description" id="" cols="30" className='bg-secondary-bg rounded p-2 my-2 w-[90%] h-30' value={competitionForm.description} onChange={onCompetitionFormChange}>Description du tournoi</textarea><br />
+                  </div>
+                  <div className='text-white'>
+                    <label htmlFor="" className='opacity-70'>Jeu</label><br />
+                    <select name="game" className='bg-secondary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le jeu'  onChange={onCompetitionFormChange}>
+                          {games.map((game) => <option key={game.id} value={game.id}>{game.name}</option>)}
+                      </select><br />
+                  </div>
+                  <div className='mt-2 text-white'>
+                    <label htmlFor="" className='text-sm opacity-70'>Nombre de participants</label><br />
+                    <input type="number" name="nbr_participants" id="" className='bg-secondary-bg rounded p-2 my-2 w-[90%]' value={competitionForm.nbr_participants} placeholder='Nombre de participants' onChange={onCompetitionFormChange}/>
+                  </div>
+                  <div className='mt-2 text-white'>
+                    <label htmlFor="" className='text-sm opacity-70'>Flyer </label><br />
+                    <input type="file" name="flyer" id='flyer' /><br />                  
+                  </div>
+                  <div className='mt-2 text-white'>
+                    <label htmlFor="" className='text-sm opacity-70'>Date</label><br />
+                    <input type="date" name="date" id="" className='bg-secondary-bg rounded p-2 my-2 w-[90%]' value={competitionForm.date} placeholder='Date de competition' onChange={onCompetitionFormChange}/>
+                  </div>
+                  <div className='mt-2 text-white'>
+                    <input type='submit' value='Enregistrer' className='bg-turquoise my-5 py-1 px-3 rounded  text-white  hover:opacity-70 cursor-pointer'  onClick={competitionFormSubmit}/>
+                  </div>
+                  
                 </form>
               </>
               }
@@ -341,6 +396,7 @@ function Admin() {
               : <>
                   <div className='w-[95%] sm:w-80%] relative text-white bg-primary-bg p-3 rounded mb-3'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp  (null)} />
+                    {competitions.filter((comp) => comp.id == selectedCompetition)}
                     <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom de la Competition</h3>
                     <p>
                         Date: <span></span><br />
