@@ -9,6 +9,10 @@ exports.getGames = (req, res) => {
     res.status(200).json(game); 
   }).catch((error) => {
     console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
   })  
 }
 
@@ -16,10 +20,13 @@ exports.getOneGame = (req, res) => {
     sql`select *
     from games inner join consoles on games.console = consoles.id where games.id = ${req.params.id}
   `.then((game) => {
-    console.log(game);
     res.status(200).json(game); 
   }).catch((error) => {
     console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
   })
 }
 
@@ -29,13 +36,16 @@ exports.createGame = (req, res) => {
       const url = req.protocole + '://' + req.get('host');
       game.cover = url + '/'+ req.file.filename;
     }
-    console.log(game);
     sql`
     insert into games (name, console, cover) values (${game.name}, ${game.console == "" ? null : game.console}, ${game.cover})
   `.then((result) => {
     res.status(200).json(game); 
   }).catch((error) => {
     console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
   })
 }
 
@@ -48,7 +58,11 @@ exports.updateClient = (req, res) => {
   `.then(() => {
     res.status(200).json(game); 
   }).catch((error) => {
-    console.log(error); 
+    console.log(error);
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    }) 
   })
 }
 
@@ -62,7 +76,8 @@ exports.deleteGame = (req, res) => {
   }).catch((error) => {
     console.log(error); 
     res.status(400).json({
-        msg: "Une erreur s'est produite"
+      msg: "Une erreur s'est produite",
+      error: error    
     })
   })
 }
@@ -73,7 +88,11 @@ exports.getConsoles = (req, res) => {
   `.then((console) => {
     res.status(200).json(console); 
   }).catch((error) => {
-    console.log(error); 
+    console.log(error);
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    }) 
   })  
 }
 
@@ -82,10 +101,13 @@ exports.getOneConsole = (req, res) => {
     select *
     from consoles  where id = ${req.params.id}
   `.then((console) => {
-    console.log(console);
     res.status(200).json(console); 
   }).catch((error) => {
     console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
   })
 }
 
@@ -101,13 +123,16 @@ exports.createConsole = (req, res) => {
   `.then(() => {
     res.status(200).json(console); 
   }).catch((error) => {
-    console.log(error); 
+    console.log(error);
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    }) 
   })
 }
 
 exports.updateConsole = (req, res) => {
     const console = req.body;
-    console.log(console);
     if (req.file) {
       const url = req.protocole + '://' + req.get('host');
       console.icon = url + '/images/consoles/'+ req.file.filename;
@@ -118,6 +143,10 @@ exports.updateConsole = (req, res) => {
     res.status(200).json(console); 
   }).catch((error) => {
     console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
   })
 }
 
@@ -131,7 +160,8 @@ exports.deleteConsole = (req, res) => {
   }).catch((error) => {
     console.log(error); 
     res.status(400).json({
-        msg: "Une erreur s'est produite"
+      msg: "Une erreur s'est produite",
+      error: error    
     })
   })
 }

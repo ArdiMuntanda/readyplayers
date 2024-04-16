@@ -20,7 +20,7 @@ function Reservations() {
   })
 
   useEffect(() => {
-    axios.get('http://localhost:3000/api/games/consoles/').then((response) => {
+    axios.get('https://server.readyplayers.net/api/games/consoles/').then((response) => {
         console.log(response.data)
         if(response.data.length != 0) {
           console.log(response.data)
@@ -44,25 +44,24 @@ function Reservations() {
   }
   function reservationSubmit(e) {
     e.preventDefault(); 
-    console.log('clicked');
-    axios.get('http://localhost:3000/api/clients/'+form.tel).then((response) => {
+    axios.get('https://server.readyplayers.net/api/clients/'+form.tel).then((response) => {
         setClient(response.data); 
         if(client.length == 0) {
-          axios.post("http://localhost:3000/api/clients/", {
+          axios.post("https://server.readyplayers.net/api/clients/", {
             "avatar": "", 
             "username": form.username, 
             "fullname": form.username, 
             "tel": form.tel
           }).then((res) => {
-            axios.get('http://localhost:3000/api/clients/'+formtel).then((result) => {
+            axios.get('https://server.readyplayers.net/api/clients/'+formtel).then((result) => {
               if (result.data.length != 0) {
-                client = result.data
+                setClient(result.data);
               }
             })
           })
         } 
         console.log(client[0].id);
-        axios.post('http://localhost:3000/api/reservations/', {
+        axios.post('https://server.readyplayers.net/api/reservations/', {
           ...form, 
           client_id: client[0].id,
           type: form.scale, 

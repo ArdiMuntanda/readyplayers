@@ -17,7 +17,7 @@ function HebdoRanking() {
         else setCurrentRanks(currentRanks+1);
     }
     useEffect(() => {
-        axios.get('http://localhost:3000/api/rankings/').then((response) => {
+        axios.get('https://server.readyplayers.net/api/rankings/').then((response) => {
             console.log(response.data)
             if(response.data.length != 0) {
                 setRanks(response.data);

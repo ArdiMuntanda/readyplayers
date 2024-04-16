@@ -27,7 +27,7 @@ function Contacts() {
   function onFormSubmit (e) {
     e.preventDefault(); 
     // send the message as email 
-    axios.post("", {
+    axios.post("https://server.readyplayers.net/api/newsletter/", {
       source: form.email, 
       destination: 'readyplayersdrc@gmail.com',
       subject: form.subject, 

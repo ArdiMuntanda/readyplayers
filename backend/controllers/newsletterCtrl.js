@@ -7,8 +7,7 @@ exports.getRecords = (req, res) => {
     sql`
     select *
     from newsletter
-  `.then((ranks) => {
-    console.log(ranks); 
+  `.then((ranks) => { 
     res.status(200).json(ranks)
   }).catch((error) => {
     console.log(error);
@@ -24,7 +23,6 @@ exports.getOneRecord = (req, res) => {
     select *
     from newsletter where id = ${req.params.id}
   `.then((email) => {
-    console.log(email);
     res.status(200).json(email); 
   }).catch((error) => {
     console.log(error); 
@@ -71,7 +69,6 @@ exports.sendAll = (req, res) => {
 }
 exports.createRecord = (req, res) => {
     const email = req.body;
-    console.log(email);
     if (req.file) {
       const url = req.protocole + '://' + req.get('host');
       email.flyer = url + '/images/flyers/'+ req.file.filename;

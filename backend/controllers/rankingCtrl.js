@@ -7,7 +7,6 @@
         select *
         from classements
     `.then((ranks) => {
-        console.log(ranks); 
         res.status(200).json(ranks)
     }).catch((error) => {
         console.log(error);
@@ -22,7 +21,6 @@
         select *
         from classements order by id desc limit ${req.params.number} 
     `.then((ranking) => {
-        console.log(ranking); 
         res.status(200).json(ranking)
     }).catch((error) => {
         console.log(error);
@@ -38,7 +36,6 @@
         select *
         from classements where id = ${req.params.id}
     `.then((ranking) => {
-        console.log(ranking);
         res.status(200).json(ranking); 
     }).catch((error) => {
         console.log(error); 

@@ -27,6 +27,45 @@ function OneCompet() {
   function onFormSubmit(e) {
     e.preventDefault(); 
     //http request to submit the form
+    axios.get("https://server.readyplayers.net/api/clients/"+form.tel).then((response) => {
+      if (response.length === 1) {
+        axios.post('https://server.readyplayers.net/api/participant/', {
+          client_id: response[0].id, 
+          competition_id: id
+        })
+        .then((response) => {
+          if (response.status === true) {
+            toggleModal(false, null); 
+          }
+        }).catch((error) => {
+          setMsg("Une erreure s'est produite lors de votre inscription");
+        })
+      } else {
+        axios.post("https://server.readyplayers.net/api/clients/", {
+          "avatar": "", 
+          "username": form.username, 
+          "fullname": form.name, 
+          "tel": form.tel
+        }).then((response) => {
+          if(response.tel != "") {
+            axios.get("https://server.readyplayers.net/api/clients/"+response.tel).then((res) => {
+              axios.post('https://server.readyplayers.net/api/participant/', {
+                client_id: response[0].id, 
+                competition_id: id
+              })
+              .then((response) => {
+                if (response.status === true) {
+                  toggleModal(false, null); 
+                }
+              }).catch((error) => {
+                setMsg("Une erreure s'est produite lors de votre inscription");
+              })
+            })
+          }
+        })
+      }
+    })
+    
   }
   function toggleModal (value, id) {
     setIsOpen(value);

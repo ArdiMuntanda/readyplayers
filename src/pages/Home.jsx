@@ -33,7 +33,7 @@ function Home(props) {
         }
     }
     useEffect(() => {
-        axios.get('http://localhost:3000/api/games/consoles/').then((response) => {
+        axios.get('https://server.readyplayers.net/api/games/consoles/').then((response) => {
             console.log(response.data)
             if(response.data.length != 0) {
                 setConsoles(response.data);
@@ -45,7 +45,7 @@ function Home(props) {
         }
     }, [])
     useEffect(() => {
-        axios.get('http://localhost:3000/api/games/').then((res) => {
+        axios.get('https://server.readyplayers.net/api/games/').then((res) => {
             if(res.data.length != 0) {
                 setGames(res.data.filter((game) => game.console !== null));
             }
@@ -56,7 +56,7 @@ function Home(props) {
         }
     }, [])
     useEffect(() => {
-        axios.get('http://localhost:3000/api/games/').then((response) => {
+        axios.get('https://server.readyplayers.net/api/games/').then((response) => {
             if(response.length != 0) {
                 setBoardGames(response.data.filter((game) => game.console === null ));
             }
@@ -67,7 +67,7 @@ function Home(props) {
         }
     }, [])
     useEffect(() => {
-        axios.get('http://localhost:3000/api/competitions/').then((response) => {
+        axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
             console.log(response.data)
             if(response.data.length != 0) {
                 setCompetitions(response.data);

@@ -43,7 +43,7 @@ function Admin() {
    const [games, setGames] = useState([]);
 
    useEffect(() => {
-    axios.get('http://localhost:3000/api/games/consoles/').then((response) => {
+    axios.get('https://server.readyplayers.net/api/games/consoles/').then((response) => {
         console.log(response.data)
         if(response.data.length != 0) {
             setConsoles(response.data);
@@ -63,7 +63,7 @@ function Admin() {
     }
 }, [])
    useEffect(() => {
-    axios.get('http://localhost:3000/api/games/').then((response) => {
+    axios.get('https://server.readyplayers.net/api/games/').then((response) => {
         console.log(response.data)
         if(response.data.length != 0) {
             setGames(response.data);
@@ -89,7 +89,7 @@ function Admin() {
     return () => subscription.unsubscribe()
   }, [])
     function fetchCompetitions() {
-      axios.get('http://localhost:3000/api/competitions/').then((response) => {
+      axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
         console.log(response.data)
         if(response.data.length != 0) {
             setCompetitions(response.data);
@@ -99,7 +99,7 @@ function Admin() {
    function gameFormSubmit(e) {
     e.preventDefault(); 
     //save the new game
-    axios.post('http://localhost:3000/api/games/', {
+    axios.post('https://server.readyplayers.net/api/games/', {
       name: gameForm.name,
       console: gameForm.console, 
         cover: document.querySelector('#cover').files[0]
@@ -125,7 +125,7 @@ function Admin() {
    function consoleFormSubmit(e) {
     e.preventDefault(); 
     //save the new game
-    axios.post('http://localhost:3000/api/games/consoles/', {
+    axios.post('https://server.readyplayers.net/api/games/consoles/', {
         name: consoleName,
         icon: document.querySelector('#icon').files[0]
       }, {
@@ -167,7 +167,7 @@ function Admin() {
   function competitionFormSubmit(e) {
     e.preventDefault(); 
     // save the new competition 
-    axios.post('http://localhost:3000/api/competitions/', {
+    axios.post('https://server.readyplayers.net/api/competitions/', {
         name: competitionForm.name, 
         description: competitionForm.description, 
         game: competitionForm.game, 
@@ -269,8 +269,8 @@ function Admin() {
           }
           {option == 'Games' && 
             <>
-              <header className='flex justify-between items-center'>
-                <h3 className='text-white font-bold text-2xl'>Consoles</h3>
+              <header className='flex justify-between items-center sm:w-[75%] m-auto '>
+                <h3 className='text-white font-bold text-2xl sm:text-center'>Consoles</h3>
                 <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setIsConsoleForm(true)} >Ajouter</button>
               </header>
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
@@ -300,8 +300,8 @@ function Admin() {
                   </table>
               </article> 
   
-              <header className='flex justify-between items-center'>
-                <h3 className='text-white font-bold text-2xl'>Games</h3>
+              <header className='flex justify-between items-center sm:w-[75%] m-auto'>
+                <h3 className='text-white font-bold text-2xl '>Games</h3>
                 <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setGameForm((prev) => {return {...prev, isOpen: true}} )}>Ajouter</button>
               </header>
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>

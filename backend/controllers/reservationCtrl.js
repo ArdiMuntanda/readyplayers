@@ -6,10 +6,13 @@ exports.getReservations = (req, res) => {
     select *
     from reservations
   `.then((result) => {
-    console.log(result);
     res.status(200).json(result); 
   }).catch((error) => {
-    console.log(error); 
+    console.log(error);
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    }) 
   })  
 }
 
@@ -18,11 +21,13 @@ exports.reservationsFromUsername = (req, res) => {
     select *
     from clients inner join reservations  on client_id = clients.id where clients.username = ${req.params.username}
   `.then((result) => {
-
-    console.log(result);
     res.status(200).json(result); 
   }).catch((error) => {s
-    console.log(error); 
+    console.log(error);
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    }) 
   })  
 }
 
@@ -32,16 +37,18 @@ exports.getOneReservation = (req, res) => {
     select *
     from reservations where id = ${req.params.id}
   `.then((result) => {
-    console.log(result);
     res.status(200).json(result); 
   }).catch((error) => {
     console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
   })
 }
 
 exports.createReservation = (req, res) => {
     const book = req.body;
-    console.log(book);
     sql`
     insert into reservations (client_id, type, duration, players, started_at, tv_spot, date, time) values (${book.client_id}, ${book.type}, ${book.duration}, ${book.players}, ${book.started_at}, ${book.date}, ${book.time},${book.tv_spot})
   `.then((result) => {
@@ -49,21 +56,24 @@ exports.createReservation = (req, res) => {
   }).catch((error) => {
     console.log(error); 
     res.status(400).json({
-        msg: "Une erreur s'est produite"
+      msg: "Une erreur s'est produite",
+      error: error    
     })
   })
 }
 
 exports.updateReservation = (req, res) => {
     const book = req.body;
-    console.log(book);
-
     sql`
     update reservations set client_id = ${book.client_id} ,type = ${book.type}, duration = ${book.duration}, players = ${book.players}, started_at = ${book.started_at}, tv_spot = ${book.tv_spot} where id = ${req.params.id}
   `.then((result) => {
     res.status(200).json(book); 
   }).catch((error) => {
     console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
   })
 }
 
@@ -77,7 +87,8 @@ exports.deleteReservation = (req, res) => {
   }).catch((error) => {
     console.log(error); 
     res.status(400).json({
-        msg: "Une erreur s'est produite"
+      msg: "Une erreur s'est produite",
+      error: error    
     })
   })
 }

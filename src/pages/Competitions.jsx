@@ -23,8 +23,7 @@ function Competitions() {
   })
   const [msg, setMsg] = useState("");
   useEffect(() => {
-    axios.get('http://localhost:3000/api/competitions/').then((response) => {
-        console.log(response.data)
+    axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
         if(response.data.length != 0) {
             setCompetitions(response.data);
         }
@@ -46,9 +45,9 @@ function Competitions() {
   function onFormSubmit(e) {
     e.preventDefault(); 
     //http request to submit the form
-    axios.get("http://localhost:3000/api/clients/"+form.tel).then((response) => {
+    axios.get("https://server.readyplayers.net/api/clients/"+form.tel).then((response) => {
       if (response.length === 1) {
-        axios.post('http://localhost:3000/api/participant/', {
+        axios.post('https://server.readyplayers.net/api/participants/', {
           client_id: response[0].id, 
           competition_id: id
         })
@@ -60,15 +59,15 @@ function Competitions() {
           setMsg("Une erreure s'est produite lors de votre inscription");
         })
       } else {
-        axios.post("http://localhost:3000/api/clients/", {
+        axios.post("https://server.readyplayers.net/api/clients/", {
           "avatar": "", 
           "username": form.username, 
           "fullname": form.name, 
           "tel": form.tel
         }).then((response) => {
           if(response.tel != "") {
-            axios.get("http://localhost:3000/api/clients/"+response.tel).then((res) => {
-              axios.post('http://localhost:3000/api/participant/', {
+            axios.get("https://server.readyplayers.net/api/clients/"+response.tel).then((res) => {
+              axios.post('https://server.readyplayers.net/api/participant/', {
                 client_id: response[0].id, 
                 competition_id: id
               })

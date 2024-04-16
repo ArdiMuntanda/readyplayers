@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 function RankCard(props) {
   const [clientList, setClientList] = useState([]);
   useEffect(() => {
-    axios.get('http://localhost:3000/api/clients/').then((response) => setClientList(response.data)
+    axios.get('https://server.readyplayers.net/api/clients/').then((response) => setClientList(response.data)
     );
     console.log(clientList);
   }, [])

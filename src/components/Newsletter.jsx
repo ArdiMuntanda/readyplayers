@@ -29,7 +29,7 @@ function Newsletter() {
   function onSubmit (e) {
     e.preventDefault(); 
     //save on database
-    axios.post("http://localhost:3000/api/newsletter/",newsletter).then((response) => {
+    axios.post("https://server.readyplayers.net/api/newsletter/",newsletter).then((response) => {
       if (response.data) {
         setMsg('Vos Coordonnées ont été enregistrée'); 
       } else {

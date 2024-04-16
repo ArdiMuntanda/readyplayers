@@ -6,8 +6,7 @@ exports.getCompetitions = (req, res) => {
     sql`
     select *
     from competitions
-  `.then((compet) => {
-    console.log(compet); 
+  `.then((compet) => { 
     res.status(200).json(compet)
   }).catch((error) => {
     console.log(error);
@@ -22,7 +21,6 @@ exports.getNCompetitions = (req, res) => {
     select *
     from competitions order by id desc limit ${req.params.number} 
   `.then((compet) => {
-    console.log(compet); 
     res.status(200).json(compet)
   }).catch((error) => {
     console.log(error);
@@ -38,7 +36,6 @@ exports.getOneCompet = (req, res) => {
     select *
     from competitions where id = ${req.params.id}
   `.then((compet) => {
-    console.log(compet);
     res.status(200).json(compet); 
   }).catch((error) => {
     console.log(error); 
@@ -51,7 +48,6 @@ exports.getOneCompet = (req, res) => {
 
 exports.createCompetition = (req, res) => {
     const compet = req.body;
-    console.log(compet);
     if (req.file) {
       const url = req.protocole + '://' + req.get('host');
       compet.flyer = url + '/'+ req.file.filename;
@@ -74,7 +70,6 @@ exports.createCompetition = (req, res) => {
 
 exports.updateCompetition = (req, res) => {
     const compet = req.body;
-    console.log(compet);
     if (req.file) {
       const url = req.protocole + '://' + req.get('host');
       compet.flyer = url + '/images/flyers/'+ req.file.filename;
@@ -104,7 +99,8 @@ exports.deleteCompetition = (req, res) => {
   }).catch((error) => {
     console.log(error); 
     res.status(400).json({
-        msg: "Une erreur s'est produite"
+        msg: "Une erreur s'est produite", 
+        error: error
     })
   })
 }
@@ -114,7 +110,6 @@ exports.getAllParticipant = (req, res) => {
     select *
     from participants where competition_id = ${req.params.compet_id}
   `.then((compet) => {
-    console.log(compet); 
   }).catch((error) => {
     console.log(error);
     res.status(400).json({
@@ -126,8 +121,6 @@ exports.getAllParticipant = (req, res) => {
 
 exports.addParticipant = (req, res) => {
     const part = req.body;
-    console.log(part);
-
     sql`
     insert into participants (client_id, competition_id) values (${part.client_id}, ${part.competition_id})
   `.then(() => {
@@ -155,7 +148,8 @@ exports.deleteParticipant = (req, res) => {
   }).catch((error) => {
     console.log(error); 
     res.status(400).json({
-        msg: "Une erreur s'est produite"
+        msg: "Une erreur s'est produite", 
+        error: error
     })
   })
 }
