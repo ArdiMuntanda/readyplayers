@@ -3,9 +3,10 @@ const sql = require('../config/db');
 
 
 exports.getGames = (req, res) => {
-    sql`select *
+    const query = `select *
     from games 
-  `.then((game) => {
+  `
+  sql.executeQuery(query).then((game) => {
     res.status(200).json(game); 
   }).catch((error) => {
     console.log(error); 
@@ -17,9 +18,10 @@ exports.getGames = (req, res) => {
 }
 
 exports.getOneGame = (req, res) => {
-    sql`select *
-    from games inner join consoles on games.console = consoles.id where games.id = ${req.params.id}
-  `.then((game) => {
+    const query = `select *
+    from games inner join consoles on games.console = consoles.id where games.id = ?
+  `;
+  sql.executeQuery(query, [req.params.id]).then((game) => {
     res.status(200).json(game); 
   }).catch((error) => {
     console.log(error); 
@@ -36,9 +38,10 @@ exports.createGame = (req, res) => {
       const url = req.protocole + '://' + req.get('host');
       game.cover = url + '/'+ req.file.filename;
     }
-    sql`
-    insert into games (name, console, cover) values (${game.name}, ${game.console == "" ? null : game.console}, ${game.cover})
-  `.then((result) => {
+    const query = `
+    insert into games (name, console, cover) values (?, ?, ?)
+  `;
+  sql.executeQuery(query, [game.name, game.console == "" ? null : game.console, game.cover]).then(() => {
     res.status(200).json(game); 
   }).catch((error) => {
     console.log(error); 
@@ -53,9 +56,10 @@ exports.updateClient = (req, res) => {
     const game = req.body;
     console.log(game);
 
-    sql`
-    update games set name = ${game.name} , console = ${game.console} , cover = ${game.cover}where id = ${req.params.id}
-  `.then(() => {
+    const query = `
+    update games set name = ? , console = ? , cover = ? where id = ?
+  `;
+  sql.executeQuery(query, [game.name, game.console, game.cover, req.params.id]).then(() => {
     res.status(200).json(game); 
   }).catch((error) => {
     console.log(error);
@@ -67,9 +71,10 @@ exports.updateClient = (req, res) => {
 }
 
 exports.deleteGame = (req, res) => {
-    sql`
-    delete from games  where id = ${req.params.id}
-  `.then(() => {
+    const query = `
+    delete from games  where id = ?
+  `;
+  sql.executeQuery(query, [req.params.id]).then(() => {
     res.status(200).json({
         msg: "Le jeu a été supprimé avec succès"
     }); 
@@ -83,9 +88,10 @@ exports.deleteGame = (req, res) => {
 }
 
 exports.getConsoles = (req, res) => {
-    sql`select *
+    const query = `select *
     from consoles
-  `.then((console) => {
+  `;
+  sql.executeQuery(query).then((console) => {
     res.status(200).json(console); 
   }).catch((error) => {
     console.log(error);
@@ -97,10 +103,11 @@ exports.getConsoles = (req, res) => {
 }
 
 exports.getOneConsole = (req, res) => {
-    sql`
+    const query = `
     select *
-    from consoles  where id = ${req.params.id}
-  `.then((console) => {
+    from consoles  where id = ?
+  `;
+  sql.executeQuery(query, [req.params.id]).then((console) => {
     res.status(200).json(console); 
   }).catch((error) => {
     console.log(error); 
@@ -118,9 +125,10 @@ exports.createConsole = (req, res) => {
       console.icon = url + '/'+ req.file.filename;
     }
 
-    sql`
-    insert into consoles (name, icon) values (${console.name}, ${console.icon})
-  `.then(() => {
+    const query = `
+    insert into consoles (name, icon) values (?, ?)
+  `;
+  sql.executeQuery(query, [console.name, console.icon]).then(() => {
     res.status(200).json(console); 
   }).catch((error) => {
     console.log(error);
@@ -137,9 +145,10 @@ exports.updateConsole = (req, res) => {
       const url = req.protocole + '://' + req.get('host');
       console.icon = url + '/images/consoles/'+ req.file.filename;
     }
-    sql`
-    update consoles set name = ${console.name} , console = ${console.icon}  where id = ${req.params.id}
-  `.then(() => {
+    const query = `
+    update consoles set name = ? , console = ?  where id = ?
+  `;
+  sql.executeQuery(query, [console.name, console.icon, req.params.id]).then(() => {
     res.status(200).json(console); 
   }).catch((error) => {
     console.log(error); 
@@ -151,9 +160,10 @@ exports.updateConsole = (req, res) => {
 }
 
 exports.deleteConsole = (req, res) => {
-    sql`
-    delete from consoles  where id = ${req.params.id}
-  `.then(() => {
+    const query = `
+    delete from consoles  where id = ?
+  `;
+  sql.executeQuery(query, [req.params.id]).then(() => {
     res.status(200).json({
         msg: "La console a été supprimé avec succès"
     }); 

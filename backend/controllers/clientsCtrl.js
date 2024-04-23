@@ -3,10 +3,11 @@ const sql = require('../config/db');
 
 
 exports.getClients = (req, res) => {
-    sql`
+    const query = `
     select *
     from clients
-  `.then((clients) => {
+  `
+  sql.executeQuery(query).then((clients) => {
     res.status(200).json(clients); 
   }).catch((error) => {
     res.status(400).json({error: error}); 
@@ -16,10 +17,11 @@ exports.getClients = (req, res) => {
 }
 
 exports.getOneClient = (req, res) => {
-    sql`
-    select *
-    from clients where id = ${req.params.id} or tel = ${req.params.id} 
-  `.then((client) => {
+    const query = `
+    SELECT *
+    FROM clients WHERE id = ${req.params.id} or tel = ${req.params.id} 
+  `;
+  sql.executeQuery(query).then((client) => {
     res.status(200).json(client); 
   }).catch((error) => {
     console.log(error); 
