@@ -23,3 +23,5 @@ test.txt
 *.njsproj
 *.sln
 *.sw?
+.env
+backend/.env
