@@ -1,45 +1,27 @@
-const pg = require('pg');
+const mysql = require('mysql'); 
 
-const { Client } = pg;
+const conn = mysql.createConnection({
+    host: "141.95.34.227",
+    user: process.env.DB_USER, 
+    password: process.env.DB_PWD,
+    database: process.env.DB_NAME,
+    connectionTimeout: 60000,
+    acquireTimeout: 60000,
+    timeout: 60000
+});
 
-const connectionString = 'postgres://postgres.kmalcurvhchnsykzxifj:LuVSZMgS9EtfxGQV@aws-0-eu-central-1.pooler.supabase.com:6543/postgres'
+if (conn.State !== 'connected') {
+        // connection is closed, you can reopen it
+        conn.connect((error) => {
+            if (error) {
+                console.log(error);
+                throw error;
+            } else{
+                console.log('Connected successfully');
+            }
+        });
+    } else {
+        console.log('already connected');
+    }
 
-const client = new Client({
-
- connectionString,
-
-})
-
-async function displayQueryResults() {
-
- 
-
-   try {
-
-     await client.connect();
-
- 
-
-     const result = await client.query('SELECT NOW()');
-
-     console.log('Query Result:', result.rows);
-
- 
-
-   } catch (error) {
-
-     console.error('Error executing query:', error);
-
- 
-
-   } finally {
-
-     await client.end();
-
-   }
-
- }
-
- 
-
- displayQueryResults();
+module.exports = conn;

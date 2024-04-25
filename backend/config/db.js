@@ -12,12 +12,26 @@ const dbConfig = {
 };
 
 // Create a connection pool
-const pool = mysql.createPool(dbConfig);
+const conn = mysql.createConnection(dbConfig);
+
+if (conn.State !== 'connected') {
+    // connection is closed, you can reopen it
+    conn.connect((error) => {
+        if (error) {
+            console.log(error);
+            throw error;
+        } else{
+            console.log('Connected successfully');
+        }
+    });
+} else {
+    console.log('already connected');
+}
 
 // Function to execute SQL queries
 function executeQuery(query, values = []) {
   return new Promise((resolve, reject) => {
-    pool.query(query, values, (error, results) => {
+    conn.query(query, values, (error, results) => {
       if (error) {
         reject(error);
         return;
