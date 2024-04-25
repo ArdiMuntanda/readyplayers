@@ -3,10 +3,11 @@
 
 
     exports.getRankings = (req, res) => {
-        sql`
+        const query = `
         select *
         from classements
-    `.then((ranks) => {
+    `;
+    sql.executeQuery(query).then((ranks) => {
         res.status(200).json(ranks)
     }).catch((error) => {
         console.log(error);
@@ -17,10 +18,11 @@
     })  
     }
     exports.getNRankings = (req, res) => {
-        sql`
+        const query = `
         select *
-        from classements order by id desc limit ${req.params.number} 
-    `.then((ranking) => {
+        from classements order by id desc limit ? 
+    `; 
+    sql.executeQuery(query, [req.params.number]).then((ranking) => {
         res.status(200).json(ranking)
     }).catch((error) => {
         console.log(error);
@@ -32,10 +34,11 @@
     }
 
     exports.getOneRanking = (req, res) => {
-        sql`
+        const query = `
         select *
-        from classements where id = ${req.params.id}
-    `.then((ranking) => {
+        from classements where id = ?
+    `;
+    sql.executeQuery(query, [req.params.id]).then((ranking) => {
         res.status(200).json(ranking); 
     }).catch((error) => {
         console.log(error); 
@@ -55,9 +58,10 @@
             ranking.flyer = null;
         }
 
-        sql`
-        insert into competitions (name, classement, game) values (${ranking.name}, ${ranking.classement}, ${ranking.game})
-    `.then((result) => {
+        const query = `
+        insert into competitions (name, classement, game) values (?, ?, ?)
+    `; 
+    sql.executeQuery(query, [ranking.name, ranking.classement, ranking.game]).then(() => {
         res.status(200).json(ranking); 
     }).catch((error) => {
         console.log(error); 
@@ -70,9 +74,10 @@
 
 
     exports.deleteRanking = (req, res) => {
-        sql`
-        delete from classements  where id = ${req.params.id}
-    `.then((result) => {
+        const query = `
+        delete from classements  where id = ?
+    `;
+    sql.executeQuery(query, [req.params.id]).then(() => {
         res.status(200).json({
             msg: "la competition a été supprimée avec succès"
         }); 

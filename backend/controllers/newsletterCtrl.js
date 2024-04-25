@@ -4,10 +4,11 @@ const mail = require('../utils/sendEmail');
 
 
 exports.getRecords = (req, res) => {
-    sql`
+    const query = `
     select *
     from newsletter
-  `.then((ranks) => { 
+  `;
+  sql.executeQuery(query).then((ranks) => { 
     res.status(200).json(ranks)
   }).catch((error) => {
     console.log(error);
@@ -19,10 +20,11 @@ exports.getRecords = (req, res) => {
 }
 
 exports.getOneRecord = (req, res) => {
-    sql`
+    const query = `
     select *
-    from newsletter where id = ${req.params.id}
-  `.then((email) => {
+    from newsletter where id = ?
+  `;
+  sql.executeQuery(query, [req.params.id]).then((email) => {
     res.status(200).json(email); 
   }).catch((error) => {
     console.log(error); 
@@ -47,9 +49,10 @@ exports.sendMail = (req, res) => {
 }
 exports.sendAll = (req, res) => {
     const email = req.body;
-    sql`
+    const query = `
     select email from newsletter 
-  `.then((result) => {
+  `;
+  sql.executeQuery(query).then((result) => {
     mail(email.source, result, email.subject, email.message).then((response) => {
       res.status(200).json(response); 
     }).catch((error) => {
@@ -76,9 +79,10 @@ exports.createRecord = (req, res) => {
       email.flyer = null;
     }
 
-    sql`
-    insert into newsletter (email, tel) values (${email.email}, ${email.tel})
-  `.then((result) => {
+    const query = `
+    insert into newsletter (email, tel) values (?, ?)
+  `;
+  sql.executeQuery(query, [email.email, email.tel]).then((result) => {
     res.status(200).json(true); 
   }).catch((error) => {
     console.log(error); 
@@ -91,9 +95,10 @@ exports.createRecord = (req, res) => {
 
 
 exports.deleteRecord = (req, res) => {
-    sql`
-    delete from newsletter  where id = ${req.params.id}
-  `.then((result) => {
+    const query = `
+    delete from newsletter  where id = ?
+  `;
+  sql.executeQuery(query, [req.params.id]).then((result) => {
     res.status(200).json({
         msg: "la competition a été supprimée avec succès"
     }); 

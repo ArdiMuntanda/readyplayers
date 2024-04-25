@@ -3,10 +3,11 @@ const sql = require('../config/db');
 
 
 exports.getCompetitions = (req, res) => {
-    sql`
+    const query = `
     select *
     from competitions
-  `.then((compet) => { 
+  `
+  sql.executeQuery(query).then((compet) => { 
     res.status(200).json(compet)
   }).catch((error) => {
     console.log(error);
@@ -17,10 +18,11 @@ exports.getCompetitions = (req, res) => {
   })  
 }
 exports.getNCompetitions = (req, res) => {
-    sql`
+    const query = `
     select *
-    from competitions order by id desc limit ${req.params.number} 
-  `.then((compet) => {
+    from competitions order by id desc limit ? 
+  `
+  sql.executeQuery(query, [req.params.number]).then((compet) => {
     res.status(200).json(compet)
   }).catch((error) => {
     console.log(error);
@@ -32,10 +34,11 @@ exports.getNCompetitions = (req, res) => {
 }
 
 exports.getOneCompet = (req, res) => {
-    sql`
+    const query = `
     select *
-    from competitions where id = ${req.params.id}
-  `.then((compet) => {
+    from competitions where id = ?
+  `;
+  sql.executeQuery(query, [req.params.id]).then((compet) => {
     res.status(200).json(compet); 
   }).catch((error) => {
     console.log(error); 
@@ -55,9 +58,10 @@ exports.createCompetition = (req, res) => {
       compet.flyer = null;
     }
 
-    sql`
-    insert into competitions (name, flyer, date, description, price, game, nbr_participants) values (${compet.name}, ${compet.flyer}, ${compet.date}, ${compet.description}, ${compet.price}, ${compet.game}, ${compet.nbr_participants})
-  `.then((result) => {
+    const query = `
+    insert into competitions (name, flyer, date, description, price, game, nbr_participants) values (?, ?, ?, ?, ?, ?, ?)
+  `; 
+  sql.executeQuery(query, [compet.name, compet.flyer, compet.date, compet.description, compet.price, compet.game, compet.nbr_participants]).then(() => {
     res.status(200).json(compet); 
   }).catch((error) => {
     console.log(error); 
@@ -76,9 +80,11 @@ exports.updateCompetition = (req, res) => {
     } else {
       compet.flyer = null;
     }
-    sql`
-    update competitions set name = ${compet.name}, flyer=${compet.flyer}, date = ${compet.date}, description = ${compet.description}, price = ${compet.price}, game = ${compet.game}, nbr_participants = ${compet.nbr_participants}  where id = ${req.params.id}
-  `.then(() => {
+    const query =`
+    update competitions set name = ?, flyer=?, date = ?, description = ?, price = ?, game = ?, nbr_participants = ?  where id = ?
+  `;
+  sql.executeQuery(query, [compet.name, compet.flyer,
+    compet.date, compet.description, compet.price, compet.game, compet.nbr_participants, req.params.id]).then(() => {
     res.status(200).json(compet); 
   }).catch((error) => {
     console.log(error); 
@@ -90,9 +96,10 @@ exports.updateCompetition = (req, res) => {
 }
 
 exports.deleteCompetition = (req, res) => {
-    sql`
-    delete from competitions  where id = ${req.params.id}
-  `.then((result) => {
+    const query = `
+    delete from competitions  where id = ?
+  `
+  sql.executeQuery(query, [req.params.id]).then(() => {
     res.status(200).json({
         msg: "la competition a été supprimée avec succès"
     }); 
@@ -106,10 +113,12 @@ exports.deleteCompetition = (req, res) => {
 }
 
 exports.getAllParticipant = (req, res) => {
-    sql`
+    const query = `
     select *
-    from participants where competition_id = ${req.params.compet_id}
-  `.then((compet) => {
+    from participants where competition_id = ?
+  `
+  sql.executeQuery(query, [req.params.compet_id]).then((participants) => {
+    res.status(200).json(participants);
   }).catch((error) => {
     console.log(error);
     res.status(400).json({
@@ -121,9 +130,10 @@ exports.getAllParticipant = (req, res) => {
 
 exports.addParticipant = (req, res) => {
     const part = req.body;
-    sql`
-    insert into participants (client_id, competition_id) values (${part.client_id}, ${part.competition_id})
-  `.then(() => {
+    const query = `
+    insert into participants (client_id, competition_id) values (?, ?)
+  `;
+  sql.executeQuery(query, [part.client_id, part.competition_id]).then(() => {
     res.status(200).json({
       data: part, 
       status: true, 
@@ -139,9 +149,10 @@ exports.addParticipant = (req, res) => {
 }
 
 exports.deleteParticipant = (req, res) => {
-    sql`
-    delete from participants  where id = ${req.params.id}
-  `.then((result) => {
+    const query = `
+    delete from participants  where id = ?
+  `; 
+  sql.executeQuery(query, [req.params.id]).then(() => {
     res.status(200).json({
         msg: "le participant a été supprimé avec succès"
     }); 
