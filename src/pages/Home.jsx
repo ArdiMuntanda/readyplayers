@@ -82,7 +82,7 @@ function Home(props) {
     <>
     <header className='w-100'>
         <Menu />
-        <section className='block sm:flex items-center justify-evenly w-[100%] h-[90vh] '>
+        <section className='block sm:flex items-center justify-evenly w-[100%] sm:h-[90vh] pb-5 '>
             <div className='w-[100%] sm:w-6/12 '>
                 <div className='relative w-[100%] h-[50vh] sm:h-[80vh] sm:ml-4'>
                     <img src="../images/2.png" alt="cover image" className='absolute top-0 left-[20%]  h-[30%] sm:h-[25] -rotate-12 '/>
@@ -100,30 +100,36 @@ function Home(props) {
 
             </div>
             <article className=' sm:w-1/2 h-auto text-center sm:text-left '>
-                <h1 className='px-10 py-2 text-white text-4xl font-bold'>Value Statement</h1>
-                <p className='text-white px-10 pb-5'>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Qui ab neque delectus excepturi aspernatur, fuga aperiam atque molestias ea vitae quae laborum tenetur. Vel mollitia obcaecati hic provident atque et!</p>
+                <h1 className='px-10 py-2 text-white text-4xl sm:text-5xl font-bold'>Ready Players? Jouez et compétissez à l’infini.</h1>
+                <p className='text-white px-10 pb-5'>Venez vivre une expérience unique et variée avec la diversité de nos produits dans votre espace de jeux: Consoles (PS5, XBOX Serie X, PS4 et Nitendo Switch), Simulateurs(Courses, G29 et Casque réalité virtuelle, Meta Quest 2), Jeux de table(Billard, Tennis de table, Hockey sur table…)et Jeu de société (Scrabble, Monopoly, Echecs, Poker, Risk, … )<br />
+                </p>
                 <Link to='/reservations/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Reservez</Link>
             </article>
         </section>
     </header>
     <section className=' bg-secondary-bg py-3'>
-        <h2 className='text-white text-2xl text-center font-bold  my-4'>What we offer</h2>
-        <div className='flex flex-wrap justify-center items-center'>
-            <div className=' w-[85%] sm:w-[22%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10 overflow-hidden'>
+        <h2 className='text-white text-2xl text-center font-bold  my-4'>Nous vous offrons </h2>
+        <div className='flex flex-wrap justify-center items-center mb-8'>
+            <div className=' w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/jeux-de-societe.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto'/>
                 <h3 className='font-bold text-lg'>Un Lieu de divertissement</h3>
                 <p>Découvrez une large variété de jeux, sur différents support, 
 dans un espace très confortable.</p>
             </div>
-            <div className='w-[85%] sm:w-[22%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10 overflow-hidden'>
+            <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/podium.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-4'/>
                 <h3 className='font-bold text-lg'>Lieu de compétition</h3>
                 <p>Compétissez dans divers tournois et gagnez des prix en tout genre.</p>
             </div>
-            <div className='w-[85%] sm:w-[22%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-10 overflow-hidden'>
+            <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/communaute.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-4'/>
                 <h3 className='font-bold text-lg'>Un Lieu pour Socialiser entre gamer</h3>
                 <p>Faites partie de la communauté de jeux vidéo , et de passionné de jeux de societé divers.</p>
+            </div>
+            <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
+                <img src="../images/buy games.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-1'/>
+                <h3 className='font-bold text-lg'>Une centrale d’achat et de location de jeux</h3>
+                <p>Passez vos commandes et faites vous livrer des jeux et accessoires de gaming.</p>
             </div>
 
         </div>

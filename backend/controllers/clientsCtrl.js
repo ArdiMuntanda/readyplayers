@@ -19,9 +19,9 @@ exports.getClients = (req, res) => {
 exports.getOneClient = (req, res) => {
     const query = `
     SELECT *
-    FROM clients WHERE id = ${req.params.id} or tel = ${req.params.id} 
+    FROM clients WHERE id = ? or tel = ? 
   `;
-  sql.executeQuery(query).then((client) => {
+  sql.executeQuery(query, [req.params.id, req.params.id]).then((client) => {
     res.status(200).json(client); 
   }).catch((error) => {
     console.log(error); 
@@ -31,9 +31,10 @@ exports.getOneClient = (req, res) => {
 
 exports.createClient = (req, res) => {
     const client = req.body;
-    sql`
-    insert into clients (avatar, username, fullname, tel) values (${client.avatar}, ${client.username}, ${client.fullname}, ${client.tel})
-  `.then((result) => {
+    const query = `
+    insert into clients (avatar, username, fullname, tel) values (?, ?, ?, ?)
+  `;
+  sql.executeQuery(query, [client.avatar, client.username, client.fullname, client.tel]).then((result) => {
     res.status(200).json(client); 
   }).catch((error) => {
     console.log(error);
@@ -43,9 +44,10 @@ exports.createClient = (req, res) => {
 
 exports.updateClient = (req, res) => {
     const client = req.body;
-    sql`
+    const query = `
     update clients set avatar = ${client.avatar} , username = ${client.username} , fullname = ${client.fullname}, tel = ${client.tel} where id = ${req.params.id}
-  `.then((result) => {
+  `;
+  sql.executeQuery(query, []).then((result) => {
     res.status(200).json(client); 
   }).catch((error) => {
     console.log(error);
@@ -54,9 +56,10 @@ exports.updateClient = (req, res) => {
 }
 
 exports.deleteClient = (req, res) => {
-    sql`
-    delete from clients  where id = ${req.params.id}
-  `.then((result) => {
+    const query = `
+    delete from clients  where id = ?
+  `;
+  sql.executeQuery(query, [req.params.id]).then((result) => {
     res.status(200).json({
         msg: "le client a été supprimé avec succès"
     }); 

@@ -35,7 +35,7 @@ exports.getOneGame = (req, res) => {
 exports.createGame = (req, res) => {
     const game = req.body;
     if (req.file) {
-      const url = req.protocole + '://' + req.get('host');
+      const url = 'https://' + req.get('host');
       game.cover = url + '/'+ req.file.filename;
     }
     const query = `
@@ -52,10 +52,12 @@ exports.createGame = (req, res) => {
   })
 }
 
-exports.updateClient = (req, res) => {
+exports.updateGame = (req, res) => {
     const game = req.body;
-    console.log(game);
-
+    if (req.file) {
+      const url = 'https://' + req.get('host');
+      game.cover = url + '/'+ req.file.filename;
+    }
     const query = `
     update games set name = ? , console = ? , cover = ? where id = ?
   `;
@@ -121,7 +123,7 @@ exports.getOneConsole = (req, res) => {
 exports.createConsole = (req, res) => {
     const console = req.body;
     if (req.file) { 
-      const url = req.protocole + '://' + req.get('host');
+      const url = 'https://' + req.get('host');
       console.icon = url + '/'+ req.file.filename;
     }
 
@@ -142,8 +144,8 @@ exports.createConsole = (req, res) => {
 exports.updateConsole = (req, res) => {
     const console = req.body;
     if (req.file) {
-      const url = req.protocole + '://' + req.get('host');
-      console.icon = url + '/images/consoles/'+ req.file.filename;
+      const url = 'https://' + req.get('host');
+      console.icon = url + '/'+ req.file.filename;
     }
     const query = `
     update consoles set name = ? , console = ?  where id = ?

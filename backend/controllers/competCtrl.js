@@ -52,7 +52,7 @@ exports.getOneCompet = (req, res) => {
 exports.createCompetition = (req, res) => {
     const compet = req.body;
     if (req.file) {
-      const url = req.protocole + '://' + req.get('host');
+      const url = 'https://' + req.get('host');
       compet.flyer = url + '/'+ req.file.filename;
     } else {
       compet.flyer = null;
@@ -75,8 +75,8 @@ exports.createCompetition = (req, res) => {
 exports.updateCompetition = (req, res) => {
     const compet = req.body;
     if (req.file) {
-      const url = req.protocole + '://' + req.get('host');
-      compet.flyer = url + '/images/flyers/'+ req.file.filename;
+      const url = 'https://' + req.get('host');
+      compet.flyer = url + '/'+ req.file.filename;
     } else {
       compet.flyer = null;
     }

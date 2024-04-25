@@ -51,15 +51,8 @@
 
     exports.createRanking = (req, res) => {
         const ranking = req.body;
-        if (req.file) {
-        const url = req.protocole + '://' + req.get('host');
-        ranking.flyer = url + '/images/flyers/'+ req.file.filename;
-        } else {
-            ranking.flyer = null;
-        }
-
         const query = `
-        insert into competitions (name, classement, game) values (?, ?, ?)
+        insert into classements (name, classement, game) values (?, ?, ?)
     `; 
     sql.executeQuery(query, [ranking.name, ranking.classement, ranking.game]).then(() => {
         res.status(200).json(ranking); 
@@ -79,7 +72,7 @@
     `;
     sql.executeQuery(query, [req.params.id]).then(() => {
         res.status(200).json({
-            msg: "la competition a été supprimée avec succès"
+            msg: "le classement a été supprimée avec succès"
         }); 
     }).catch((error) => {
         console.log(error); 

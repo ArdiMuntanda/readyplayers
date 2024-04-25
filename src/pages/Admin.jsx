@@ -88,6 +88,7 @@ function Admin() {
 
     return () => subscription.unsubscribe()
   }, [])
+    
     function fetchCompetitions() {
       axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
         console.log(response.data)
@@ -224,23 +225,26 @@ function Admin() {
                 <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
                 </header> 
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
-                {selectedReservation != null && <>
+                {selectedReservation != null && Reservations.filter((book) => book.id == selectedReservation).map((element) => { return <>
                   <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedReservation(null)} />
                     <h3 className='text-white font-bold text-2xl my-5 text-center'>Réservation 1</h3>
                     <p>
-                        Nom du Client: <span></span><br />
-                        Numéro de téléphone: <span></span><br /><br />
+                          {clients.filter((item) => item.id == element.client_id).map((client) => <>
+                        Nom du Client: <span>{client.fullname}</span><br />
+                        Numéro de téléphone: <span>{client.tel}</span><br /><br />
+                        </>)}
   
-                        Date: <span></span><br />
-                        Heure: <span></span><br />
-                        durée: <span></span><br />
+                        Date: <span>{element.date}</span><br />
+                        Heure: <span>{element.time}</span><br />
+                        durée: <span>{element.duration}</span><br />
   
-                        console: <span></span><br /><br />
-  
+                        console: <span>{element.console}</span><br /><br />
                     </p>
                   </div>
-                </> }
+                </> 
+                })
+                }
                 <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
                     <thead className='font-bold'>
                       <tr>
@@ -420,18 +424,20 @@ function Admin() {
                 <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
                 </header> 
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
-                {selectedClient != null && <>
+                {selectedClient != null && clients.filter(item => item.id == selectedClient).map(client => {
+                  return <>
                   <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedClient(null)} />
                     <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom du client</h3>
                     <p>
-                        username: <span></span><br />
-                        Numéro de téléphone: <span></span><br /><br />
+                        username: <span>{client.username}</span><br />
+                        Numéro de téléphone: <span>{client.tel}</span><br /><br />
   
-                        Date d'enregistrement: <span></span><br />
+                        Date d'enregistrement: <span>{client.moment}</span><br />
                     </p>
                   </div>
-                </> }
+                </>
+                }) }
                 <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
                     <thead className='font-bold'>
                       <tr>
