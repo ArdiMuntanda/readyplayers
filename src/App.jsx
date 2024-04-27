@@ -15,7 +15,7 @@ function App() {
           <Route path='/' element={<Home />} />
           <Route path='/reservations/' element={<Reservations />} />
           <Route path='/competitions/' element={<Competitions />} />
-          <Route path='/competitions/:id' element={<OneCompet />} />
+          <Route path='/competitions/:competId' element={<OneCompet />} />
           <Route path='/contacts/' element={<Contacts />} />
           <Route path='/RP-admin/' element={<Admin />} />
           <Route path='/RP-admin/:option' element={<Admin />} />

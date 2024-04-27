@@ -113,8 +113,7 @@ function Home(props) {
             <div className=' w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/jeux-de-societe.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto'/>
                 <h3 className='font-bold text-lg'>Un Lieu de divertissement</h3>
-                <p>Découvrez une large variété de jeux, sur différents support, 
-dans un espace très confortable.</p>
+                <p>Un espace convivial pour vous amuser en groupe avec vos amis et/ou votre famille.</p>
             </div>
             <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/podium.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-4'/>

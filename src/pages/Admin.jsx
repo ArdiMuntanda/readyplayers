@@ -12,6 +12,17 @@ import AdminMenu from '../components/AdminMenu';
 const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8');
 
 function Admin() {
+  const [classements, setClassements] = useState([]);
+  const [classementForm, setClassementForm] = useState({
+    name: "", 
+    game: "", 
+    1: "",
+    2: "", 
+    3: "", 
+    4: "", 
+    5: "",  
+    isOpen: false,
+  })
   const [session, setSession] = useState(null)
   const [isActive, setIsActive] = useState("");
    const {option} = useParams(); 
@@ -97,6 +108,34 @@ function Admin() {
         }
       })
     }
+   function classementFormSubmit(e) {
+    e.preventDefault(); 
+    //save the new ranking
+    axios.post('https://server.readyplayers.net/api/rankings/', {
+      name: classementForm.name,
+      game: classementForm.game, 
+      classement: [
+        classementForm[1],
+        classementForm[2],
+        classementForm[3],
+        classementForm[4],
+        classementForm[5],
+      ]
+      }
+    ).then((result) => {
+      setGames((prev) => {
+        return [
+          ...games, 
+          {
+            ...result.data[0], 
+            id: null
+          }
+        ]
+      })
+
+    }).catch((error) => console.log(error))
+    setGameForm((prev) => {return {...prev, isOpen: false}} )
+   }
    function gameFormSubmit(e) {
     e.preventDefault(); 
     //save the new game
@@ -136,6 +175,15 @@ function Admin() {
       }
     )
     setIsConsoleForm(false)
+   }
+   function onClassementFormChange(e) {
+      const {name, value} = e.target; 
+      setClassementForm((prev) => {
+        return {
+          ...prev, 
+          [name]: value
+        }
+      }); 
    }
    function onGameFormChange(e) {
       const {name, value} = e.target; 
@@ -462,6 +510,66 @@ function Admin() {
                 </article>         
             </>
           }
+          {option == 'Classements' && <>
+            <header className='flex justify-between items-center sm:w-[75%] m-auto'>
+                <h3 className='text-white font-bold text-2xl '>Classements</h3>
+                <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setClassementForm((prev) => {return {...prev, isOpen: true}} )}>Ajouter</button>
+              </header>
+              <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
+                  <form action="" className={` w-[80%] sm:w-[50%] text-white ${!classementForm.isOpen && 'hidden'}`}>
+                        <h3 className='text-white font-bold text-xl'>Ajouter Un Classement</h3>
+                        <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="name"  value={classementForm.name} placeholder='Nom du Classement' onChange={onClassementFormChange}/><br />
+
+                        <label htmlFor="">Jeu:</label><select name="game" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le jeu'  onChange={onClassementFormChange}>
+                          <option value={null}>Aucune</option>
+                          {games.map((game) => <option key={game.id} value={game.id}>{game.name}</option>)}
+                        </select><br />
+
+                        <label htmlFor="">1: </label><select name="1" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                        </select><br />
+
+                        <label htmlFor="">2: </label><select name="2" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                        </select><br />
+
+                        <label htmlFor="">3: </label><select name="3" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                        </select><br />
+
+                        <label htmlFor="">4: </label><select name="4" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                        </select><br />
+
+                        <label htmlFor="">5: </label><select name="5" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                        </select><br />
+
+                        <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={classementFormSubmit}>Enregistrer</button>
+  
+                  </form>
+              <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                    <thead className='font-bold'>
+                      <tr>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Nom</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Jeu</th>
+                        <th className='border-line-color border-solid border-[1px] py-1 px-4'>Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {classements.map((classement)=> <tr key={classement.id} >
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{classement.name}</td>
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.game}</td>
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.moment}</td>
+                          
+                        </tr>
+                      )}
+                      
+                    </tbody>
+  
+                  </table>
+              </article>       
+          </>}
         </article>
       </>
     )

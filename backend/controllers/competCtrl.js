@@ -112,7 +112,7 @@ exports.deleteCompetition = (req, res) => {
   })
 }
 
-exports.getAllParticipant = (req, res) => {
+exports.getAllParticipants = (req, res) => {
     const query = `
     select *
     from participants where competition_id = ?

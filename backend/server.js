@@ -25,7 +25,7 @@ app.use("/api/reservations", reservationRoutes);
 app.use("/api/games", gamesRoutes);
 app.use("/api/competitions", competitionsRoutes); 
 app.use("/api/rankings", rankingRoutes); 
-app.use("/api/newsletter", newsletterRoutes); 
+app.use("/api/newsletter", newsletterRoutes);  
 
 app.listen(port, () => {
     console.log(`listening on port ${port}`); 

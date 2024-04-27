@@ -17,7 +17,7 @@ function Footer() {
             {text: 'Réserver Maintenant', url: 'reservations'}
         ]} />
                 <LinkList title='Nos coordonnées' link={[
-            {text: '+ 243 000 000 0000', url: '/contacts/'},
+            {text: '+ 243 893 757 617', url: '/contacts/'},
             {text: 'Readyplayersdrc@gmail.com', url: '/contacts/'},
             {text: "Commune de Mont Ngafula, Avenue Congo N 23, Réference Arrêt LIYOLO sur bypass", url: ''},
         ]} />
@@ -30,7 +30,7 @@ function Footer() {
                 <a href="https://web.facebook.com/people/Ready-Players/61556649189322/">
                     <img src="../images/icons/facebook.png" className='w-[33%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
                 </a>
-                <a href="">
+                <a title='+243 893 757 617'>
                     <img src="../images/icons/whatsapp.png" className='w-[33%] sm:w-[40px] mx-8 mb-8 cursor-pointer' />
                 </a>
             </section>

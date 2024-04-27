@@ -8,8 +8,8 @@ Router.get('/:id', competCtrl.getOneCompet);
 Router.post('/', multer.singleImgUpload('flyer'), competCtrl.createCompetition);
 Router.put('/:id', multer.singleImgUpload('flyer'), competCtrl.updateCompetition);
 Router.delete('/:id', competCtrl.deleteCompetition);
-Router.get("/:compet_id/participant/", competCtrl.getAllParticipant);
-Router.post('/participant/', competCtrl.addParticipant);
+Router.get("/:compet_id/participants/", competCtrl.getAllParticipants);
+Router.post('/participants/', competCtrl.addParticipant);
 Router.delete('/participant/:id', competCtrl.deleteParticipant);
 
 module.exports = Router; 

@@ -67,7 +67,7 @@ function Competitions() {
         }).then((response) => {
           if(response.tel != "") {
             axios.get("https://server.readyplayers.net/api/clients/"+response.tel).then((res) => {
-              axios.post('https://server.readyplayers.net/api/participant/', {
+              axios.post('https://server.readyplayers.net/api/competitions/participants/', {
                 client_id: response[0].id, 
                 competition_id: id
               })

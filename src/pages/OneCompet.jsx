@@ -2,9 +2,11 @@ import React, { useState } from 'react'
 import Menu from '../components/Menu'
 import Modal from '../components/Modal';
 import Newsletter from '../components/Newsletter';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 function OneCompet() {
+  const [participants, setParticipants] = useState([]);
+  const [competition, setCompetition] = useState({});
   const [isOpen, setIsOpen] = useState(false);
   const [id, setId] = useState(null);
   const [form, setForm] = useState({
@@ -14,6 +16,43 @@ function OneCompet() {
     tel: '',
     confirm: false,
   })
+  const {competId}= useParams(); 
+
+  useEffect(() => {
+    axios.get('https://server.readyplayers.net/api/competitions/'+competId).then((response) => {
+        if(response.data.length != 0) {
+            setCompetitions(response.data[0]);
+        }
+    })
+    return () => {
+      setParticipants([]); 
+  }
+}, [])
+
+  useEffect(() => {
+    axios.get('https://server.readyplayers.net/api/competitions/'+competId+'/participants').then((res) => {
+        if(res.data.length != 0) {
+          res.data.forEach(element => {
+            axios.get('https://server.readyplayers.net/api/clients/'+element.client_id).then((response) => {
+                if(response.data.length != 0) {
+                    setParticipants((prev) => {
+                      return [
+                        ...prev, 
+                        ...response.data
+                      ]
+                    });
+                }
+            })
+          })
+        }
+    })
+
+    return () => {
+        setParticipants([]); 
+    }
+}, [])
+
+  
 
   function onFormChange(e) {
     const {name, value} = e.target; 
@@ -96,19 +135,25 @@ function OneCompet() {
       <section className='sm:flex items-center justify-around p-5'>
         <img src='../images/Cybermonday-Social-Media-Banner-2.png' alt="" className=' W-[90%] m-auto sm:w-[45%] sm:mx-5'/>
         <div className='bg-secondary-bg rounded p-6 my-3 text-white'>
-          <h1 className="font-bold text-2xl text-center">Titre de la competition</h1>
+          <h1 className="font-bold text-2xl text-center">{competition.name}</h1>
           <h3 className='font-bold text-lg my-2'>Description</h3>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis excepturi consequatur blanditiis accusamus animi minima impedit doloribus fuga placeat alias. Quo a qui quos velit. Nostrum aspernatur illum nam quo!</p>
+          <p>{competition.description}</p>
           <h3 className='font-bold text-lg my-2'>Participants</h3>
           <section className='flex items-center justify-around w[100%] '>
             <div className='w-[40%] text-center' >
               <h3>Participant inscrits</h3>
-              <div className='bg-primary-bg rounded w-[100%] text-4xl font-bold text-center p-5'>05</div>
+              <div className='bg-primary-bg rounded w-[100%] text-4xl font-bold text-center p-5'>{participants.length}</div>
             </div>
             <div className='w-[40%] text-center' >
               <h3>Maximum de Participants</h3>
-              <div className='bg-primary-bg rounded w-[100%] text-4xl font-bold text-center p-5'>32</div>
+              <div className='bg-primary-bg rounded w-[100%] text-4xl font-bold text-center p-5'>{participants.nbr_participants}</div>
             </div>
+          </section>
+          <section>
+            <h3 className='font-bold text-lg my-2'>Liste des Participants</h3>
+            <ul>
+              {participants.length != 0 && participants.map(part => <li >{part.username != "" ? part.username : part.fullname}</li> )}
+            </ul>
           </section>
           <div className='' align='center' >
             <button onClick={()=>toggleModal(true)} className='bg-orange my-5 py-1 px-3 rounded cursor-pointer '>M'inscrire</button>
@@ -124,4 +169,4 @@ function OneCompet() {
   )
 }
 
-export default OneCompet
+export default OneCompet;
