@@ -10,7 +10,7 @@ import { useEffect } from 'react'
 import axios from 'axios'; 
 import HebdoRanking from '../components/HebdoRanking'
 
-function Home(props) {
+function Home() {
     const [consoles, setConsoles] = useState([]); 
     const [games, setGames] = useState([]);
     const [boardGames, setBoardGames] = useState([]); 
@@ -179,7 +179,13 @@ function Home(props) {
                     
                     transform: `translateX(${-currentCompet*( 100 / competitions.length)}%)`
                 }}>  
-                {competitions.map((compet) => <CompetUnit key={compet.id} name={compet.name} cover={compet.flyer} game='Game' />)}
+                
+                {competitions.map((compet) => {
+                    const game = games.filter(item => item.id === compet.game)[0];
+                    console.log(game)
+                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer} game={game} />
+                }
+                )}
                 </div>
             </div>
             <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' onClick={nextCompet}> <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>

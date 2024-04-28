@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 
 function CompertUnit2(props) {
+  console.log(props.id)
   return (
     <div className='bg-primary-bg w-[100%] sm:w-[30%]  mx-3 my-3 p-4 text-white'>
         <Link to={'/competitions/'+props.id} >

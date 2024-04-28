@@ -67,6 +67,13 @@ function Admin() {
    }, [])
 
    useEffect(() => {
+    fetchClients(); 
+
+    return () => {
+        setClients([]); 
+    }
+}, [])
+   useEffect(() => {
     fetchCompetitions(); 
 
     return () => {
@@ -100,6 +107,14 @@ function Admin() {
     return () => subscription.unsubscribe()
   }, [])
     
+    function fetchClients() {
+      axios.get('https://server.readyplayers.net/api/clients/').then((response) => {
+        console.log(response.data)
+        if(response.data.length != 0) {
+            setClients(response.data);
+        }
+      })
+    }
     function fetchCompetitions() {
       axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
         console.log(response.data)
@@ -448,7 +463,7 @@ function Admin() {
               : <>
                   <div className='w-[95%] sm:w-80%] relative text-white bg-primary-bg p-3 rounded mb-3'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp  (null)} />
-                    {competitions.filter((comp) => comp.id == selectedCompetition)}
+                    {console.log(competitions.filter((comp) => comp.id == selectedCompetition))}
                     <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom de la Competition</h3>
                     <p>
                         Date: <span></span><br />
@@ -474,7 +489,7 @@ function Admin() {
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
                 {selectedClient != null && clients.filter(item => item.id == selectedClient).map(client => {
                   return <>
-                  <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                  <div key={client.id} className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedClient(null)} />
                     <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom du client</h3>
                     <p>
@@ -520,28 +535,28 @@ function Admin() {
                         <h3 className='text-white font-bold text-xl'>Ajouter Un Classement</h3>
                         <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="name"  value={classementForm.name} placeholder='Nom du Classement' onChange={onClassementFormChange}/><br />
 
-                        <label htmlFor="">Jeu:</label><select name="game" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le jeu'  onChange={onClassementFormChange}>
-                          <option value={null}>Aucune</option>
+                        <label htmlFor="">Jeu:</label><br /><select name="game" className='bg-primary-bg rounded p-2 mb-3 w-[90%]' placeholder='Choisissez le jeu'  onChange={onClassementFormChange}>
+                          <option value={null}>Aucun</option>
                           {games.map((game) => <option key={game.id} value={game.id}>{game.name}</option>)}
                         </select><br />
 
-                        <label htmlFor="">1: </label><select name="1" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                        <label htmlFor="">1: </label><select name="1" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
                         </select><br />
 
-                        <label htmlFor="">2: </label><select name="2" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                        <label htmlFor="">2: </label><select name="2" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
                         </select><br />
 
-                        <label htmlFor="">3: </label><select name="3" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                        <label htmlFor="">3: </label><select name="3" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
                         </select><br />
 
-                        <label htmlFor="">4: </label><select name="4" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                        <label htmlFor="">4: </label><select name="4" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
                         </select><br />
 
-                        <label htmlFor="">5: </label><select name="5" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                        <label htmlFor="">5: </label><select name="5" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
                         </select><br />
 

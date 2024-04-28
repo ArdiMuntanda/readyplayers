@@ -8,7 +8,7 @@ function CompertUnit(props) {
         <h3 className='font-bold text-lg'>{props.name}</h3>
         <div className='flex justify-between mt-1.5'>
             <div>{props.game}</div>
-            <Link to={'/competitions/form/'+props.id} className='bg-orange py-1 px-3 rounded'>M'inscrire</Link>
+            <Link to={'/competitions/'+props.competId} className='bg-orange py-1 px-3 rounded'>M'inscrire</Link>
         </div>
     </div>
   )

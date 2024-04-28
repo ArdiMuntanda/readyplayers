@@ -25,6 +25,7 @@ function Competitions() {
   useEffect(() => {
     axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
         if(response.data.length != 0) {
+            console.log(response.data);
             setCompetitions(response.data);
         }
     })
@@ -137,10 +138,11 @@ function Competitions() {
           {competitions.length === 0 ? 
             <p className='text-white text-xl h-[20vh]'>Aucune Competition n'a été trouvée ...</p>
           : competitions.map((compet) => {
-            if (count <= max) {
-              setCount(count + 1);
-              return <CompertUnit2 name={compet.name} cover={compet.cover} game={compet.game} openForm={toggleModal} />
+            if (count > max) {
+              return
             }
+            setCount(count + 1);
+            return <CompertUnit2 key={compet.id} name={compet.name} cover={compet.cover} game={compet.game} openForm={toggleModal} />
         
           })}
           </div>

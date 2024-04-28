@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Menu from '../components/Menu'
 import Modal from '../components/Modal';
 import Newsletter from '../components/Newsletter';
 import { Link, useParams } from 'react-router-dom';
+import axios from 'axios';
 
 function OneCompet() {
   const [participants, setParticipants] = useState([]);
@@ -21,7 +22,7 @@ function OneCompet() {
   useEffect(() => {
     axios.get('https://server.readyplayers.net/api/competitions/'+competId).then((response) => {
         if(response.data.length != 0) {
-            setCompetitions(response.data[0]);
+            setCompetition(response.data[0]);
         }
     })
     return () => {
@@ -152,7 +153,7 @@ function OneCompet() {
           <section>
             <h3 className='font-bold text-lg my-2'>Liste des Participants</h3>
             <ul>
-              {participants.length != 0 && participants.map(part => <li >{part.username != "" ? part.username : part.fullname}</li> )}
+              {participants.length != 0 && participants.map(part => <li key={part.id}>{part.username != "" ? part.username : part.fullname}</li> )}
             </ul>
           </section>
           <div className='' align='center' >

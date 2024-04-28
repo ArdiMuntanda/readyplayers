@@ -59,7 +59,7 @@ exports.createCompetition = (req, res) => {
     }
 
     const query = `
-    insert into competitions (name, flyer, date, description, price, game, nbr_participants) values (?, ?, ?, ?, ?, ?, ?)
+    insert into competitions (name, flyer, date, description, price, game, nbr_participants, moment) values (?, ?, ?, ?, ?, ?, ?, NOW())
   `; 
   sql.executeQuery(query, [compet.name, compet.flyer, compet.date, compet.description, compet.price, compet.game, compet.nbr_participants]).then(() => {
     res.status(200).json(compet); 
@@ -115,7 +115,7 @@ exports.deleteCompetition = (req, res) => {
 exports.getAllParticipants = (req, res) => {
     const query = `
     select *
-    from participants where competition_id = ?
+    from participants where compet_id = ?
   `
   sql.executeQuery(query, [req.params.compet_id]).then((participants) => {
     res.status(200).json(participants);
