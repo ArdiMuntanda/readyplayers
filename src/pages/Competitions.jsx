@@ -119,8 +119,8 @@ function Competitions() {
       <header className='bg-secondary-bg'>
         <Menu />
       </header>
-      <section className=' h-[90vh] sm:flex items-center justify-around py-5'>
-        <img src="../images/Competition.svg" alt="" className=' w-[70%] sm:w-[55%] m-auto'/>
+      <section className=' sm:flex flex-row sm:flex-col items-center justify-around py-5 my-20'>
+        <img src="../images/Competition.svg" alt="" className=' w-[85%] sm:w-[55%] mb-4 mx-auto'/>
         <div className='text-white m-auto w-[85%] sm:w-[40%] text-center sm:text-left'>
           <h1 className='text-4xl font-bold'>Competissez sur vos jeux Favoris</h1>
           <p><br />Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora vel dicta similique, recusandae neque explicabo quis eum pariatur labore eveniet, magnam reiciendis quo quasi repellat quod saepe maxime inventore! Soluta.</p>

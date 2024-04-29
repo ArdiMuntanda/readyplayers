@@ -19,14 +19,27 @@ exports.getClients = (req, res) => {
 exports.getOneClient = (req, res) => {
     const query = `
     SELECT *
-    FROM clients WHERE id = ? or tel = ? 
+    FROM clients WHERE id = ?
   `;
-  sql.executeQuery(query, [req.params.id, req.params.id]).then((client) => {
+  sql.executeQuery(query, [req.params.id]).then((client) => {
     res.status(200).json(client); 
   }).catch((error) => {
     console.log(error); 
     res.status(400).json({error: error}); 
   })
+}
+
+exports.getClientFromTel = (req, res) => {
+  const query = `
+  SELECT *
+  FROM clients WHERE tel = ? 
+`;
+sql.executeQuery(query, [req.params.tel]).then((client) => {
+  res.status(200).json(client); 
+}).catch((error) => {
+  console.log(error); 
+  res.status(400).json({error: error}); 
+})
 }
 
 exports.createClient = (req, res) => {
@@ -35,7 +48,7 @@ exports.createClient = (req, res) => {
     insert into clients (avatar, username, fullname, tel) values (?, ?, ?, ?)
   `;
   sql.executeQuery(query, [client.avatar, client.username, client.fullname, client.tel]).then((result) => {
-    res.status(200).json(client); 
+    res.status(200).json(result); 
   }).catch((error) => {
     console.log(error);
     res.status(400).json({error: error});  

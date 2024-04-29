@@ -7,7 +7,7 @@ function CompertUnit(props) {
         <img src={props.cover} alt="competition cover" className='h-[50vh] bg-secondary-bg mb-2 m-auto'/>
         <h3 className='font-bold text-lg'>{props.name}</h3>
         <div className='flex justify-between mt-1.5'>
-            <div>{props.game}</div>
+            <div>{props.game && props.game.name}</div>
             <Link to={'/competitions/'+props.competId} className='bg-orange py-1 px-3 rounded'>M'inscrire</Link>
         </div>
     </div>

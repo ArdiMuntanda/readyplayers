@@ -16,6 +16,20 @@ exports.getGames = (req, res) => {
     })
   })  
 }
+exports.getBoardgames = (req, res) => {
+    const query = `SELECT *
+    FROM games WHERE console IS  NULL  
+  `
+  sql.executeQuery(query).then((game) => {
+    res.status(200).json(game); 
+  }).catch((error) => {
+    console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
+  })  
+}
 
 exports.getOneGame = (req, res) => {
     const query = `select *

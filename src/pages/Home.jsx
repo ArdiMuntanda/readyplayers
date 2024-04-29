@@ -47,7 +47,8 @@ function Home() {
     useEffect(() => {
         axios.get('https://server.readyplayers.net/api/games/').then((res) => {
             if(res.data.length != 0) {
-                setGames(res.data.filter((game) => game.console !== null));
+                console.log(res.data)
+                setGames(res.data.filter((game) => game.console != null));
             }
         })
 
@@ -56,9 +57,9 @@ function Home() {
         }
     }, [])
     useEffect(() => {
-        axios.get('https://server.readyplayers.net/api/games/').then((response) => {
+        axios.get('https://server.readyplayers.net/api/games/boardgames').then((response) => {
             if(response.length != 0) {
-                setBoardGames(response.data.filter((game) => game.console === null ));
+                setBoardGames(response.data);
             }
         })
 
@@ -100,8 +101,8 @@ function Home() {
 
             </div>
             <article className=' sm:w-1/2 h-auto text-center sm:text-left '>
-                <h1 className='px-10 py-2 text-white text-4xl sm:text-5xl font-bold'>Ready Players? Jouez et compétissez à l’infini.</h1>
-                <p className='text-white px-10 pb-5'>Venez vivre une expérience unique et variée avec la diversité de nos produits dans votre espace de jeux: Consoles (PS5, XBOX Serie X, PS4 et Nitendo Switch), Simulateurs(Courses, G29 et Casque réalité virtuelle, Meta Quest 2), Jeux de table(Billard, Tennis de table, Hockey sur table…)et Jeu de société (Scrabble, Monopoly, Echecs, Poker, Risk, … )<br />
+                <h1 className='px-10 py-2 text-white text-4xl sm:text-5xl font-bold'>Jouez et Compétissez à l’infini.</h1>
+                <p className='text-white px-10 pb-5'>Venez vivre une expérience unique et variée dans votre espace de jeux avec la diversité de nos produits: PS5, XBOX Serie X, PS4 et Nitendo Switch, Simulateurs de Courses G29 et Casque réalité virtuelle Meta Quest 2, Billard, Tennis de table, Hockey sur table, Scrabble, Monopoly, Echecs, Poker, Risk, … <br />
                 </p>
                 <Link to='/reservations/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Reservez</Link>
             </article>
@@ -175,15 +176,25 @@ function Home() {
             <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' onClick={previousCompet} > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
 
                 <div className='relative w-[85%] h-[100%] overflow-hidden'>
-                <div className={`flex transition w-[${competitions.length * 100}%] sm:w-[${competitions.length * 50}%] ease-out duration-40 items-center justify-around  h-[100%] `} style={{
-                    
+                <div className={`flex sm:hidden transition   ease-out duration-40 items-center justify-around  h-[100%] `} style={{
+                    width: `${competitions.length * 100}%`, 
                     transform: `translateX(${-currentCompet*( 100 / competitions.length)}%)`
                 }}>  
                 
                 {competitions.map((compet) => {
                     const game = games.filter(item => item.id === compet.game)[0];
-                    console.log(game)
-                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer} game={game} />
+                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={game} />
+                }
+                )}
+                </div>
+                <div className={` transition hidden sm:flex ease-out duration-40 items-center justify-around  h-[100%] `} style={{
+                    width: `${competitions.length * 50}%`,
+                    transform: `translateX(${-currentCompet*( 100 / competitions.length)}%)`
+                }}>  
+                
+                {competitions.map((compet) => {
+                    const game = games.filter(item => item.id === compet.game)[0];
+                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={game} />
                 }
                 )}
                 </div>

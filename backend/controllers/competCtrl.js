@@ -115,7 +115,7 @@ exports.deleteCompetition = (req, res) => {
 exports.getAllParticipants = (req, res) => {
     const query = `
     select *
-    from participants where compet_id = ?
+    from participants where comp_id = ?
   `
   sql.executeQuery(query, [req.params.compet_id]).then((participants) => {
     res.status(200).json(participants);

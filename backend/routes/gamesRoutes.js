@@ -4,6 +4,7 @@ const gamesCtrl = require('../controllers/gamesCtrl');
 const multer = require('../config/multerConfig');
 
 Router.get("/", gamesCtrl.getGames);
+Router.get("/boardgames", gamesCtrl.getBoardgames);
 Router.get("/consoles/", gamesCtrl.getConsoles);
 Router.get('/:id', gamesCtrl.getOneGame);
 Router.post('/', multer.singleImgUpload("cover"), gamesCtrl.createGame);
