@@ -9,6 +9,7 @@ import { useState } from 'react'
 import { useEffect } from 'react'
 import axios from 'axios'; 
 import HebdoRanking from '../components/HebdoRanking'
+import GameCard from '../components/GameCard';
 
 function Home() {
     const [consoles, setConsoles] = useState([]); 
@@ -151,9 +152,11 @@ function Home() {
     <section className='text-center my-8'>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Jeux les plus populaires</h2>
         <article className='flex flex-wrap justify-around items-center pb-8'>
-            {games.length != 0 ? console.log(games)
-            : <p className='text-white text-xl h-[20vh]'>Aucun jeux n'as été trouvé ...</p>
-            }
+        {games.length != 0 ? games.map((game,index) =>{
+            return <GameCard key={index} game={game.name} cover={game.cover} console={consoles.find(({id})=> id === game.console).name} />
+            })
+        : <p className='text-white text-xl h-[20vh]'>Aucun jeux n'as été trouvé ...</p>
+        }
         </article>
         <Link to='/jeux/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Voir plus</Link>
     </section>
@@ -176,25 +179,24 @@ function Home() {
             <div className='bg-primary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' onClick={previousCompet} > <img src="../images/icons/previous.png" alt="previous button" className='w-4' /> </div>
 
                 <div className='relative w-[85%] h-[100%] overflow-hidden'>
-                <div className={`flex sm:hidden transition   ease-out duration-40 items-center justify-around  h-[100%] `} style={{
+                <div className={`flex md:hidden transition   ease-out duration-40 items-center justify-around  h-[100%] `} style={{
                     width: `${competitions.length * 100}%`, 
                     transform: `translateX(${-currentCompet*( 100 / competitions.length)}%)`
                 }}>  
                 
                 {competitions.map((compet) => {
-                    const game = games.filter(item => item.id === compet.game)[0];
-                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={game} />
+                    console.log(games.find(({id}) => id === compet.game))
+                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={games.find(({id}) => id === compet.game)} />
                 }
                 )}
                 </div>
-                <div className={` transition hidden sm:flex ease-out duration-40 items-center justify-around  h-[100%] `} style={{
+                <div className={` transition hidden md:flex ease-out duration-40 items-center justify-around  h-[100%] `} style={{
                     width: `${competitions.length * 50}%`,
                     transform: `translateX(${-currentCompet*( 100 / competitions.length)}%)`
                 }}>  
                 
                 {competitions.map((compet) => {
-                    const game = games.filter(item => item.id === compet.game)[0];
-                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={game} />
+                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={games.filter(item => item.id = compet.game)[0]} />
                 }
                 )}
                 </div>

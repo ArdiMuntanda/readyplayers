@@ -9,9 +9,9 @@ import axios from 'axios'
 import { useEffect } from 'react'
 
 function Competitions() {
-  const [count, setCount] = useState(0); 
   const [max, setMax] = useState(6); 
   const [competitions, setCompetitions] = useState([])
+  const [games, setGames] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
   const [id, setId] = useState(null);
   const [form, setForm] = useState({
@@ -20,8 +20,9 @@ function Competitions() {
     email: '',
     tel: '',
     confirm: false,
-  })
+  });
   const [msg, setMsg] = useState("");
+
   useEffect(() => {
     axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
         if(response.data.length != 0) {
@@ -33,7 +34,21 @@ function Competitions() {
     return () => {
         setCompetitions([]); 
     }
+}, [max])
+
+useEffect(() => {
+  axios.get('https://server.readyplayers.net/api/games/').then((res) => {
+      if(res.data.length != 0) {
+          console.log(res.data)
+          setGames(res.data.filter((game) => game.console != null));
+      }
+  })
+
+  return () => {
+      setGames([]); 
+  }
 }, [])
+
   function onFormChange(e) {
     const {name, value} = e.target; 
     setForm((prev) => {
@@ -108,9 +123,9 @@ function Competitions() {
             <input type="email" name="email" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre adresse Email' onChange={onFormChange} value={form.email} /><br />
             <input type="text" name="tel" id="" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Votre numéro de téléphone' onChange={onFormChange} value={form.tel} /><br />
             <p>
-            <input type="checkbox" required id='confirm' name='confirm' className='m-3' onChange={(e) => setForm((prev) => {return {...prev, confirm: !form.confirm}})}/><label htmlFor="confirm">J'accepte tous <Link to={'/competitions/' + id} className='text-orange'>les termes et conditions </Link> liés à la participation à cette competition.</label>
+            <input type="checkbox" required id='confirm' name='confirm' className='m-3' onChange={() => setForm((prev) => {return {...prev, confirm: !form.confirm}})}/><label htmlFor="confirm">J'accepte tous <Link to={'/competitions/' + id} className='text-orange'>les termes et conditions </Link> liés à la participation à cette competition.</label>
             </p>
-            <input type='submit' active={false}  className='my-3 px-4 py-1 text-white bg-orange rounded' value='Réserver' onClick={onFormSubmit}/>
+            <input type='submit' disabled={form.confirm}  className='my-3 px-4 py-1 text-white bg-orange rounded' value='Réserver' onClick={onFormSubmit}/>
             {msg != "" && <><span>{msg}</span></>}
           </form>
           
@@ -119,7 +134,7 @@ function Competitions() {
       <header className='bg-secondary-bg'>
         <Menu />
       </header>
-      <section className=' sm:flex flex-row sm:flex-col items-center justify-around py-5 my-20'>
+      <section className=' flex  flex-col sm:flex-row items-center justify-around py-5 my-20'>
         <img src="../images/Competition.svg" alt="" className=' w-[85%] sm:w-[55%] mb-4 mx-auto'/>
         <div className='text-white m-auto w-[85%] sm:w-[40%] text-center sm:text-left'>
           <h1 className='text-4xl font-bold'>Competissez sur vos jeux Favoris</h1>
@@ -138,16 +153,11 @@ function Competitions() {
           {competitions.length === 0 ? 
             <p className='text-white text-xl h-[20vh]'>Aucune Competition n'a été trouvée ...</p>
           : competitions.map((compet) => {
-            if (count > max) {
-              return
-            }
-            setCount(count + 1);
-            return <CompertUnit2 key={compet.id} name={compet.name} cover={compet.cover} game={compet.game} openForm={toggleModal} />
-        
+            return <CompertUnit2 key={compet.id} name={compet.name} cover={compet.flyer} game={compet.game} openForm={toggleModal} />
           })}
           </div>
         <div className='text-center my-5'>
-          <button className='m-10  px-4 py-1 text-white bg-turquoise rounded' onClick={updateMax} >{count <= count ? 'Voir plus' : "Voir moins"}</button>
+          <button className='m-10  px-4 py-1 text-white bg-turquoise rounded' onClick={updateMax} >{competitions.length <= max ? 'Voir plus' : "Voir moins"}</button>
         </div>
       </section>
       <HebdoRanking />

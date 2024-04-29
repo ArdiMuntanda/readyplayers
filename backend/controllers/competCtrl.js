@@ -18,11 +18,12 @@ exports.getCompetitions = (req, res) => {
   })  
 }
 exports.getNCompetitions = (req, res) => {
+  const n = parseInt(req.params.number);
     const query = `
     select *
-    from competitions order by id desc limit ? 
+    from competitions order by moment desc limit ? 
   `
-  sql.executeQuery(query, [req.params.number]).then((compet) => {
+  sql.executeQuery(query, [n]).then((compet) => {
     res.status(200).json(compet)
   }).catch((error) => {
     console.log(error);

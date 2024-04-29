@@ -8,6 +8,7 @@ import { createClient } from '@supabase/supabase-js'
 import { Auth } from '@supabase/auth-ui-react'
 import { ThemeSupa } from '@supabase/auth-ui-shared'
 import AdminMenu from '../components/AdminMenu';
+import CompetDetailsAdmin from '../components/CompetDetailsAdmin';
 
 const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8');
 
@@ -24,7 +25,6 @@ function Admin() {
     isOpen: false,
   })
   const [session, setSession] = useState(null)
-  const [isActive, setIsActive] = useState("");
    const {option} = useParams(); 
    const [consoleName, setConsoleName] = useState("");
    const [isConsoleFormOpen, setIsConsoleForm] = useState(false);  
@@ -46,7 +46,8 @@ function Admin() {
     nbr_participants: '', 
     flyer: '', 
     date: '', 
-    isOpen: false, 
+    isOpen: false,
+    edit: false 
    })
    const [competitions, setCompetitions] = useState([]); 
    const [selectedCompetition, setSelectedComp] = useState(null); 
@@ -166,7 +167,7 @@ function Admin() {
     ).then((result) => {
       setGames((prev) => {
         return [
-          ...games, 
+          ...prev, 
           {
             ...result.data[0], 
             id: null
@@ -231,24 +232,68 @@ function Admin() {
   function competitionFormSubmit(e) {
     e.preventDefault(); 
     // save the new competition 
-    axios.post('https://server.readyplayers.net/api/competitions/', {
-        name: competitionForm.name, 
-        description: competitionForm.description, 
-        game: competitionForm.game, 
-        nbr_participants: competitionForm.nbr_participants, 
-        flyer: document.querySelector('#flyer').files[0],
-        date: competitionForm.date,  
-        price: 0
-      }, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
+    if (competitionForm.edit == false) {
+      axios.post('https://server.readyplayers.net/api/competitions/', {
+          name: competitionForm.name, 
+          description: competitionForm.description, 
+          game: competitionForm.game, 
+          nbr_participants: competitionForm.nbr_participants, 
+          flyer: document.querySelector('#flyer').files[0],
+          date: competitionForm.date,  
+          price: 0
+        }, {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
         }
-      }
-    )
-    setCompetitionForm((prev) => {
-      return {...prev, isOpen: false}
-    });
+      )
+      setCompetitionForm((prev) => {
+        return {...prev, isOpen: false}
+      });
+    } else {
+      axios.put('https://server.readyplayers.net/api/competitions/'+selectedCompetition, {
+          name: competitionForm.name, 
+          description: competitionForm.description, 
+          game: competitionForm.game, 
+          nbr_participants: competitionForm.nbr_participants, 
+          flyer: document.querySelector('#flyer').files[0],
+          date: competitionForm.date,  
+          price: 0
+        }, {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      )
+      setCompetitionForm((prev) => {
+        return {...prev, isOpen: false, edit: false}
+      });
+    }
     fetchCompetitions(); 
+  }
+
+  function editCompetition() {
+    console.log("clicked")
+    const {name, description, game, nbr_participants, date} = competitions.find(({id}) => id === selectedCompetition);
+    setCompetitionForm((prev) => {
+      return {
+      ...prev, 
+      name: name, 
+      description: description, 
+      game: game, 
+      nbr_participants: nbr_participants, 
+      flyer: '', 
+      date: date, 
+      isOpen: true, 
+      edit: selectedCompetition
+    }}) 
+
+  }
+  function deleteCompetition() {
+    axios.delete("https://server.readyplayers.net/competitions/"+selectedCompetition).then(() =>{
+      setCompetitions((prev) => prev.filter(({id}) => id != selectedCompetition))
+      setSelectedComp (null);
+    })
   }
 
   if (!session) {
@@ -376,7 +421,7 @@ function Admin() {
                         <h3 className='text-white font-bold text-xl'>Ajouter Un Jeu</h3>
                         <input type="text" className='bg-primary-bg rounded p-2 my-2 w-[90%]' name="name"  value={gameForm.name} placeholder='Nom du jeu' onChange={onGameFormChange}/><br />
                         <label htmlFor="">Couverture: </label><input type="file" id="cover" name="cover" /><br />
-                        <label htmlFor="">Console:</label><select name="gameConsole" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez la console'  onChange={onGameFormChange}>
+                        <label htmlFor="">Console:</label><select name="console" className='bg-primary-bg rounded p-2 my-2 w-[90%]' placeholder='Choisissez la console'  onChange={onGameFormChange}>
                           <option value={null}>Aucune</option>
                           {consoles.map((console) => <option key={console.id} value={console.id}>{console.name}</option>)}
                         </select><br />
@@ -418,13 +463,18 @@ function Admin() {
             <article>
               {selectedCompetition === null 
               ? <>
-                {!competitionForm.isOpen ? competitions.map((compet) => {
-                  return <CompetitionCard key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} />
-                }) 
+                {!competitionForm.isOpen ? <>
+                <div className='flex flex-wrap justify-around items-center'>
+                  {competitions.map((compet) => {
+                    return <CompetitionCard key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} />
+                  })}
+                </div>
+                
+              </>
               : <>
                 <form action="" className='relative bg-primary-bg rounded w-[90%] sm:w-[80%] p-5 m-auto'>
                   <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: false}})} />
-                  <h3 className='text-white text-2xl text-center font-bold '>Nouvelle Competition</h3>
+                  <h3 className='text-white text-2xl text-center font-bold '>{competitionForm.edit != false ? "Modifier la competition ": "Nouvelle Competition"}</h3>
                   <div className='mt-2 text-white'>
                     <label htmlFor="" className='text-sm opacity-70'>Nom de la competition</label><br />
                     <input type="text" name="name"  className='bg-secondary-bg rounded p-2 my-2 w-[90%]' value={competitionForm.name} placeholder='Nom de la competition' onChange={onCompetitionFormChange}/>
@@ -462,19 +512,16 @@ function Admin() {
               </> 
               : <>
                   <div className='w-[95%] sm:w-80%] relative text-white bg-primary-bg p-3 rounded mb-3'>
-                    <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp  (null)} />
-                    {console.log(competitions.filter((comp) => comp.id == selectedCompetition))}
-                    <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom de la Competition</h3>
-                    <p>
-                        Date: <span></span><br />
-                        Description: <br />
-                        <p></p>
-  
-                        Nombre de participants: <span></span><br />
-                        <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mr-5' >Modifier</button>
-                        <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' >Supprimer</button>
-  
-                    </p>
+                    <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp (null)} />
+                    {console.log()}
+                    {() => {
+                      const comp =  competitions.find((comp) => comp.id === selectedCompetition);
+                      console.log(comp)
+                      return <CompetDetailsAdmin name={comp.name} description={comp.description} date={comp.date} nbr_participants={comp.nbr_participants} />
+                    } }
+                    
+                        <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mr-5' onClick={editCompetition} >Modifier</button>
+                        <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={deleteCompetition} >Supprimer</button>
                   </div>
               </>}
             </article>
