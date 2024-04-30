@@ -185,8 +185,8 @@ function Home() {
                 }}>  
                 
                 {competitions.map((compet) => {
-                    console.log(games.find(({id}) => id === compet.game))
-                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={games.find(({id}) => id === compet.game)} />
+                    const game = games.find(({id}) => id === compet.game)
+                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={game && game} />
                 }
                 )}
                 </div>
