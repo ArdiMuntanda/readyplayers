@@ -24,7 +24,7 @@ function Competitions() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
+    axios.get('https://server.readyplayers.net/api/competitions/n/'+ max).then((response) => {
         if(response.data.length != 0) {
             console.log(response.data);
             setCompetitions(response.data);
@@ -106,7 +106,7 @@ useEffect(() => {
     setId(id);
   }
   function updateMax() {
-    if (max <= competitions.length) {
+    if (max = competitions.length) {
       setMax(max + 6);
     } else {
       setMax(max - 6); 
@@ -125,7 +125,7 @@ useEffect(() => {
             <p>
             <input type="checkbox" required id='confirm' name='confirm' className='m-3' onChange={() => setForm((prev) => {return {...prev, confirm: !form.confirm}})}/><label htmlFor="confirm">J'accepte tous <Link to={'/competitions/' + id} className='text-orange'>les termes et conditions </Link> liés à la participation à cette competition.</label>
             </p>
-            <input type='submit' disabled={form.confirm}  className='my-3 px-4 py-1 text-white bg-orange rounded' value='Réserver' onClick={onFormSubmit}/>
+            <input type='submit' disabled={form.confirm}  className='my-3 px-4 py-1 text-white bg-orange rounded' value='Enregistrer' onClick={onFormSubmit}/>
             {msg != "" && <><span>{msg}</span></>}
           </form>
           
@@ -153,11 +153,11 @@ useEffect(() => {
           {competitions.length === 0 ? 
             <p className='text-white text-xl h-[20vh]'>Aucune Competition n'a été trouvée ...</p>
           : competitions.map((compet) => {
-            return <CompertUnit2 key={compet.id} name={compet.name} cover={compet.flyer} date={compet.date} openForm={toggleModal} />
+            return <CompertUnit2 id={compet.id} key={compet.id} name={compet.name} cover={compet.flyer} date={compet.date} openForm={toggleModal} />
           })}
           </div>
         <div className='text-center my-5'>
-          <button className='m-10  px-4 py-1 text-white bg-turquoise rounded' onClick={updateMax} >{competitions.length <= max ? 'Voir plus' : "Voir moins"}</button>
+          <button className='m-10  px-4 py-1 text-white bg-turquoise rounded' onClick={updateMax} >{competitions.length = max ? 'Voir plus' : "Voir moins"}</button>
         </div>
       </section>
       <HebdoRanking />

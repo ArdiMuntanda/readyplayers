@@ -110,7 +110,6 @@ function Admin() {
     
     function fetchClients() {
       axios.get('https://server.readyplayers.net/api/clients/').then((response) => {
-        console.log(response.data)
         if(response.data.length != 0) {
             setClients(response.data);
         }
@@ -118,7 +117,6 @@ function Admin() {
     }
     function fetchCompetitions() {
       axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
-        console.log(response.data)
         if(response.data.length != 0) {
             setCompetitions(response.data);
         }
@@ -272,9 +270,9 @@ function Admin() {
     fetchCompetitions(); 
   }
 
-  function editCompetition() {
-    console.log("clicked")
-    const {name, description, game, nbr_participants, date} = competitions.find(({id}) => id === selectedCompetition);
+  function editCompetition(competId) {
+    const {name, description, game, nbr_participants, date} = competitions.find(({id}) => id === competId);
+    console.log(date)
     setCompetitionForm((prev) => {
       return {
       ...prev, 
@@ -285,14 +283,16 @@ function Admin() {
       flyer: '', 
       date: date, 
       isOpen: true, 
-      edit: selectedCompetition
+      edit: competId
     }}) 
 
   }
   function deleteCompetition() {
-    axios.delete("https://server.readyplayers.net/competitions/"+selectedCompetition).then(() =>{
-      setCompetitions((prev) => prev.filter(({id}) => id != selectedCompetition))
+    axios.delete("https://server.readyplayers.net/competitions/"+ selectedCompetition).then(() =>{
+      setCompetitions((prev) => prev.filter(({id}) => id != selectedCompetition));
       setSelectedComp (null);
+    }).catch(error=>{
+      console.log(error); 
     })
   }
 
@@ -466,7 +466,7 @@ function Admin() {
                 {!competitionForm.isOpen ? <>
                 <div className='flex flex-wrap justify-around items-center'>
                   {competitions.map((compet) => {
-                    return <CompetitionCard key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} />
+                    return <CompetitionCard id={compet.id} key={compet.id} flyer={compet.flyer} name={compet.name} date={compet.date} select={selectCompet} delete={deleteCompetition} edit={editCompetition} />
                   })}
                 </div>
                 
@@ -511,17 +511,13 @@ function Admin() {
               }
               </> 
               : <>
-                  <div className='w-[95%] sm:w-80%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                  <div className='w-[95%] sm:w-[70%] relative text-white bg-primary-bg p-3 rounded mb-3 mx-auto'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp (null)} />
-                    {console.log()}
-                    {() => {
-                      const comp =  competitions.find((comp) => comp.id === selectedCompetition);
-                      console.log(comp)
-                      return <CompetDetailsAdmin name={comp.name} description={comp.description} date={comp.date} nbr_participants={comp.nbr_participants} />
-                    } }
-                    
-                        <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mr-5' onClick={editCompetition} >Modifier</button>
-                        <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={deleteCompetition} >Supprimer</button>
+                    {competitions.length != 0 && competitions.filter(({id}) => id === selectedCompetition).map((comp) => {
+                      return <CompetDetailsAdmin key={comp.id} name={comp.name} description={comp.description} date={comp.date} nbr_participants={comp.nbr_participants} />
+
+                    }
+                    )}
                   </div>
               </>}
             </article>
@@ -534,13 +530,13 @@ function Admin() {
                 <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
                 </header> 
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
-                {selectedClient != null && clients.filter(item => item.id == selectedClient).map(client => {
+                {selectedClient != null && clients.filter(({id}) => id === selectedClient).map(client => {
                   return <>
                   <div key={client.id} className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedClient(null)} />
-                    <h3 className='text-white font-bold text-2xl my-5 text-center'>Nom du client</h3>
+                    <h3 className='text-white font-bold text-2xl my-5 text-center'>{client.fullname}</h3>
                     <p>
-                        username: <span>{client.username}</span><br />
+                        username: <span>{client.username != "" ? client.username : client.fullname}</span><br />
                         Numéro de téléphone: <span>{client.tel}</span><br /><br />
   
                         Date d'enregistrement: <span>{client.moment}</span><br />
@@ -560,7 +556,7 @@ function Admin() {
                       {clients.map((client) => {
                         return <tr key={client.id} onClick={() => setSelectedClient(client.id)} className='cursor-pointer hover:bg-primary-bg'>
                         <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.id}</td>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.name}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.username != "" ? client.username : client.fullname}</td>
                         <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.tel}</td>
                         
                       </tr>
@@ -584,27 +580,28 @@ function Admin() {
 
                         <label htmlFor="">Jeu:</label><br /><select name="game" className='bg-primary-bg rounded p-2 mb-3 w-[90%]' placeholder='Choisissez le jeu'  onChange={onClassementFormChange}>
                           <option value={null}>Aucun</option>
-                          {games.map((game) => <option key={game.id} value={game.id}>{game.name}</option>)}
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <label htmlFor="">1: </label><select name="1" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
-                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <label htmlFor="">2: </label><select name="2" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
-                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <label htmlFor="">3: </label><select name="3" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
-                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <label htmlFor="">4: </label><select name="4" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
-                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
-                        <label htmlFor="">5: </label><select name="5" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
-                          {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
+                        <label htmlFor="">5: </label>
+                        <select name="5" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <button className='bg-orange my-5 py-1 px-3 rounded cursor-pointer text-white ' onClick={classementFormSubmit}>Enregistrer</button>

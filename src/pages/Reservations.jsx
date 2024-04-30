@@ -127,7 +127,7 @@ function Reservations() {
             </div>
           </fieldset>
           <div className='text-left my-5'>
-          <button to='/reservations/' className='my-10 px-4 py-1 text-white bg-orange rounded hover:opacity-75' onClick={reservationSubmit}>Réserver</button>
+          <button to='/reservations/' className=' px-4 py-1 text-white bg-orange rounded hover:opacity-75' onClick={reservationSubmit}>Réserver</button>
 
         </div>
           {msg != '' && <><br /><span className=''>{msg}</span></>}

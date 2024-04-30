@@ -72,7 +72,7 @@ function OneCompet() {
     axios.get("https://server.readyplayers.net/api/clients/tel/"+form.tel).then((response) => {
       console.log(response.data[0])
       if (response.data.length == 1) {
-        axios.post('https://server.readyplayers.net/api/participant/', {
+        axios.post('https://server.readyplayers.net/api/competitions/participants/', {
           client_id: response.data[0].id, 
           competition_id: id
         })
@@ -90,9 +90,9 @@ function OneCompet() {
           "fullname": form.name, 
           "tel": form.tel
         }).then((response) => {
-          if(response.data[0].tel != "") {
+          if(response.data[0] && response.data[0].tel != "") {
             axios.get("https://server.readyplayers.net/api/clients/tel/"+response.tel).then((res) => {
-              axios.post('https://server.readyplayers.net/api/participant/', {
+              axios.post('https://server.readyplayers.net/api/competitions/participants/', {
                 client_id: res.data[0].id, 
                 competition_id: id
               })
@@ -127,7 +127,7 @@ function OneCompet() {
             <p>
             <input type="checkbox" required id='confirm' name='confirm' className='m-3' onChange={() => setForm((prev) => {return {...prev, confirm: !form.confirm}})}/><label htmlFor="confirm">J'accepte tous <Link to={'/competitions/' + id} className='text-orange'>les termes et conditions </Link> liés à la participation à cette competition.</label>
             </p>
-            <input type='submit'   className='my-3 px-4 py-1 text-white bg-orange rounded' value='Réserver' onClick={onFormSubmit}/>
+            <input type='submit'   className='my-3 px-4 py-1 text-white bg-orange rounded' value='Enregistrer' onClick={onFormSubmit}/>
             {msg != "" && <><br /><p className='text-orange'>{msg}</p></>}
         </form>
           
