@@ -153,7 +153,7 @@ useEffect(() => {
           {competitions.length === 0 ? 
             <p className='text-white text-xl h-[20vh]'>Aucune Competition n'a été trouvée ...</p>
           : competitions.map((compet) => {
-            return <CompertUnit2 key={compet.id} name={compet.name} cover={compet.flyer} game={compet.game} openForm={toggleModal} />
+            return <CompertUnit2 key={compet.id} name={compet.name} cover={compet.flyer} date={compet.date} openForm={toggleModal} />
           })}
           </div>
         <div className='text-center my-5'>

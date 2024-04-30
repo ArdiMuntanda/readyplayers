@@ -16,6 +16,20 @@ exports.getGames = (req, res) => {
     })
   })  
 }
+exports.getNGames = (req, res) => {
+    const query = `select *
+    from games ORDER BY moment DESC LIMIT ? 
+  `
+  sql.executeQuery(query, [req.params.number]).then((game) => {
+    res.status(200).json(game); 
+  }).catch((error) => {
+    console.log(error); 
+    res.status(400).json({
+      msg: "Une erreur s'est produite",
+      error: error    
+    })
+  })  
+}
 exports.getBoardgames = (req, res) => {
     const query = `SELECT *
     FROM games WHERE console IS  NULL  

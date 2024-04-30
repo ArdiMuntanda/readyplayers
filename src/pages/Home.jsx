@@ -153,7 +153,8 @@ function Home() {
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Jeux les plus populaires</h2>
         <article className='flex flex-wrap justify-around items-center pb-8'>
         {games.length != 0 ? games.map((game,index) =>{
-            return <GameCard key={index} game={game.name} cover={game.cover} console={consoles.find(({id})=> id === game.console).name} />
+            const console = consoles.find(({id})=> id === game.console).name;
+            return <GameCard key={index} game={game.name} cover={game.cover} console={console && console} />
             })
         : <p className='text-white text-xl h-[20vh]'>Aucun jeux n'as été trouvé ...</p>
         }
@@ -185,8 +186,7 @@ function Home() {
                 }}>  
                 
                 {competitions.map((compet) => {
-                    const game = games.find(({id}) => id === compet.game)
-                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={game && game} />
+                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  date={compet.date} />
                 }
                 )}
                 </div>
@@ -196,7 +196,7 @@ function Home() {
                 }}>  
                 
                 {competitions.map((compet) => {
-                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  game={games.filter(item => item.id = compet.game)[0]} />
+                    return <CompetUnit key={compet.id} competId={compet.id} name={compet.name} cover={compet.flyer}  date={compet.date} />
                 }
                 )}
                 </div>
