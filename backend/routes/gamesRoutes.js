@@ -4,7 +4,7 @@ const gamesCtrl = require('../controllers/gamesCtrl');
 const multer = require('../config/multerConfig');
 
 Router.get("/", gamesCtrl.getGames);
-Router.get("/n/:number", gamesCtrl.getGames);
+Router.get("/n/:number", gamesCtrl.getNGames);
 Router.get("/boardgames", gamesCtrl.getBoardgames);
 Router.get("/consoles/", gamesCtrl.getConsoles);
 Router.get('/:id', gamesCtrl.getOneGame);

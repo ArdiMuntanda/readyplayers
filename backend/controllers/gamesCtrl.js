@@ -18,7 +18,7 @@ exports.getGames = (req, res) => {
 }
 exports.getNGames = (req, res) => {
     const query = `select *
-    from games ORDER BY moment DESC LIMIT ? 
+    from games order by moment desc limit ?
   `
   sql.executeQuery(query, [req.params.number]).then((game) => {
     res.status(200).json(game); 

@@ -14,6 +14,7 @@ import GameCard from '../components/GameCard';
 function Home() {
     const [consoles, setConsoles] = useState([]); 
     const [games, setGames] = useState([]);
+    const [maxGames, setMaxGames] = useState(6)
     const [boardGames, setBoardGames] = useState([]); 
     const [competitions, setCompetitions] = useState([]); 
     const [currentCompet, setCurrentCompet] = useState(0);
@@ -46,7 +47,7 @@ function Home() {
         }
     }, [])
     useEffect(() => {
-        axios.get('https://server.readyplayers.net/api/games/').then((res) => {
+        axios.get('https://server.readyplayers.net/api/games/n/'+maxGames).then((res) => {
             if(res.data.length != 0) {
                 console.log(res.data)
                 setGames(res.data.filter((game) => game.console != null));
@@ -56,7 +57,7 @@ function Home() {
         return () => {
             setGames([]); 
         }
-    }, [])
+    }, [maxGames])
     useEffect(() => {
         axios.get('https://server.readyplayers.net/api/games/boardgames').then((response) => {
             if(response.length != 0) {
@@ -80,6 +81,14 @@ function Home() {
             setCompetitions([]); 
         }
     }, [])
+
+    function updateMaxGames() {
+        if (games.length < maxGames) {
+            setMaxGames(prev => prev - 6)
+        } else {
+            setMaxGames(prev => prev + 6)
+        }
+    }
   return (
     <>
     <header className='w-100'>
@@ -159,7 +168,7 @@ function Home() {
         : <p className='text-white text-xl h-[20vh]'>Aucun jeux n'as été trouvé ...</p>
         }
         </article>
-        <Link to='/jeux/' className='m-10 px-4 py-1 text-white bg-turquoise rounded'>Voir plus</Link>
+        <button onClick={updateMaxGames} className='m-10 px-4 py-1 text-white bg-turquoise rounded'>{games.length < maxGames ? "Voir Moins" : "Voir plus"}</button>
     </section>
     <section className='py-3'>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nos Jeux de société</h2>

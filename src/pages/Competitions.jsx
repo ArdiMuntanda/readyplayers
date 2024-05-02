@@ -157,7 +157,7 @@ useEffect(() => {
           })}
           </div>
         <div className='text-center my-5'>
-          <button className='m-10  px-4 py-1 text-white bg-turquoise rounded' onClick={updateMax} >{competitions.length = max ? 'Voir plus' : "Voir moins"}</button>
+          <button className='m-10  px-4 py-1 text-white bg-turquoise rounded' onClick={updateMax} >{competitions.length == max ? 'Voir plus' : "Voir moins"}</button>
         </div>
       </section>
       <HebdoRanking />

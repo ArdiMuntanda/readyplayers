@@ -8,9 +8,9 @@ function CompertUnit2(props) {
             <img src={props.cover} alt="competition cover" className='w-[100%] bg-secondary-bg mb-2 m-auto'/>
             <h3 className='font-bold text-lg'>{props.name}</h3>
         </Link>
-            <div className='flex justify-between mt-1.5'>
+            <div className='flex justify-between items-center mt-1.5'>
               <div>{props.date}</div>
-                <div onClick={()=>props.openForm(true, props.id)} className='bg-orange py-1 px-3 rounded cursor-pointer'>M'inscrire</div>
+              <button onClick={()=>props.openForm(true, props.id)} className='bg-orange py-1 px-3 rounded cursor-pointer'>M'inscrire</button>
             </div>
         
     </div>
