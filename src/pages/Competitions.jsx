@@ -61,37 +61,38 @@ useEffect(() => {
   function onFormSubmit(e) {
     e.preventDefault(); 
     //http request to submit the form
-    axios.get("https://server.readyplayers.net/api/clients/"+form.tel).then((response) => {
-      if (response.length === 1) {
-        axios.post('https://server.readyplayers.net/api/participants/', {
-          client_id: response[0].id, 
+    axios.get("https://server.readyplayers.net/api/clients/tel/"+form.tel).then((response) => {
+      console.log(response.data[0])
+      if (response.data.length == 1) {
+        axios.post('https://server.readyplayers.net/api/competitions/participants/', {
+          client_id: response.data[0].id, 
           competition_id: id
         })
         .then((response) => {
-          if (response.status === true) {
+          if (response.data[0].status === true) {
             toggleModal(false, null); 
           }
-        }).catch((error) => {
+        }).catch(() => {
           setMsg("Une erreure s'est produite lors de votre inscription");
         })
       } else {
         axios.post("https://server.readyplayers.net/api/clients/", {
-          "avatar": "", 
+          "avatar": null, 
           "username": form.username, 
           "fullname": form.name, 
           "tel": form.tel
         }).then((response) => {
-          if(response.tel != "") {
-            axios.get("https://server.readyplayers.net/api/clients/"+response.tel).then((res) => {
+          if(response.data[0] && response.data[0].tel != "") {
+            axios.get("https://server.readyplayers.net/api/clients/tel/"+response.tel).then((res) => {
               axios.post('https://server.readyplayers.net/api/competitions/participants/', {
-                client_id: response[0].id, 
+                client_id: res.data[0].id, 
                 competition_id: id
               })
               .then((response) => {
-                if (response.status === true) {
+                if (response.data[0].status === true) {
                   toggleModal(false, null); 
                 }
-              }).catch((error) => {
+              }).catch(() => {
                 setMsg("Une erreure s'est produite lors de votre inscription");
               })
             })
@@ -125,7 +126,7 @@ useEffect(() => {
             <p>
             <input type="checkbox" required id='confirm' name='confirm' className='m-3' onChange={() => setForm((prev) => {return {...prev, confirm: !form.confirm}})}/><label htmlFor="confirm">J'accepte tous <Link to={'/competitions/' + id} className='text-orange'>les termes et conditions </Link> liés à la participation à cette competition.</label>
             </p>
-            <input type='submit' disabled={form.confirm}  className='my-3 px-4 py-1 text-white bg-orange rounded' value='Enregistrer' onClick={onFormSubmit}/>
+            <input type='submit' disabled={form.confirm}  className='my-3 px-4 py-1 text-white bg-orange rounded cursor-pointer hover:opacity-70 ' value='Enregistrer' onClick={onFormSubmit}/>
             {msg != "" && <><span>{msg}</span></>}
           </form>
           
