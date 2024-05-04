@@ -1,16 +1,69 @@
-import React from 'react'
+import axios from 'axios'
+import dayjs from 'dayjs';
+import React, { useEffect, useState } from 'react'
 
 function CompetDetailsAdmin(props) {
+    const [participants, setParticipants] = useState([]);
+    const [participantsId, setParticipantsId] = useState([]);
+    const [msg, setMsg] = useState("");
+    useEffect(() => {
+        fetchParticipants();
+
+        return () => {
+            setParticipants([]);
+        }
+    } , [])
+     
+    function fetchParticipants() {
+        axios.get("https://server.readyplayers.net/api/competitions/" + props.id + "/participants").then((res) => {
+            axios.get("https://server.readyplayers.net/api/clients/" ).then((clients) => {
+                let ids = [];
+                let part = []; 
+                res.data.forEach((participant) => {
+                    ids.push(participant.id);
+                    part.push(clients.data.find(({id}) => id === participant.client_id));
+                })
+                setParticipants(part);
+                setParticipantsId(ids);
+                console.log(participants)
+            })
+        })
+    }
+    function deleteParticipant(id) {
+        axios.delete('https://server.readyplayers.net/'+ id).then(() => {
+            setParticipants(prev => participants.filter((part, index) => index != id))
+            setMsg("Le participant vients d'etre supprimé")
+            setTimeout(() => {setMsg('')}, 5000)
+
+        }).catch(() => {
+            setMsg("Une erreur s'est produite lors de la suppression du participant")
+        })
+    }
   return (
     <>
         <h3 className='text-white font-bold text-2xl my-5 text-center'>{props.name}</h3>
-        <p>
-            Date: <span>{props.date}</span><br /><br />
+        <div>
+            Date: <span>{dayjs(props.date).format('DD/MM/YYYY')}</span><br /><br />
             Description: <br />
             <span>{props.description}</span><br /><br />
 
-            Nombre max de participants: <span>{props.nbr_participants}</span><br />
-        </p>
+            Nombre max de participants: <span>{props.nbr_participants}</span><br /><br />
+            {participants.length != 0 && <>
+            List de participants: <br /><br />
+                <section className='flex items-center flex-wrap'>
+
+                </section>
+                {participants.length != 0 ? participants.map((part, index) => {
+                    return <div key={index} className='flex justify-between items-center rounded w-[40%] bg-secondary-bg rounded mx-4 my-3'>
+                        <div className='px-5 py-2'>
+                            {part.username != "" ? part.username : part.fullname}
+                        </div>
+                        <img src="../../images/icons/delete.png" alt="delete icon" className='w-4 mx-2 cursor-pointer opacity-70 hover:opacity-100' onClick={() => deleteParticipant(participantsId[index])}/>
+                    </div>
+                }) : null}
+            </>}
+        </div>
+        {msg != "" && <> <br /><p>{msg}</p></>}
     </>
   )
 }

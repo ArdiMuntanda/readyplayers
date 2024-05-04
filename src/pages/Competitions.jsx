@@ -107,7 +107,7 @@ useEffect(() => {
     setId(id);
   }
   function updateMax() {
-    if (max = competitions.length) {
+    if (max == competitions.length) {
       setMax(max + 6);
     } else {
       setMax(max - 6); 

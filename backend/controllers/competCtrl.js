@@ -158,7 +158,6 @@ exports.deleteParticipant = (req, res) => {
         msg: "le participant a été supprimé avec succès"
     }); 
   }).catch((error) => {
-    console.log(error); 
     res.status(400).json({
         msg: "Une erreur s'est produite", 
         error: error

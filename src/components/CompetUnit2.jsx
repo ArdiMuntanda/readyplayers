@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import dayjs from 'dayjs'
 
 function CompertUnit2(props) {
   return (
@@ -9,7 +10,7 @@ function CompertUnit2(props) {
             <h3 className='font-bold text-lg'>{props.name}</h3>
         </Link>
             <div className='flex justify-between items-center mt-1.5'>
-              <div>{props.date}</div>
+              <div>{dayjs(props.date).format('DD/MM/YYY')}</div>
               <button onClick={()=>props.openForm(true, props.id)} className='bg-orange py-1 px-3 rounded cursor-pointer'>M'inscrire</button>
             </div>
         

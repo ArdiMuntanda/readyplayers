@@ -511,10 +511,10 @@ function Admin() {
               }
               </> 
               : <>
-                  <div className='w-[95%] sm:w-[70%] relative text-white bg-primary-bg p-3 rounded mb-3 mx-auto'>
+                  <div className='w-[95%] sm:w-[70%] relative text-white bg-primary-bg p-6 rounded mb-3 mx-auto'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedComp (null)} />
                     {competitions.length != 0 && competitions.filter(({id}) => id === selectedCompetition).map((comp) => {
-                      return <CompetDetailsAdmin key={comp.id} name={comp.name} description={comp.description} date={comp.date} nbr_participants={comp.nbr_participants} />
+                      return <CompetDetailsAdmin key={comp.id} id={comp.id} name={comp.name} description={comp.description} date={comp.date} nbr_participants={comp.nbr_participants} />
 
                     }
                     )}

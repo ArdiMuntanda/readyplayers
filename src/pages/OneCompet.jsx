@@ -4,6 +4,7 @@ import Modal from '../components/Modal';
 import Newsletter from '../components/Newsletter';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
+import dayjs from 'dayjs';
 
 function OneCompet() {
   const [participants, setParticipants] = useState([]);
@@ -141,6 +142,7 @@ function OneCompet() {
         <img src={competition.flyer} alt="" className=' W-[90%] m-auto sm:w-[45%] sm:mx-5'/>
         <div className='bg-secondary-bg rounded p-6 my-3 text-white'>
           <h1 className="font-bold text-2xl text-center">{competition.name}</h1>
+          <span className='font-bold text-lg my-2'>Date: </span><span>{dayjs(competition.date).format('DD/MM/YYYY')}</span>
           <h3 className='font-bold text-lg my-2'>Description</h3>
           <p>{competition.description}</p>
           <h3 className='font-bold text-lg my-2'>Participants</h3>
@@ -157,8 +159,8 @@ function OneCompet() {
           {participants.length != 0 &&
             <section>
               <h3 className='font-bold text-lg my-2'>Liste des Participants</h3>
-              <ul>
-                {participants.length != 0 && participants.map(part => <li key={part.id}>{part.username != "" ? part.username : part.fullname}</li> )}
+              <ul className='flex flex-wrap'>
+                {participants.length != 0 && participants.map(part => <li key={part.id} className='px-5 py-2 bg-primary-bg rounded w-[45%] m-2 text-center'>{part.username != "" ? part.username : part.fullname}</li> )}
               </ul>
             </section>
           }
