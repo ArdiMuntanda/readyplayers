@@ -30,7 +30,7 @@ function CompetDetailsAdmin(props) {
         })
     }
     function deleteParticipant(id) {
-        axios.delete('https://server.readyplayers.net/'+ id).then(() => {
+        axios.delete('https://server.readyplayers.net/api/competitions/participant/'+ id).then(() => {
             setParticipants(prev => participants.filter((part, index) => index != id))
             setMsg("Le participant vients d'etre supprimé")
             setTimeout(() => {setMsg('')}, 5000)

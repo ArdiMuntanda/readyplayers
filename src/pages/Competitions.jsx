@@ -62,7 +62,6 @@ useEffect(() => {
     e.preventDefault(); 
     //http request to submit the form
     axios.get("https://server.readyplayers.net/api/clients/tel/"+form.tel).then((response) => {
-      console.log(response.data[0])
       if (response.data.length == 1) {
         axios.post('https://server.readyplayers.net/api/competitions/participants/', {
           client_id: response.data[0].id, 
@@ -139,7 +138,7 @@ useEffect(() => {
         <img src="../images/Competition.svg" alt="" className=' w-[85%] sm:w-[55%] mb-4 mx-auto'/>
         <div className='text-white m-auto w-[85%] sm:w-[40%] text-center sm:text-left'>
           <h1 className='text-4xl font-bold'>Competissez sur vos jeux Favoris</h1>
-          <p><br />Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora vel dicta similique, recusandae neque explicabo quis eum pariatur labore eveniet, magnam reiciendis quo quasi repellat quod saepe maxime inventore! Soluta.</p>
+          <p><br />Vivez la concurrence intense de nos competitions de chaque semaine, de nos plus grands evenements et défendez votre place dans les classements des meilleurs joueur des différents jeux.</p>
         </div>
       </section>
       <section className='bg-secondary-bg py-3 '>
