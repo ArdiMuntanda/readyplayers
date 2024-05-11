@@ -131,10 +131,11 @@ exports.getAllParticipants = (req, res) => {
 
 exports.addParticipant = (req, res) => {
     const part = req.body;
+    console.log(part)
     const query = `
-    insert into participants (client_id, competition_id) values (?, ?)
+    insert into participants (client_id, comp_id, moment) values (?, ?, NOW())
   `;
-  sql.executeQuery(query, [part.client_id, part.competition_id]).then(() => {
+  sql.executeQuery(query, [part.client_id, parseInt(part.competition_id)]).then(() => {
     res.status(200).json({
       data: part, 
       status: true, 

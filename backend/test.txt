@@ -16,19 +16,12 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:3000/api/reservations/ 
+POST https://server.readyplayers.net/api/newsletter/send/ardimuntanda1@gmail.com
 
 {
-    
-    console: '', 
-    duration: 0, 
-    date: "2024/12/11", 
-    time: "",
-    client_id: 1,
-    type: "complete", 
-    started_at: "",
-    players:[],
-    tv_spot: ""
+    source: 'info@readyplayers.net',
+    subjet: 'info@readyplayers.net',
+    message: 'Hello',
 }
 ###
 DELETE http://localhost:3000/api/clients/2

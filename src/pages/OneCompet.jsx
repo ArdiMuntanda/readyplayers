@@ -28,7 +28,7 @@ function OneCompet() {
         }
     })
     return () => {
-      setParticipants([]); 
+      setCompetition({}); 
   }
 }, [])
 
@@ -71,11 +71,10 @@ function OneCompet() {
     e.preventDefault(); 
     //http request to submit the form
     axios.get("https://server.readyplayers.net/api/clients/tel/"+form.tel).then((response) => {
-      console.log(response.data[0])
       if (response.data.length == 1) {
         axios.post('https://server.readyplayers.net/api/competitions/participants/', {
           client_id: response.data[0].id, 
-          competition_id: id
+          competition_id: competId
         })
         .then((response) => {
           if (response.data[0].status === true) {
@@ -95,7 +94,7 @@ function OneCompet() {
             axios.get("https://server.readyplayers.net/api/clients/tel/"+response.tel).then((res) => {
               axios.post('https://server.readyplayers.net/api/competitions/participants/', {
                 client_id: res.data[0].id, 
-                competition_id: id
+                competition_id: competId
               })
               .then((response) => {
                 if (response.data[0].status === true) {

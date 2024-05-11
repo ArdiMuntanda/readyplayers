@@ -63,15 +63,19 @@ useEffect(() => {
     //http request to submit the form
     axios.get("https://server.readyplayers.net/api/clients/tel/"+form.tel).then((response) => {
       if (response.data.length == 1) {
+        console.log(response.data[0].id)
+        console.log(id)
         axios.post('https://server.readyplayers.net/api/competitions/participants/', {
           client_id: response.data[0].id, 
           competition_id: id
         })
-        .then((response) => {
-          if (response.data[0].status === true) {
+        .then((result) => {
+          if (result.data[0].status === true) {
+            console.log("participant created")
             toggleModal(false, null); 
           }
-        }).catch(() => {
+        }).catch((error) => {
+          console.log(error)
           setMsg("Une erreure s'est produite lors de votre inscription");
         })
       } else {
@@ -83,15 +87,19 @@ useEffect(() => {
         }).then((response) => {
           if(response.data[0] && response.data[0].tel != "") {
             axios.get("https://server.readyplayers.net/api/clients/tel/"+response.tel).then((res) => {
+              console.log(res.data[0].id)
+              console.log(id)
               axios.post('https://server.readyplayers.net/api/competitions/participants/', {
                 client_id: res.data[0].id, 
                 competition_id: id
               })
               .then((response) => {
+                console.log('participant created')
                 if (response.data[0].status === true) {
                   toggleModal(false, null); 
                 }
-              }).catch(() => {
+              }).catch((error) => {
+                console.log(error); 
                 setMsg("Une erreure s'est produite lors de votre inscription");
               })
             })

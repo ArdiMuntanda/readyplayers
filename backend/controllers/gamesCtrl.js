@@ -4,7 +4,7 @@ const sql = require('../config/db');
 
 exports.getGames = (req, res) => {
     const query = `select *
-    from games 
+    from games order by moment desc
   `
   sql.executeQuery(query).then((game) => {
     res.status(200).json(game); 

@@ -9,6 +9,7 @@ import { Auth } from '@supabase/auth-ui-react'
 import { ThemeSupa } from '@supabase/auth-ui-shared'
 import AdminMenu from '../components/AdminMenu';
 import CompetDetailsAdmin from '../components/CompetDetailsAdmin';
+import dayjs from 'dayjs';
 
 const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8');
 
@@ -539,7 +540,7 @@ function Admin() {
                         username: <span>{client.username != "" ? client.username : client.fullname}</span><br />
                         Numéro de téléphone: <span>{client.tel}</span><br /><br />
   
-                        Date d'enregistrement: <span>{client.moment}</span><br />
+                        Date d'enregistrement: <span>{dayjs(client.moment).format('DD/MM/YYYY')}</span><br />
                     </p>
                   </div>
                 </>
