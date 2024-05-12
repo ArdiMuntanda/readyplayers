@@ -1,0 +1,8 @@
+@media print {
+    footer, header {
+        display: none;
+    }
+    #printable {
+        display: block;
+    }
+}

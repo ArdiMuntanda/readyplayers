@@ -5,7 +5,7 @@ const sql = require('../config/db');
 exports.getCompetitions = (req, res) => {
     const query = `
     select *
-    from competitions
+    from competitions order by moment desc
   `
   sql.executeQuery(query).then((compet) => { 
     res.status(200).json(compet)

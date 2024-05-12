@@ -12,7 +12,7 @@ function CompetitionCard(props) {
           <img src="../../images/icons/edit.png" alt="edit icon" className='w-4 m-2 hover:opacity-70 cursor-pointer' onClick={() => {
             props.edit(props.id); 
           }}/>
-          <img src="../../images/icons/delete.png" alt="delete icon" className='w-4 m-2 hover:opacity-70 cursor-pointer' onClick={props.delete}/>
+          <img src="../../images/icons/delete.png" alt="delete icon" className='w-4 m-2 hover:opacity-70 cursor-pointer' onClick={() => props.delete(props.id)}/>
         </div>
       </div>
     </div>

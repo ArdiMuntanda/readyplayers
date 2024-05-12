@@ -7,10 +7,14 @@ import { Link } from 'react-router-dom'
 import Modal from '../components/Modal'
 import axios from 'axios'
 import { useEffect } from 'react'
+import dayjs from 'dayjs'
 
 function Competitions() {
+  const [filter, setFilter] = useState('');
   const [max, setMax] = useState(6); 
   const [competitions, setCompetitions] = useState([])
+  const [filteredCompetitions, setFilteredCompetitions] = useState([])
+  
   const [games, setGames] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
   const [id, setId] = useState(null);
@@ -24,30 +28,51 @@ function Competitions() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    axios.get('https://server.readyplayers.net/api/competitions/n/'+ max).then((response) => {
-        if(response.data.length != 0) {
-            console.log(response.data);
-            setCompetitions(response.data);
-        }
-    })
-
+    fetchCompetitions();
     return () => {
         setCompetitions([]); 
     }
 }, [max])
 
-useEffect(() => {
-  axios.get('https://server.readyplayers.net/api/games/').then((res) => {
-      if(res.data.length != 0) {
-          console.log(res.data)
-          setGames(res.data.filter((game) => game.console != null));
-      }
-  })
+  useEffect(() => {
+    axios.get('https://server.readyplayers.net/api/games/').then((res) => {
+        if(res.data.length != 0) {
+            console.log(res.data)
+            setGames(res.data.filter((game) => game.console != null));
+        }
+    })
 
-  return () => {
-      setGames([]); 
+    return () => {
+        setGames([]); 
+    }
+  }, [])
+
+  useEffect(() => {
+    switch (filter) {
+      case 'En cours':
+        setFilteredCompetitions(competitions.filter(({date}) => Date.parse(date) == Date.now()))
+        break;
+      case 'A venir':
+        setFilteredCompetitions(competitions.filter(({date}) => Date.parse(date) > Date.now()))
+        break;
+      case 'Ancienne':
+        setFilteredCompetitions(competitions.filter(({date}) => Date.parse(date) < Date.now()))
+        break;
+    
+      default:
+        setFilteredCompetitions(competitions);
+        break;
+    }
+
+  }, [filter, competitions])
+
+  function fetchCompetitions() {
+    axios.get('https://server.readyplayers.net/api/competitions/n/'+ max).then((response) => {
+        if(response.data.length != 0) {
+            setCompetitions(response.data);
+        }
+    })
   }
-}, [])
 
   function onFormChange(e) {
     const {name, value} = e.target; 
@@ -64,21 +89,19 @@ useEffect(() => {
     axios.get("https://server.readyplayers.net/api/clients/tel/"+form.tel).then((response) => {
       if (response.data.length == 1) {
         console.log(response.data[0].id)
-        console.log(id)
         axios.post('https://server.readyplayers.net/api/competitions/participants/', {
           client_id: response.data[0].id, 
           competition_id: id
         })
-        .then((result) => {
-          if (result.data[0].status === true) {
-            console.log("participant created")
+        .then((response) => {
+          if (response.data[0].status === true) {
             toggleModal(false, null); 
           }
-        }).catch((error) => {
-          console.log(error)
+        }).catch(() => {
           setMsg("Une erreure s'est produite lors de votre inscription");
         })
       } else {
+        console.log(response.data[0].id)
         axios.post("https://server.readyplayers.net/api/clients/", {
           "avatar": null, 
           "username": form.username, 
@@ -87,19 +110,16 @@ useEffect(() => {
         }).then((response) => {
           if(response.data[0] && response.data[0].tel != "") {
             axios.get("https://server.readyplayers.net/api/clients/tel/"+response.tel).then((res) => {
-              console.log(res.data[0].id)
-              console.log(id)
               axios.post('https://server.readyplayers.net/api/competitions/participants/', {
                 client_id: res.data[0].id, 
                 competition_id: id
               })
               .then((response) => {
-                console.log('participant created')
-                if (response.data[0].status === true) {
+                if (response.data[0].status) {
+                  setMsg("Vous êtes inscrit");
                   toggleModal(false, null); 
                 }
-              }).catch((error) => {
-                console.log(error); 
+              }).catch(() => {
                 setMsg("Une erreure s'est produite lors de votre inscription");
               })
             })
@@ -120,6 +140,10 @@ useEffect(() => {
       setMax(max - 6); 
     }
   }
+
+  function onFilterClick(value) {
+    setFilter(value); 
+  }
   return (
     <>
       {isOpen && 
@@ -133,8 +157,8 @@ useEffect(() => {
             <p>
             <input type="checkbox" required id='confirm' name='confirm' className='m-3' onChange={() => setForm((prev) => {return {...prev, confirm: !form.confirm}})}/><label htmlFor="confirm">J'accepte tous <Link to={'/competitions/' + id} className='text-orange'>les termes et conditions </Link> liés à la participation à cette competition.</label>
             </p>
-            <input type='submit' disabled={form.confirm}  className='my-3 px-4 py-1 text-white bg-orange rounded cursor-pointer hover:opacity-70 ' value='Enregistrer' onClick={onFormSubmit}/>
-            {msg != "" && <><span>{msg}</span></>}
+            <input type='submit'  className='my-3 px-4 py-1 text-white bg-orange rounded cursor-pointer hover:opacity-70 ' value='Enregistrer' onClick={onFormSubmit}/>
+            {msg != "" && <><br /><span>{msg}</span></>}
           </form>
           
         </Modal>
@@ -151,16 +175,16 @@ useEffect(() => {
       </section>
       <section className='bg-secondary-bg py-3 '>
         <Title>Nos Competitions</Title>
-        <nav className='flex items-center justify-around sm:w-[70%] m-auto '>
-          <div className='py-2 px-4 m-3 bg-primary-bg rounded text-white opacity-80'>Toutes</div>
-          <div className='py-2 px-4 m-3 bg-primary-bg rounded text-white opacity-80'>A venir</div>
-          <div className='py-2 px-4 m-3 bg-primary-bg rounded text-white opacity-80'>En cours</div>
-          <div className='py-2 px-4 m-3 bg-primary-bg rounded text-white opacity-80'>Ancienne</div>
+        <nav className='flex flex-wrap items-center justify-around sm:w-[70%] m-auto '>
+          <div className={`py-2 px-4 m-3 rounded text-white opacity-80 cursor-pointer ${filter == '' ? "bg-turquoise" : "bg-primary-bg"}`} onClick={() => onFilterClick('')}>Toutes</div>
+          <div className={`py-2 px-4 m-3 rounded text-white opacity-80 cursor-pointer ${filter == 'A venir' ? "bg-turquoise" : "bg-primary-bg"}`} onClick={() => onFilterClick('A venir')}>A venir</div>
+          <div className={`py-2 px-4 m-3 rounded text-white opacity-80 cursor-pointer ${filter == 'En cours' ? "bg-turquoise" : "bg-primary-bg"}`} onClick={() => onFilterClick('En cours')}>En cours</div>
+          <div className={`py-2 px-4 m-3 rounded text-white opacity-80 cursor-pointer ${filter == 'Ancienne' ? "bg-turquoise" : "bg-primary-bg"}`} onClick={() => onFilterClick('Ancienne')}>Ancienne</div>
         </nav>
         <div className='flex flex-wrap items-center justify-around p-1 sm:p-8 pt-0'>
-          {competitions.length === 0 ? 
+          {filteredCompetitions.length === 0 ? 
             <p className='text-white text-xl h-[20vh]'>Aucune Competition n'a été trouvée ...</p>
-          : competitions.map((compet) => {
+          : filteredCompetitions.map((compet) => {
             return <CompertUnit2 id={compet.id} key={compet.id} name={compet.name} cover={compet.flyer} date={compet.date} openForm={toggleModal} />
           })}
           </div>
@@ -173,8 +197,8 @@ useEffect(() => {
         <div className='bg-turquoise w-[95%] sm:w-[70%] p-5 my-5 mx-auto rounded'>
           <h2 className='text-white text-2xl font-bold  my-4 '>Vous voulez participer aux classements hebdomadaires ?</h2>
      
-            <p className='text-secondary-bg text-sm text-justif'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis amet aspernatur in saepe nihil, at accusantium a illo aut dignissimos eligendi pariatur blanditiis fugit suscipit non mollitia dolor asperiores exercitationem.</p>
-            <p className='text-secondary-bg text-sm text-justif'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis amet aspernatur in saepe nihil, at accusantium a illo aut dignissimos eligendi pariatur blanditiis fugit suscipit non mollitia dolor asperiores exercitationem.</p><br />
+            <p className='text-secondary-bg text-sm text-justif'>Participez aux competitions de vos jeux favoris chaque semaine pour défendre votre place sur les classements hebdomadaires.</p>
+            <p className='text-secondary-bg text-sm text-justif'>Chaque classement est enregistré, donc si vous êtes un ancien champion vous pourrez toujours consulter les anciens classements pour voir votre apparition. Mais les classement son mis à jour chaque semaine alors participez le plus souvent possible pour êtes plus visible.</p><br />
               
           </div>     
       </section>

@@ -119,7 +119,7 @@ exports.deleteGame = (req, res) => {
 
 exports.getConsoles = (req, res) => {
     const query = `select *
-    from consoles
+    from consoles order by moment desc
   `;
   sql.executeQuery(query).then((console) => {
     res.status(200).json(console); 

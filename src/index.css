@@ -1,3 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+    @media print {
+        header,footer,nav, h1, button {
+            display: none;
+        }
+        .no-print {
+            display: none;
+        }
+        .print-table {
+            width: 90%;
+        }
+        .print{
+            display: block;
+        }
+    }
+    
+}

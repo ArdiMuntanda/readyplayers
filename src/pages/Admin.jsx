@@ -10,6 +10,7 @@ import { ThemeSupa } from '@supabase/auth-ui-shared'
 import AdminMenu from '../components/AdminMenu';
 import CompetDetailsAdmin from '../components/CompetDetailsAdmin';
 import dayjs from 'dayjs';
+import PrintPage from '../components/PrintPage';
 
 const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8');
 
@@ -288,10 +289,9 @@ function Admin() {
     }}) 
 
   }
-  function deleteCompetition() {
-    axios.delete("https://server.readyplayers.net/competitions/"+ selectedCompetition).then(() =>{
-      setCompetitions((prev) => prev.filter(({id}) => id != selectedCompetition));
-      setSelectedComp (null);
+  function deleteCompetition(id) {
+    axios.delete("https://server.readyplayers.net/api/competitions/"+ id).then(() =>{
+      setCompetitions((prev) => prev.filter(({id}) => id != id));
     }).catch(error=>{
       console.log(error); 
     })
@@ -319,7 +319,7 @@ function Admin() {
           <AdminMenu signOut={signOut} />
         </header>
         <h1 className='text-white text-center my-5 font-bold text-2xl'>Tableau de board</h1>
-        <nav className='flex flex-wrap m-4 text-white items-center justify-around'>
+        <nav className='flex flex-wrap m-4 text-white items-center justify-around no-print'>
           <Link to='/RP-admin/Reservations/' className={`rounded m-2 py-2 px-4 ${option == 'Reservations' ? 'bg-orange' : 'bg-secondary-bg'}`} >Reservations</Link >
           <Link to='/RP-admin/Competitions/' className={`rounded m-2 py-2 px-4 ${option == 'Competitions' ? 'bg-orange' : 'bg-secondary-bg'}`} >Competitions</Link >
           <Link to='/RP-admin/Clients/' className={`rounded m-2 py-2 px-4 ${option == 'Clients' ? 'bg-orange' : 'bg-secondary-bg'}`} >Clients</Link >
@@ -333,6 +333,9 @@ function Admin() {
                 <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
                 <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
                 </header> 
+
+                <h2 className='hidden text-2xl text-center font-bold  my-4 print'>Liste des Réservations</h2>
+
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
                 {selectedReservation != null && Reservations.filter((book) => book.id == selectedReservation).map((element) => { return <>
                   <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
@@ -377,7 +380,12 @@ function Admin() {
                     </tbody>
   
                   </table>
-                </article>         
+                </article>
+                {Reservations.length != 0 && <>
+                    <div align="center">
+                      <PrintPage />
+                    </div>
+                  </>}         
             </>
           }
           {option == 'Games' && 
@@ -530,10 +538,13 @@ function Admin() {
                 <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
                 <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
                 </header> 
+
+                <h2 className='hidden text-2xl text-center font-bold  my-4 print'>Liste des Clients</h2>
+
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
                 {selectedClient != null && clients.filter(({id}) => id === selectedClient).map(client => {
                   return <>
-                  <div key={client.id} className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                  <div key={client.id} className='w-[95%] sm:w-[70%] relative text-white bg-primary-bg p-3 rounded mb-3 no-print'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedClient(null)} />
                     <h3 className='text-white font-bold text-2xl my-5 text-center'>{client.fullname}</h3>
                     <p>
@@ -545,7 +556,9 @@ function Admin() {
                   </div>
                 </>
                 }) }
-                <table className='text-white border-collapse w-[80%] sm:w-[45%]'>
+                
+                <table className='text-white border-collapse w-[80%] sm:w-[70%]' >
+                    
                     <thead className='font-bold'>
                       <tr>
                         <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
@@ -567,6 +580,11 @@ function Admin() {
   
                   </table>
                 </article>         
+                  {clients.length != 0 && <>
+                    <div align="center">
+                      <PrintPage />
+                    </div>
+                  </>}
             </>
           }
           {option == 'Classements' && <>

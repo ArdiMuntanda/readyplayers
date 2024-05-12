@@ -4,7 +4,7 @@ import dayjs from 'dayjs'
 
 function CompertUnit2(props) {
   return (
-    <div className='bg-primary-bg w-[100%] sm:w-[30%]  mx-3 my-3 p-4 text-white'>
+    <div className='bg-primary-bg w-[100%] md:w-[30%]  mx-3 my-3 p-4 text-white'>
         <Link to={'/competitions/'+props.id} >
             <img src={props.cover} alt="competition cover" className='w-[100%] bg-secondary-bg mb-2 m-auto'/>
             <h3 className='font-bold text-lg'>{props.name}</h3>

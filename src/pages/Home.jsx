@@ -121,22 +121,22 @@ function Home() {
     <section className=' bg-secondary-bg py-3'>
         <h2 className='text-white text-2xl text-center font-bold  my-4'>Nous vous offrons </h2>
         <div className='flex flex-wrap justify-center items-center mb-8'>
-            <div className=' w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
+            <div className=' w-[85%] sm:w-[20%] sm:min-w-44 h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/jeux-de-societe.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto'/>
                 <h3 className='font-bold text-lg'>Un Lieu de divertissement</h3>
                 <p>Un espace convivial pour vous amuser en groupe avec vos amis et/ou votre famille.</p>
             </div>
-            <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
+            <div className='w-[85%] sm:w-[20%] sm:min-w-44 h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/podium.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-4'/>
                 <h3 className='font-bold text-lg'>Lieu de compétition</h3>
                 <p>Compétissez dans divers tournois et gagnez des prix en tout genre.</p>
             </div>
-            <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
+            <div className='w-[85%] sm:w-[20%] sm:min-w-44 h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/communaute.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-4'/>
                 <h3 className='font-bold text-lg'>Un Lieu pour Socialiser entre gamer</h3>
                 <p>Faites partie de la communauté de jeux vidéo , et de passionné de jeux de societé divers.</p>
             </div>
-            <div className='w-[85%] sm:w-[20%] h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
+            <div className='w-[85%] sm:w-[20%] sm:min-w-44 h-[40vh] sm:h-[60vh] bg-primary-bg rounded p-3 text-white text-center m-5 overflow-hidden'>
                 <img src="../images/buy games.png" alt="" className='h-[20vh] sm:h-[25vh] m-auto p-1'/>
                 <h3 className='font-bold text-lg'>Une centrale d’achat et de location de jeux</h3>
                 <p>Passez vos commandes et faites vous livrer des jeux et accessoires de gaming.</p>
