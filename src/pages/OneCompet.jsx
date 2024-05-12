@@ -5,6 +5,7 @@ import Newsletter from '../components/Newsletter';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 import dayjs from 'dayjs';
+import extractDate from '../utils/dateFormat';
 
 function OneCompet() {
   const [participants, setParticipants] = useState([]);
@@ -141,7 +142,7 @@ function OneCompet() {
         <img src={competition.flyer} alt="" className=' W-[90%] m-auto sm:w-[45%] sm:mx-5'/>
         <div className='bg-secondary-bg rounded p-6 my-3 text-white'>
           <h1 className="font-bold text-2xl text-center">{competition.name}</h1>
-          <span className='font-bold text-lg my-2'>Date: </span><span>{dayjs(competition.date).format('DD/MM/YYYY')}</span>
+          <span className='font-bold text-lg my-2'>Date: </span><span>{extractDate(competition.date)}</span>
           <h3 className='font-bold text-lg my-2'>Description</h3>
           <p>{competition.description}</p>
           <h3 className='font-bold text-lg my-2'>Participants</h3>

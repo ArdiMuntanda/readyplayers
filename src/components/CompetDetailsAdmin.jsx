@@ -1,6 +1,7 @@
 import axios from 'axios'
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react'
+import extractDate from '../utils/dateFormat';
 
 function CompetDetailsAdmin(props) {
     const [participants, setParticipants] = useState([]);
@@ -43,7 +44,7 @@ function CompetDetailsAdmin(props) {
     <>
         <h3 className='text-white font-bold text-2xl my-5 text-center'>{props.name}</h3>
         <div>
-            Date: <span>{dayjs(props.date).format('DD/MM/YYYY')}</span><br /><br />
+            Date: <span>{extractDate(props.date)}</span><br /><br />
             Description: <br />
             <span>{props.description}</span><br /><br />
 
