@@ -12,6 +12,7 @@ import CompetDetailsAdmin from '../components/CompetDetailsAdmin';
 import dayjs from 'dayjs';
 import PrintPage from '../components/PrintPage';
 import extractDate from '../utils/dateFormat';
+import SearchBar from '../components/SearchBar';
 
 const supabase = createClient('https://kmalcurvhchnsykzxifj.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImttYWxjdXJ2aGNobnN5a3p4aWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDk3NDk1OTMsImV4cCI6MjAyNTMyNTU5M30.GvcJG06QatLn-I6Y3wI-rYGxEAdrjPnB6YA81LarJu8');
 
@@ -59,7 +60,6 @@ function Admin() {
 
    useEffect(() => {
     axios.get('https://server.readyplayers.net/api/games/consoles/').then((response) => {
-        console.log(response.data)
         if(response.data.length != 0) {
             setConsoles(response.data);
         }
@@ -71,12 +71,18 @@ function Admin() {
    }, [])
 
    useEffect(() => {
-    fetchClients(); 
-
+      fetchClients();
     return () => {
         setClients([]); 
     }
 }, [])
+   useEffect(() => {
+      fetchReservations();
+    return () => {
+        setReservations([]); 
+    }
+}, [])
+
    useEffect(() => {
     fetchCompetitions(); 
 
@@ -86,7 +92,6 @@ function Admin() {
 }, [])
    useEffect(() => {
     axios.get('https://server.readyplayers.net/api/games/').then((response) => {
-        console.log(response.data)
         if(response.data.length != 0) {
             setGames(response.data);
         }
@@ -110,14 +115,43 @@ function Admin() {
 
     return () => subscription.unsubscribe()
   }, [])
-    
-    function fetchClients() {
-      axios.get('https://server.readyplayers.net/api/clients/').then((response) => {
-        if(response.data.length != 0) {
-            setClients(response.data);
-        }
-      })
+  
+  function filterClient(array) {
+    if (array == null) {
+      fetchClients(); 
+    } else {
+      setClients(array); 
     }
+  }
+  function filterCompetition(array) {
+    if (array == null) {
+      fetchCompetitions(); 
+    } else {
+      setCompetitions(array); 
+    }
+  }
+  function filteredReservation(array) {
+    if (array == null) {
+      fetchReservations(); 
+    } else {
+      setReservations(array); 
+    }
+  }
+    
+  function fetchReservations() {
+    axios.get('https://server.readyplayers.net/api/reservations/').then((response) => {
+      if(response.data.length != 0) {
+          setReservations(response.data);
+      }
+    })
+  }
+  function fetchClients() {
+    axios.get('https://server.readyplayers.net/api/clients/').then((response) => {
+      if(response.data.length != 0) {
+          setClients(response.data);
+      }
+    })
+  }
     function fetchCompetitions() {
       axios.get('https://server.readyplayers.net/api/competitions/').then((response) => {
         if(response.data.length != 0) {
@@ -131,25 +165,26 @@ function Admin() {
     axios.post('https://server.readyplayers.net/api/rankings/', {
       name: classementForm.name,
       game: classementForm.game, 
-      classement: [
+      classement: JSON.stringify([
         classementForm[1],
         classementForm[2],
         classementForm[3],
         classementForm[4],
         classementForm[5],
-      ]
+      ])
       }
     ).then((result) => {
-      setGames((prev) => {
+      console.log(result)
+      setClassements((prev) => {
         return [
-          ...games, 
+          ...prev, 
           {
             ...result.data[0], 
             id: null
           }
         ]
       })
-
+      console
     }).catch((error) => console.log(error))
     setGameForm((prev) => {return {...prev, isOpen: false}} )
    }
@@ -230,6 +265,7 @@ function Admin() {
    async function signOut() {
       const { error } = await supabase.auth.signOut()
     }
+
   function competitionFormSubmit(e) {
     e.preventDefault(); 
     // save the new competition 
@@ -290,9 +326,16 @@ function Admin() {
     }}) 
 
   }
+  function deleteClient(id) {
+    axios.delete("https://server.readyplayers.net/api/clients/"+ id).then(() =>{
+      setClients((prev) => prev.filter((client) => client.id !== id));
+    }).catch(error=>{
+      console.log(error); 
+    })
+  }
   function deleteCompetition(id) {
     axios.delete("https://server.readyplayers.net/api/competitions/"+ id).then(() =>{
-      setCompetitions((prev) => prev.filter(({id}) => id != id));
+      setCompetitions((prev) => prev.filter((compet) => compet.id !== id));
     }).catch(error=>{
       console.log(error); 
     })
@@ -330,16 +373,13 @@ function Admin() {
         <article className='p-5 bg-secondary-bg'>
           {option == 'Reservations' && 
             <>
-              <header className='m-auto text-center'>
-                <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
-                <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
-                </header> 
+              <SearchBar text="numéro de téléphone" array={Reservations} arg={["date"]} filtered={filteredReservation} /> 
 
                 <h2 className='hidden text-2xl text-center font-bold  my-4 print'>Liste des Réservations</h2>
 
               <article className='flex flex-row-reverse flex-wrap items-start justify-around'>
                 {selectedReservation != null && Reservations.filter((book) => book.id == selectedReservation).map((element) => { return <>
-                  <div className='w-[95%] sm:w-45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
+                  <div className='w-[95%] sm:w-[45%] relative text-white bg-primary-bg p-3 rounded mb-3'>
                     <img src="../../images/icons/close.png" alt="icone de fermeture" className='absolute top-3 right-3 h-4 opacity-80 hover:opacity-100 cursor-pointer' onClick={() => setSelectedReservation(null)} />
                     <h3 className='text-white font-bold text-2xl my-5 text-center'>Réservation 1</h3>
                     <p>
@@ -371,9 +411,9 @@ function Admin() {
                       {Reservations.map((reserv) => {
                         return <tr key={reserv.id} onClick={() => setSelectedReservation(reserv.id)} className='cursor-pointer hover:bg-primary-bg'>
                         <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.id}</td>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.name}</td>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.tel}</td>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{reserv.date}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{clients.find(({id}) => id === reserv.client_id)?.username}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{clients.find(({id}) => id === reserv.client_id).tel}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{extractDate(reserv.date)}</td>
                         
                       </tr>
                       })}
@@ -463,13 +503,7 @@ function Admin() {
             </>
           }
           {option == 'Competitions' && <>
-            <header className='flex justify-between items-center m-auto text-center'>
-              <form action="" className='w-[85%]'>
-                <input type="search" name="search" id="" placeholder='Date ou nom de la competition' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
-                <button  className='bg-turquoise my-5 py-1 px-3 rounded  text-white mx-4 hover:opacity-70 cursor-pointer'>Chercher</button>
-              </form>
-              <button  className='bg-orange my-5 py-1 px-3 rounded  text-white mx-4 hover:opacity-70 cursor-pointer' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: true}})} >Créer</button>
-            </header> 
+            <SearchBar text="Date de competition" array={competitions} arg={["date"]} filtered={filterCompetition} /> 
             <article>
               {selectedCompetition === null 
               ? <>
@@ -535,10 +569,7 @@ function Admin() {
           </> }
           {option == 'Clients' && 
             <>
-              <header className='m-auto text-center'>
-                <input type="search" name="search" id="" placeholder='username ou numéro de téléphone' className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center'/>
-                <button  className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4'>Chercher</button>
-                </header> 
+              <SearchBar text="Numéro de téléphone" array={clients} arg={["tel"]} filtered={filterClient} /> 
 
                 <h2 className='hidden text-2xl text-center font-bold  my-4 print'>Liste des Clients</h2>
 
@@ -559,7 +590,6 @@ function Admin() {
                 }) }
                 
                 <table className='text-white border-collapse w-[80%] sm:w-[70%]' >
-                    
                     <thead className='font-bold'>
                       <tr>
                         <th className='border-line-color border-solid border-[1px] py-1 px-4'>Numéro</th>
@@ -569,10 +599,13 @@ function Admin() {
                     </thead>
                     <tbody>
                       {clients.map((client) => {
-                        return <tr key={client.id} onClick={() => setSelectedClient(client.id)} className='cursor-pointer hover:bg-primary-bg'>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.id}</td>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.username != "" ? client.username : client.fullname}</td>
-                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>{client.tel}</td>
+                        return <tr key={client.id}  className='cursor-pointer hover:bg-primary-bg'>
+                        <td onClick={() => setSelectedClient(client.id)} className='border-line-color border-solid border-[1px] py-1 px-4'>{client.id}</td>
+                        <td onClick={() => setSelectedClient(client.id)} className='border-line-color border-solid border-[1px] py-1 px-4'>{client.username != "" ? client.username : client.fullname}</td>
+                        <td onClick={() => setSelectedClient(client.id)} className='border-line-color border-solid border-[1px] py-1 px-4'>{client.tel}</td>
+                        <td className='border-line-color border-solid border-[1px] py-1 px-4'>
+                          <img src="../../images/icons/delete.png" alt="delete icon" onClick={() => deleteClient(client.id)} className='mx-1 w-4'/>
+                        </td>
                         
                       </tr>
                       })}
@@ -600,7 +633,7 @@ function Admin() {
 
                         <label htmlFor="">Jeu:</label><br /><select name="game" className='bg-primary-bg rounded p-2 mb-3 w-[90%]' placeholder='Choisissez le jeu'  onChange={onClassementFormChange}>
                           <option value={null}>Aucun</option>
-                          {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
+                          {games.map((game) => <option key={game.id} value={game.id}>{game.name}</option>)}
                         </select><br />
 
                         <label htmlFor="">1: </label><select name="1" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
@@ -638,8 +671,8 @@ function Admin() {
                     <tbody>
                       {classements.map((classement)=> <tr key={classement.id} >
                           <td className='border-line-color border-solid border-[1px] py-1 px-4'>{classement.name}</td>
-                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.game}</td>
-                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{game.moment}</td>
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{games.find(({id}) => id === classement.game).name}</td>
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{classement.moment}</td>
                           
                         </tr>
                       )}

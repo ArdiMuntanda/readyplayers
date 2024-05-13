@@ -10,6 +10,7 @@ Router.put('/:id', multer.singleImgUpload('flyer'), competCtrl.updateCompetition
 Router.delete('/:id', competCtrl.deleteCompetition);
 Router.get("/:compet_id/participants/", competCtrl.getAllParticipants);
 Router.post('/participants/', competCtrl.addParticipant);
+Router.put('/participants/:id', competCtrl.validateParticipant);
 Router.delete('/participant/:id', competCtrl.deleteParticipant);
 
 module.exports = Router; 

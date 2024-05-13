@@ -149,6 +149,23 @@ exports.addParticipant = (req, res) => {
     }) 
   })
 }
+exports.validateParticipant = (req, res) => {
+    const query = `
+    update participants set status = 1 where id = ?
+  `;
+  sql.executeQuery(query, [parseInt(req.params.id)]).then(() => {
+    res.status(200).json({
+      status: true, 
+      msg: "Participant validé"
+    }); 
+  }).catch((error) => {
+    console.log(error); 
+    res.status(400).json({
+        msg: "Une erreur s'est produite",
+        error: error,
+    }) 
+  })
+}
 
 exports.deleteParticipant = (req, res) => {
     const query = `

@@ -52,7 +52,7 @@
     exports.createRanking = (req, res) => {
         const ranking = req.body;
         const query = `
-        insert into classements (name, classement, game) values (?, ?, ?)
+        insert into classements (name, classement, game, moment) values (?, ?, ?, NOW())
     `; 
     sql.executeQuery(query, [ranking.name, ranking.classement, ranking.game]).then(() => {
         res.status(200).json(ranking); 

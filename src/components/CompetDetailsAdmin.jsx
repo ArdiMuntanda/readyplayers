@@ -21,7 +21,7 @@ function CompetDetailsAdmin(props) {
                 let ids = [];
                 let part = []; 
                 res.data.forEach((participant) => {
-                    ids.push(participant.id);
+                    ids.push({id: participant.id, status: participant.status});
                     part.push(clients.data.find(({id}) => id === participant.client_id));
                 })
                 setParticipants(part);
@@ -38,6 +38,14 @@ function CompetDetailsAdmin(props) {
 
         }).catch(() => {
             setMsg("Une erreur s'est produite lors de la suppression du participant")
+        })
+    }
+    function validateParticipant(id) {
+        console.log(id)
+        axios.put("https://server.readyplayers.net/api/competitions/participants/"+ id).then(() =>{
+          fetchParticipants(); 
+        }).catch(error=>{
+          console.log(error); 
         })
     }
   return (
@@ -59,7 +67,14 @@ function CompetDetailsAdmin(props) {
                         <div className='px-5 py-2'>
                             {part.username != "" ? part.username : part.fullname}
                         </div>
-                        <img src="../../images/icons/delete.png" alt="delete icon" className='w-4 mx-2 cursor-pointer opacity-70 hover:opacity-100' onClick={() => deleteParticipant(participantsId[index])}/>
+                        <div className='flex items-center justify-around'>
+                            {
+                                participantsId[index].status == 0 ? <img src="../../images/icons/validate.png" alt="validation icon" className='w-4 mx-2 cursor-pointer opacity-70 hover:opacity-100' onClick={() => validateParticipant(participantsId[index].id)}/>
+                                : <img src="../../images/icons/validate green.png" alt="validation icon" className='w-4 mx-2 ' />
+                            }
+                            <img src="../../images/icons/delete.png" alt="delete icon" className='w-4 mx-2 cursor-pointer opacity-70 hover:opacity-100' onClick={() => deleteParticipant(participantsId[index].id)}/>
+                            
+                                                    </div>
                     </div>
                 }) : null}
             </>}

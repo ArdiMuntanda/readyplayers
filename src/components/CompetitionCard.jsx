@@ -1,10 +1,9 @@
 import React from 'react'
-import dayjs from 'dayjs';
 import extractDate from '../utils/dateFormat';
 
 function CompetitionCard(props) {
   return (
-    <div className='bg-primary-bg rounded p-3 text-white w-[45%] sm:w-[30%] ' >
+    <div className='bg-primary-bg rounded p-3 text-white w-[45%] sm:w-[30%] m-2' >
       <img src={props.flyer} alt="flyer de la competition" className='cursor-pointer w-[100%] ' onClick={() => props.select(props.id)}/>
       <h3 className='font-bold text-xl cursor-pointer' onClick={() => props.select(props.id)}>{props.name}</h3>
       <div className='flex justify-between items-center'>
