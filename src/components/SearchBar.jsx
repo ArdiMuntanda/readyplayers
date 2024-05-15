@@ -17,9 +17,9 @@ function SearchBar(props) {
     }
 
   return (
-    <header className='m-auto text-center'>
-        <input type="search" name="search" id="" placeholder={props.text} className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center text-white' onChange={onQueryChange} value={query}/>
-    </header> 
+        <div className='w-[100%]'>
+            <input type="search" name="search" id="" placeholder={props.text} className='bg-primary-bg p-2 rounded my-2 w-[50%] text-center text-white' onChange={onQueryChange} value={query}/>
+        </div>
   )
 }
 

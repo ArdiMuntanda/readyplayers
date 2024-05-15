@@ -146,12 +146,16 @@ function OneCompet() {
           <h3 className='font-bold text-lg my-2'>Description</h3>
           <p>{competition.description}</p>
           <h3 className='font-bold text-lg my-2'>Participants</h3>
-          <section className='flex items-center justify-around w[100%] '>
-            <div className='w-[40%] text-center' >
-              <h3>Participant inscrits</h3>
+          <section className='flex flex-wrap items-center justify-around w[100%] '>
+            <div className='w-[40%] text-center mt-2' >
+              <h3>Participants inscrits</h3>
               <div className='bg-primary-bg rounded w-[100%] text-4xl font-bold text-center p-5'>{participants.length}</div>
             </div>
-            <div className='w-[40%] text-center' >
+            <div className='w-[40%] text-center mt-2' >
+              <h3>Participants validés</h3>
+              <div className='bg-primary-bg rounded w-[100%] text-4xl font-bold text-center p-5'>{participants.filter(({status}) => status === 1).length}</div>
+            </div>
+            <div className='w-[40%] text-center mt-2' >
               <h3>Maximum de Participants</h3>
               <div className='bg-primary-bg rounded w-[100%] text-4xl font-bold text-center p-5'>{competition.nbr_participants}</div>
             </div>

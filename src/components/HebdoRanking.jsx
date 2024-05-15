@@ -42,14 +42,14 @@ function HebdoRanking() {
                     width: `${ranks.length == 1 ? 100 : ranks.length * 50}%`,
                     transform: `translateX(${- currentRanks * (100 / ranks.length)}%)`
                 }}>
-                    {ranks && ranks.map((rank) => <RankCard key={rank.id} competition={rank.name} ranking={rank.classement} /> )}
+                    {ranks && ranks.map((rank) => <RankCard key={rank.id} competition={rank.name} ranking={JSON.parse(rank.classement)} /> )}
                 </div>
 
                 <div className={`flex sm:hidden transition ease-out duration-40 items-center justify-around h-[100%] `} style={{
                     width: `${ranks.length * 100}%`, 
                     transform: `translateX(${- currentRanks * (100 / ranks.length)}%)`
                 }}>
-                    {ranks && ranks.map((rank) => <RankCard key={rank.id} competition={rank.name} ranking={rank.classement} /> )}
+                    {ranks && ranks.map((rank) => <RankCard key={rank.id} competition={rank.name} ranking={JSON.parse(rank.classement)} /> )}
                 </div>
             </div>
             <div className='bg-secondary-bg p-2 sm:p-3.5 sm:w-15 rounded  h-15 hover:opacity-80 cursor-pointer' onClick={nextRanks}> <img src="../images/icons/next.png" alt="next button" className='w-4'/> </div>

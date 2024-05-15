@@ -6,7 +6,7 @@ function extractDate(date) {
         dateObj.getFullYear(),
     ];
     
-    return (day+1 + "/"+ (month + 1) + "/"+ year) ;
+    return (day + "/"+ (month) + "/"+ year) ;
 }
 
 export default extractDate; 

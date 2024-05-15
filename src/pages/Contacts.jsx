@@ -61,16 +61,16 @@ function Contacts() {
       <section className='py-8 '>
         <Title>Questions fréquemment posée</Title>
         <div className='w-[80%] m-auto my-3 bg-secondary-bg p-3 rounded '>
-          <h3 className='text-white font-bold text-lg mb-2'>1. Question numero une</h3>
-          <p className='text-white opacity-90'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde atque magnam aliquam nam qui nulla nesciunt numquam consequatur. Maiores quis nostrum, aperiam vero incidunt numquam. Tenetur dolorem maiores placeat sequi.</p>
+          <h3 className='text-white font-bold text-lg mb-2'>1. Est ce que Ready Players vend des consoles?</h3>
+          <p className='text-white opacity-90'>Oui, nous passons des commandes à l'internationale</p>
         </div>
         <div className='w-[80%] m-auto my-3 bg-secondary-bg p-3 rounded '>
-          <h3 className='text-white font-bold text-lg mb-2'>2. Question numero une</h3>
-          <p className='text-white opacity-90'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde atque magnam aliquam nam qui nulla nesciunt numquam consequatur. Maiores quis nostrum, aperiam vero incidunt numquam. Tenetur dolorem maiores placeat sequi.</p>
+          <h3 className='text-white font-bold text-lg mb-2'>2. Où se situe Ready Players ?</h3>
+          <p className='text-white opacity-90'>Nous nous situons dans la Commune de Mont Ngafula, Avenue Congo N 23, Réference Arrêt LIYOLO sur bypass</p>
         </div>
         <div className='w-[80%] m-auto my-3 bg-secondary-bg p-3 rounded '>
-          <h3 className='text-white font-bold text-lg mb-2'>3. Question numero une</h3>
-          <p className='text-white opacity-90'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde atque magnam aliquam nam qui nulla nesciunt numquam consequatur. Maiores quis nostrum, aperiam vero incidunt numquam. Tenetur dolorem maiores placeat sequi.</p>
+          <h3 className='text-white font-bold text-lg mb-2'>3. Est-t-il possible de réserver la salle entière ?</h3>
+          <p className='text-white opacity-90'>Oui, vous pouvez réserver la salle entière et y organiser vos évenements </p>
         </div>
       </section>
       <section className='bg-secondary-bg py-5'>

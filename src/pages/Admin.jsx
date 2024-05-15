@@ -69,6 +69,17 @@ function Admin() {
         setConsoles([]); 
     }
    }, [])
+   useEffect(() => {
+    axios.get('https://server.readyplayers.net/api/rankings/').then((response) => {
+        if(response.data.length != 0) {
+            setClassements(response.data);
+        }
+    })
+
+    return () => {
+        setConsoles([]); 
+    }
+   }, [])
 
    useEffect(() => {
       fetchClients();
@@ -166,11 +177,11 @@ function Admin() {
       name: classementForm.name,
       game: classementForm.game, 
       classement: JSON.stringify([
-        classementForm[1],
-        classementForm[2],
-        classementForm[3],
-        classementForm[4],
-        classementForm[5],
+        parseInt(classementForm[1]),
+        parseInt(classementForm[2]),
+        parseInt(classementForm[3]),
+        parseInt(classementForm[4]),
+        parseInt(classementForm[5]),
       ])
       }
     ).then((result) => {
@@ -184,7 +195,6 @@ function Admin() {
           }
         ]
       })
-      console
     }).catch((error) => console.log(error))
     setGameForm((prev) => {return {...prev, isOpen: false}} )
    }
@@ -235,7 +245,8 @@ function Admin() {
           ...prev, 
           [name]: value
         }
-      }); 
+      });
+      console.log(classementForm) 
    }
    function onGameFormChange(e) {
       const {name, value} = e.target; 
@@ -350,7 +361,7 @@ function Admin() {
         <h1 className='text-white text-2xl font-bold text-center'>Connection</h1>
         <Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} 
         providers={[]}
-        // showLinks={false}
+        showLinks={false}
         />
       </section>
     </>
@@ -371,9 +382,16 @@ function Admin() {
           <Link to='/RP-admin/Games/' className={`rounded m-2 py-2 px-4 ${option == 'Games' ? 'bg-orange' : 'bg-secondary-bg'}`} >Games & Consoles</Link >
         </nav>
         <article className='p-5 bg-secondary-bg'>
+          {!option && <>
+            <h1 className='text-white text-2xl m-auto text-center my-10 font-bold'>Bienvenue !</h1>
+          </> }
           {option == 'Reservations' && 
             <>
-              <SearchBar text="numéro de téléphone" array={Reservations} arg={["date"]} filtered={filteredReservation} /> 
+              <header className='m-auto text-center'>
+                <SearchBar text="numéro de téléphone" array={Reservations} arg={["date"]} filtered={filteredReservation} /> 
+
+
+              </header>
 
                 <h2 className='hidden text-2xl text-center font-bold  my-4 print'>Liste des Réservations</h2>
 
@@ -503,7 +521,11 @@ function Admin() {
             </>
           }
           {option == 'Competitions' && <>
-            <SearchBar text="Date de competition" array={competitions} arg={["date"]} filtered={filterCompetition} /> 
+            <header className='m-auto text-center flex justify-between items-center'>
+              <SearchBar text="Date de competition" array={competitions} arg={["date"]} filtered={filterCompetition} /> 
+              <button className='bg-turquoise my-5 py-1 px-3 rounded cursor-pointer text-white mx-4' onClick={() => setCompetitionForm((prev) => {return {...prev, isOpen: true}} )}>Ajouter</button>
+
+            </header>
             <article>
               {selectedCompetition === null 
               ? <>
@@ -569,7 +591,10 @@ function Admin() {
           </> }
           {option == 'Clients' && 
             <>
-              <SearchBar text="Numéro de téléphone" array={clients} arg={["tel"]} filtered={filterClient} /> 
+              <header className='m-auto text-center'>
+                <SearchBar text="Numéro de téléphone" array={clients} arg={["tel"]} filtered={filterClient} /> 
+
+              </header>
 
                 <h2 className='hidden text-2xl text-center font-bold  my-4 print'>Liste des Clients</h2>
 
@@ -637,23 +662,28 @@ function Admin() {
                         </select><br />
 
                         <label htmlFor="">1: </label><select name="1" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          <option value={null}>Aucun</option>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <label htmlFor="">2: </label><select name="2" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          <option value={null}>Aucun</option>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <label htmlFor="">3: </label><select name="3" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                        <option value={null}>Aucun</option>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <label htmlFor="">4: </label><select name="4" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          <option value={null}>Aucun</option>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
                         <label htmlFor="">5: </label>
                         <select name="5" className='bg-primary-bg rounded p-2 my-2 w-[87%]' placeholder='Choisissez le joueur'  onChange={onClassementFormChange}>
+                          <option value={null}>Aucun</option>
                           {clients.map((client) => <option key={client.id} value={client.id}>{client.username != "" ? client.username : client.fullname}</option>)}
                         </select><br />
 
@@ -671,8 +701,8 @@ function Admin() {
                     <tbody>
                       {classements.map((classement)=> <tr key={classement.id} >
                           <td className='border-line-color border-solid border-[1px] py-1 px-4'>{classement.name}</td>
-                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{games.find(({id}) => id === classement.game).name}</td>
-                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{classement.moment}</td>
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{games.find(({id}) => id === classement.game)?.name}</td>
+                          <td className='border-line-color border-solid border-[1px] py-1 px-4'>{extractDate(classement.moment)}</td>
                           
                         </tr>
                       )}
