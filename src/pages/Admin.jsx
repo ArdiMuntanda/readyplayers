@@ -303,26 +303,28 @@ function Admin() {
           name: competitionForm.name, 
           description: competitionForm.description, 
           game: competitionForm.game, 
-          nbr_participants: competitionForm.nbr_participants, 
-          flyer: document.querySelector('#flyer').files[0],
+          nbr_participants: competitionForm.nbr_participants,
           date: competitionForm.date,  
           price: 0
-        }, {
-          headers: {
-            'Content-Type': 'multipart/form-data'
-          }
         }
-      )
-      setCompetitionForm((prev) => {
-        return {...prev, isOpen: false, edit: false}
-      });
+      ).then(() => {
+        console.log("Competition edited")
+        setCompetitionForm((prev) => {
+          return {...prev, isOpen: false, edit: false}
+        });
+      })
     }
     fetchCompetitions(); 
   }
 
   function editCompetition(competId) {
     const {name, description, game, nbr_participants, date} = competitions.find(({id}) => id === competId);
-    console.log(date)
+    const dateObj = new Date(date);
+    const [month, day, year] = [
+        dateObj.getMonth(),
+        dateObj.getDate(),
+        dateObj.getFullYear(),
+    ];
     setCompetitionForm((prev) => {
       return {
       ...prev, 
@@ -330,8 +332,7 @@ function Admin() {
       description: description, 
       game: game, 
       nbr_participants: nbr_participants, 
-      flyer: '', 
-      date: date, 
+      date: day + "/"+ (month) + "/"+ year, 
       isOpen: true, 
       edit: competId
     }}) 
@@ -560,10 +561,13 @@ function Admin() {
                     <label htmlFor="" className='text-sm opacity-70'>Nombre de participants</label><br />
                     <input type="number" name="nbr_participants" id="" className='bg-secondary-bg rounded p-2 my-2 w-[90%]' value={competitionForm.nbr_participants} placeholder='Nombre de participants' onChange={onCompetitionFormChange}/>
                   </div>
+                  { competitionForm.edit == false && 
                   <div className='mt-2 text-white'>
                     <label htmlFor="" className='text-sm opacity-70'>Flyer </label><br />
                     <input type="file" name="flyer" id='flyer' /><br />                  
                   </div>
+
+                  }
                   <div className='mt-2 text-white'>
                     <label htmlFor="" className='text-sm opacity-70'>Date</label><br />
                     <input type="date" name="date" id="" className='bg-secondary-bg rounded p-2 my-2 w-[90%]' value={competitionForm.date} placeholder='Date de competition' onChange={onCompetitionFormChange}/>
