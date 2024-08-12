@@ -75,14 +75,7 @@ exports.createCompetition = (req, res) => {
 
 exports.updateCompetition = (req, res) => {
     const compet = req.body;
-    if (req.file) {
-      const url = 'https://' + req.get('host');
-      compet.flyer = url + '/'+ req.file.filename;
-    } else {
-      compet.flyer = null;
-    }
-    const query =`
-    update competitions set name = ?, date = ?, description = ?, price = ?, game = ?, nbr_participants = ?  where id = ?
+    const query =`update competitions set name = ?, date = ?, description = ?, price = ?, game = ?, nbr_participants = ?  where id = ?
   `;
   sql.executeQuery(query, [compet.name,
     compet.date, compet.description, compet.price, compet.game, compet.nbr_participants, req.params.id]).then(() => {

@@ -307,11 +307,12 @@ function Admin() {
           date: competitionForm.date,  
           price: 0
         }
-      ).then(() => {
-        console.log("Competition edited")
+      ).then((result) => {
+        console.log(result.data)
         setCompetitionForm((prev) => {
           return {...prev, isOpen: false, edit: false}
         });
+        fetchCompetitions();
       })
     }
     fetchCompetitions(); 
